@@ -177,6 +177,12 @@ class DiskMenuTest(unittest.TestCase):
         dmenu.format_menu(app)
         self.assertFalse(any(c[0] in ("partition_disk", "make_fs") for c in system.calls))
 
+    def test_format_usable_disk_suggests_mount(self):
+        system = DiskSystem()
+        app = self.app([("menu", "/dev/sda"), ("yesno", False)], system)  # "Zurück"
+        dmenu.format_menu(app)
+        self.assertFalse(any(c[0] in ("partition_disk", "make_fs") for c in system.calls))
+
     def test_format_runs_partition_and_mkfs(self):
         system = DiskSystem()
         system.dry_run = True

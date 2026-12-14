@@ -87,15 +87,16 @@ class UI:
             return out
 
     def inputbox(self, text, init="", title=None):
-        h, w, _ = self._size()
+        # Höhe wächst mit dem Text: Rahmen + Eingabefeld + Buttons brauchen ~9 Zeilen
+        h, w = self._box_size(text, buttons=9)
         rc, out = self._run(["--ok-button", "OK", "--cancel-button", "Abbrechen",
-                             "--inputbox", text, "12", w, init], title)
+                             "--inputbox", text, h, w, init], title)
         return out.strip() if rc == 0 else None
 
     def passwordbox(self, text, title=None):
-        h, w, _ = self._size()
+        h, w = self._box_size(text, buttons=9)
         rc, out = self._run(["--ok-button", "OK", "--cancel-button", "Abbrechen",
-                             "--passwordbox", text, "10", w], title)
+                             "--passwordbox", text, h, w], title)
         return out if rc == 0 else None
 
     def yesno(self, text, yes="Ja", no="Nein", default_no=False, title=None) -> bool:

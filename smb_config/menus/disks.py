@@ -225,6 +225,14 @@ def format_menu(app) -> None:
     disk = next(v for v in candidates if v["path"] == choice)
     parts = [v for v in vols if v["type"] == "part" and v["disk"] == disk["path"]]
     content = "\n".join(f"  {p['path']}  {dk.describe(p)}" for p in parts) or "  (keine Partitionen)"
+    usable = [p for p in parts if dk.state(p) == "ready"]
+    if usable and not ui.yesno(
+            f"{disk['path']} ist bereits nutzbar:\n{content}\n\n"
+            "Um die Platte mit ihren Daten zu verwenden, genügt  'Einbinden'  -\n"
+            "dabei wird nichts gelöscht.\n\n"
+            "'Vorbereiten' LÖSCHT dagegen alles. Trotzdem neu formatieren?",
+            yes="Formatieren", no="Zurück", default_no=True, title="Vorbereiten"):
+        return
 
     fstype = ui.radiolist("Welches Dateisystem?",
                           [(fs, desc, fs == "ext4") for fs, (desc, _, _) in dk.FORMAT_FS.items()],
@@ -245,10 +253,10 @@ def format_menu(app) -> None:
     if label is None:
         return
     answer = ui.inputbox(
-        f"ALLE DATEN AUF {disk['path']} WERDEN UNWIDERRUFLICH GELÖSCHT!\n\n"
-        f"{disk['path']}  {dk.describe(disk)}\nInhalt:\n{content}\n\n"
-        f"Neu: eine Partition, {fstype}, Name \"{label}\".\n\n"
-        f"Zum Bestätigen den Namen der Platte eintippen:  {disk['name']}",
+        f"Zum Bestätigen unten  {disk['name']}  eintippen (Abbrechen = nichts passiert).\n\n"
+        f"ALLE DATEN AUF {disk['path']} WERDEN UNWIDERRUFLICH GELÖSCHT!\n"
+        f"{disk['path']}  {dk.describe(disk)}\nInhalt:\n{content}\n"
+        f"Neu: eine Partition, {fstype}, Name \"{label}\".",
         "", title="Vorbereiten - Bestätigung")
     if answer is None or answer.strip() != disk["name"]:
         if answer is not None:

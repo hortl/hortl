@@ -74,6 +74,15 @@ class MenuHelpTest(unittest.TestCase):
         self.assertEqual(ui.menu("Text", [("a", "A")]), "a")
         self.assertNotIn(HELP_TAG, ui.calls[0])
 
+    def test_inputbox_grows_with_text(self):
+        ui = FakeWhiptailUI([(0, "x"), (0, "y")])
+        ui.inputbox("kurz")
+        ui.inputbox("\n".join(f"Zeile {i}" for i in range(12)))
+        short = int(ui.calls[0][ui.calls[0].index("--inputbox") + 2])
+        long = int(ui.calls[1][ui.calls[1].index("--inputbox") + 2])
+        self.assertGreaterEqual(short, 10)
+        self.assertGreater(long, short)   # 12 Textzeilen passen hinein (sofern Terminal groß genug)
+
     def test_cancel(self):
         ui = FakeWhiptailUI([(1, "")])
         self.assertIsNone(ui.menu("Text", [("a", "A")], help="x"))
