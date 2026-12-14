@@ -26,6 +26,23 @@ sudo ./install.sh
 
 Das Skript installiert bei Bedarf (nach Rückfrage) `samba`, `whiptail` und `wsdd`.
 
+### Updates per Git über SSH (empfohlen)
+
+Einmal einrichten (fragt einmal das Pi-Passwort und ggf. das sudo-Passwort):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\setup-pi.ps1 -User <name-auf-dem-pi>
+```
+
+Danach bringt jedes Update den zuletzt **committeten** Stand auf den Pi und installiert ihn:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\deploy.ps1
+```
+
+Auf dem Pi liegt das Repository in `~/easy-file-server`; `git push` aktualisiert die Dateien dort
+direkt (`receive.denyCurrentBranch updateInstead`).
+
 ## Benutzung
 
 ```sh
