@@ -6,8 +6,8 @@ from .model import SMBDATA, WRITE, Config, Share
 HEADER = """\
 # ---------------------------------------------------------------------------
 # Verwaltet von filebox - manuelle Änderungen werden überschrieben!
-# Konfiguration ändern:  sudo smb-config
-# Eigene Zusatzoptionen: /etc/samba/smb-config.local.conf
+# Konfiguration ändern:  sudo filebox
+# Eigene Zusatzoptionen: /etc/samba/filebox.local.conf
 # ---------------------------------------------------------------------------
 """
 
@@ -42,7 +42,7 @@ def _yes(flag: bool) -> str:
 
 
 def global_options(cfg: Config) -> list:
-    """Von smb-config gesetzte [global]-Optionen (ohne eigene Zusätze)."""
+    """Von filebox gesetzte [global]-Optionen (ohne eigene Zusätze)."""
     g = cfg.globals
     has_guest = any(s.guest for s in cfg.shares)
     opts = [("workgroup", g.workgroup)]

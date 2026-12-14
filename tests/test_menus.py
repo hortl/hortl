@@ -109,6 +109,19 @@ class MenuFlowTest(unittest.TestCase):
         with open(self.paths.smb_conf, encoding="utf-8") as fh:
             self.assertIn("available = no", fh.read())
 
+    def test_apply_cli_regenerates_conf(self):
+        from smb_config.__main__ import apply_cli
+        from smb_config.backup import BackupPaths
+        from smb_config.model import Share
+        b = self.tmp.name
+        bpaths = BackupPaths(key_dir=os.path.join(b, "keys"), state_dir=os.path.join(b, "state"),
+                             rclone_conf=os.path.join(b, "r.conf"), unit_dir=os.path.join(b, "u"))
+        self.assertEqual(apply_cli(self.paths, bpaths, self.system), 1)  # noch keine config.json
+        Config(shares=[Share(name="daten", path="/srv/daten")]).save(self.paths.config_json)
+        self.assertEqual(apply_cli(self.paths, bpaths, self.system), 0)
+        with open(self.paths.smb_conf, encoding="utf-8") as fh:
+            self.assertIn("[daten]", fh.read())
+
     def test_failed_testparm_rolls_back(self):
         self.cfg = Config()
         app = self.app([("input", "x"), ("input", "/srv/x"), ("input", ""),

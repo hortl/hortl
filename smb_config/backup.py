@@ -4,9 +4,9 @@
 - pCloud:     restic-Repository über rclone in der Cloud.
 
 restic verschlüsselt jedes Repository (AES-256); der Schlüssel liegt nur auf
-dem Pi (/etc/smb-config/backup/<job>.key) und muss zusätzlich sicher
+dem Pi (/etc/filebox/backup/<job>.key) und muss zusätzlich sicher
 aufbewahrt werden. Gestartet wird die Sicherung über systemd-Timer, die
-`smb-config backup run <job>` aufrufen.
+`filebox backup run <job>` aufrufen.
 """
 from __future__ import annotations
 
@@ -23,11 +23,11 @@ from datetime import datetime
 from .model import BackupJob, Config
 
 KIND_LABEL = {"usb": "USB-Platte", "pcloud": "pCloud"}
-TAG = "smb-config"
-EXCLUDES = (".recycle", ".DS_Store", "Thumbs.db", "._*", ".smb-config-restore-*")
-CONFIG_SOURCES = ("/etc/smb-config", "/etc/samba", "/var/lib/samba/private")
+TAG = "filebox"
+EXCLUDES = (".recycle", ".DS_Store", "Thumbs.db", "._*", ".filebox-restore-*")
+CONFIG_SOURCES = ("/etc/filebox", "/etc/samba", "/var/lib/samba/private")
 PCLOUD_HOSTS = {"eu": "eapi.pcloud.com", "us": "api.pcloud.com"}
-SERVICE_TEMPLATE = "smb-config-backup@.service"
+SERVICE_TEMPLATE = "filebox-backup@.service"
 TIME_RE = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
 
 # restic-Rückgabewerte
@@ -36,11 +36,11 @@ RC_OK, RC_PARTIAL = 0, 3
 
 @dataclass
 class BackupPaths:
-    key_dir: str = "/etc/smb-config/backup"
-    state_dir: str = "/var/lib/smb-config"
-    rclone_conf: str = "/etc/smb-config/rclone.conf"
+    key_dir: str = "/etc/filebox/backup"
+    state_dir: str = "/var/lib/filebox"
+    rclone_conf: str = "/etc/filebox/rclone.conf"
     unit_dir: str = "/etc/systemd/system"
-    binary: str = "/usr/local/sbin/smb-config"
+    binary: str = "/usr/local/sbin/filebox"
 
     @classmethod
     def for_dry_run(cls, base: str) -> "BackupPaths":
@@ -57,11 +57,11 @@ class BackupPaths:
 
 
 def timer_name(job: str) -> str:
-    return f"smb-config-backup-{job}.timer"
+    return f"filebox-backup-{job}.timer"
 
 
 def service_name(job: str) -> str:
-    return f"smb-config-backup@{job}.service"
+    return f"filebox-backup@{job}.service"
 
 
 # ---------------------------------------------------------------------------
@@ -167,9 +167,9 @@ def summary_text(summary: dict) -> str:
 # ---------------------------------------------------------------------------
 def service_unit(bp: BackupPaths) -> str:
     return f"""\
-# Erzeugt von smb-config
+# Erzeugt von filebox
 [Unit]
-Description=smb-config Datensicherung %i
+Description=filebox Datensicherung %i
 Wants=network-online.target
 After=network-online.target local-fs.target
 
@@ -183,9 +183,9 @@ IOSchedulingClass=idle
 
 def timer_unit(job: BackupJob) -> str:
     return f"""\
-# Erzeugt von smb-config
+# Erzeugt von filebox
 [Unit]
-Description=smb-config Datensicherung {job.name} täglich {job.time}
+Description=filebox Datensicherung {job.name} täglich {job.time}
 
 [Timer]
 OnCalendar=*-*-* {job.time}:00
@@ -207,7 +207,7 @@ def sync_units(cfg: Config, bp: BackupPaths, system) -> None:
     existing = []
     if os.path.isdir(bp.unit_dir):
         existing = [n for n in os.listdir(bp.unit_dir)
-                    if n.startswith("smb-config-backup-") and n.endswith(".timer")]
+                    if n.startswith("filebox-backup-") and n.endswith(".timer")]
     for name in existing:
         if name not in wanted:
             system.disable_service(name)
@@ -288,7 +288,7 @@ def restore(job: BackupJob, bp: BackupPaths, system, snapshot_id: str, include: 
     Arbeitsordner im selben Share, danach wird das Ergebnis verschoben.
     Liefert (ok, Zielpfad oder Fehlermeldung).
     """
-    tmp = os.path.join(share_path, ".smb-config-restore-" + secrets.token_hex(4))
+    tmp = os.path.join(share_path, ".filebox-restore-" + secrets.token_hex(4))
     proc = system.run(restore_cmd(snapshot_id, tmp, include), env=restic_env(job, bp))
     if proc.returncode != 0:
         system.run(["rm", "-rf", tmp])

@@ -176,19 +176,19 @@ def setup_usb(app, job: BackupJob) -> bool:
                           f"{bk.human_bytes(app.system.free_space(m['target']))}")
              for m in mounts]
     target = ui.menu("Auf welche Platte soll gesichert werden?\n"
-                     "(Die Sicherung landet im Ordner smb-config-backup.)", items,
+                     "(Die Sicherung landet im Ordner filebox-backup.)", items,
                      title="USB-Platte", help=HELP.USB_SELECT)
     if target is None:
         return False
     mount = next(m for m in mounts if m["target"] == target)
-    job.location = posixpath.join(target, "smb-config-backup")
+    job.location = posixpath.join(target, "filebox-backup")
     job.disk_uuid = mount["uuid"]
     if not app.system.in_fstab(target, mount["uuid"]):
         if mount["uuid"] and mount["fstype"] in FSTAB_TYPES:
             if ui.yesno(f"{target} wird nach einem Neustart nicht automatisch eingehängt.\n\n"
                         "Eintrag in /etc/fstab anlegen? Mit der Option 'nofail' startet der Pi "
                         "auch dann normal, wenn die Platte einmal fehlt.\n"
-                        "(Sicherung der alten Datei: /etc/fstab.smb-config.bak)"):
+                        "(Sicherung der alten Datei: /etc/fstab.filebox.bak)"):
                 app.run_cmd(app.system.add_fstab, target, mount["uuid"], mount["fstype"])
         else:
             ui.msgbox(f"Hinweis: {target} steht nicht in /etc/fstab und wird nach einem Neustart "
@@ -297,7 +297,7 @@ def choose_shares(app, job: BackupJob) -> bool:
                   "sobald du welche anlegst.")
     job.include_config = ui.yesno(
         "Zusätzlich die Konfiguration sichern?\n\n"
-        "smb-config, Samba und die Samba-Benutzerdatenbank. Damit lässt sich ein "
+        "filebox, Samba und die Samba-Benutzerdatenbank. Damit lässt sich ein "
         "ausgefallener Pi komplett wiederherstellen. (Empfohlen)", title="Umfang")
     return True
 

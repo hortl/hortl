@@ -149,7 +149,7 @@ def mount_volume(app, vol: dict) -> str | None:
                     "auch nach jedem Neustart. Fehlt die Platte einmal, startet\n"
                     "der Pi trotzdem normal (Option nofail).\n\n"
                     f"Neue Zeile in /etc/fstab:\n{line}\n\n"
-                    "(Sicherung der alten Datei: /etc/fstab.smb-config.bak)",
+                    "(Sicherung der alten Datei: /etc/fstab.filebox.bak)",
                     title="Einbinden"):
         return None
 
@@ -301,7 +301,7 @@ def unmount_menu(app) -> None:
     vols = [v for v in volumes(app) if dk.state(v) == "mounted"]
     fstab = system.read_fstab()
     mounted = {v["mountpoint"] for v in vols}
-    # Einträge aus smb-config, deren Platte gerade fehlt
+    # Einträge aus filebox, deren Platte gerade fehlt
     orphans = []
     lines = fstab.splitlines()
     for i, line in enumerate(lines[1:], 1):

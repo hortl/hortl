@@ -1,10 +1,10 @@
 #!/bin/sh
-# Installiert smb-config nach /opt/smb-config und legt den Befehl
-# /usr/local/sbin/smb-config an.   Aufruf:  sudo ./install.sh
+# Installiert filebox nach /opt/filebox und legt den Befehl
+# /usr/local/sbin/filebox an.   Aufruf:  sudo ./install.sh
 set -e
 
-PREFIX=/opt/smb-config
-BIN=/usr/local/sbin/smb-config
+PREFIX=/opt/filebox
+BIN=/usr/local/sbin/filebox
 SRC=$(cd "$(dirname "$0")" && pwd)
 
 if [ "$(id -u)" -ne 0 ]; then
@@ -36,7 +36,7 @@ if [ -n "$missing" ]; then
         apt-get update
         DEBIAN_FRONTEND=noninteractive apt-get install -y $missing
     else
-        echo "Abgebrochen - smb-config braucht diese Pakete."
+        echo "Abgebrochen - filebox braucht diese Pakete."
         exit 1
     fi
 fi
@@ -53,8 +53,40 @@ if ! installed wsdd2 && ! installed wsdd-server && ! installed wsdd; then
             fi
         done
     else
-        echo "Übersprungen - später über 'smb-config' -> '5 Windows' möglich."
+        echo "Übersprungen - später über 'filebox' -> '5 Windows' möglich."
     fi
+fi
+
+# --- Umzug einer älteren Installation (Name bis 1.4.0: smb-config) ---------
+migrated=0
+if [ -d /etc/smb-config ] && [ ! -d /etc/filebox ]; then
+    echo
+    echo "Gefunden: ältere Installation unter dem Namen 'smb-config'."
+    echo "Einstellungen, Sicherungsschlüssel und frühere Stände ziehen nach /etc/filebox,"
+    echo "/var/backups/filebox und /var/lib/filebox um. Der Befehl heißt danach 'filebox'."
+    if ! ask "Jetzt umziehen?"; then
+        echo "Abgebrochen - nichts wurde verändert."
+        exit 1
+    fi
+    for timer in /etc/systemd/system/smb-config-backup-*.timer; do
+        [ -e "$timer" ] || continue
+        systemctl disable --now "$(basename "$timer")" || true
+        rm -f "$timer"
+    done
+    rm -f /etc/systemd/system/smb-config-backup@.service
+    systemctl daemon-reload || true
+    mv /etc/smb-config /etc/filebox
+    [ -d /var/backups/smb-config ] && mv /var/backups/smb-config /var/backups/filebox
+    [ -d /var/lib/smb-config ] && mv /var/lib/smb-config /var/lib/filebox
+    [ -f /etc/samba/smb-config.local.conf ] && \
+        mv /etc/samba/smb-config.local.conf /etc/samba/filebox.local.conf
+    if grep -q '^# smb-config:' /etc/fstab 2>/dev/null; then
+        cp -a /etc/fstab /etc/fstab.filebox.bak
+        sed -i 's/^# smb-config:/# filebox:/' /etc/fstab
+    fi
+    rm -f /usr/local/sbin/smb-config
+    rm -rf /opt/smb-config
+    migrated=1
 fi
 
 # --- Programm --------------------------------------------------------------
@@ -70,10 +102,16 @@ PYTHONPATH=$PREFIX exec python3 -m smb_config "\$@"
 EOF
 chmod 755 "$BIN"
 
+if [ "$migrated" -eq 1 ]; then
+    echo
+    echo "Erzeuge smb.conf und Sicherungs-Timer unter dem neuen Namen ..."
+    "$BIN" apply || echo "Bitte 'sudo filebox' starten und die Meldung prüfen."
+fi
+
 echo
 PYTHONPATH=$PREFIX python3 -m smb_config.banner || true
 echo
 echo "filebox ist installiert. Starten mit:"
-echo "    sudo smb-config"
+echo "    sudo filebox"
 echo "Probelauf ohne Änderungen:"
-echo "    smb-config --dry-run"
+echo "    filebox --dry-run"

@@ -109,7 +109,7 @@ class BackupJob:
     remote: str = ""                # pcloud: Name des rclone-Remotes
     disk_uuid: str = ""             # usb: UUID des Dateisystems (richtige Platte?)
     shares: list = field(default_factory=list)   # leer = alle Shares (auch künftige)
-    include_config: bool = True     # smb-config-/Samba-Konfiguration mitsichern
+    include_config: bool = True     # filebox-/Samba-Konfiguration mitsichern
     time: str = "03:00"             # tägliche Startzeit
     enabled: bool = True
     keep_daily: int = 7

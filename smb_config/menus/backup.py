@@ -24,9 +24,9 @@ def menu(app) -> None:
     last = None
     while True:
         choice = app.ui.menu("Backup: Daten der Shares sichern und frühere\n"
-                             "Einstellungen von smb-config zurückholen.", [
+                             "Einstellungen von filebox zurückholen.", [
             ("Datensicherung", "Shares automatisch sichern (USB-Platte, pCloud)"),
-            ("Konfiguration", "Frühere smb-config-Einstellungen zurückholen"),
+            ("Konfiguration", "Frühere filebox-Einstellungen zurückholen"),
         ], default=last, title="Backup", help=HELP.BACKUP)
         if choice is None:
             return
@@ -47,7 +47,7 @@ def config_menu(app) -> None:
                       "Vor jeder Änderung wird der vorherige Stand automatisch gesichert "
                       f"(die letzten 10, in {app.paths.backup_dir}).", title="Backup")
             return
-        choice = ui.menu("Gesicherte smb-config-Einstellungen (neueste zuerst).\n"
+        choice = ui.menu("Gesicherte filebox-Einstellungen (neueste zuerst).\n"
                          "Enthält Shares, Rechte, globale Einstellungen und Sicherungsjobs.",
                          [(s, _label(s)) for s in snaps], title="Backup",
                          help=HELP.CONFIG_BACKUP)

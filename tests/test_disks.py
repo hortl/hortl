@@ -86,7 +86,7 @@ class DiskCoreTest(unittest.TestCase):
     def test_fstab_add_remove_roundtrip(self):
         base = "proc /proc proc defaults 0 0\nUUID=x / ext4 defaults 0 1"
         added = dk.fstab_add(base, dk.fstab_line("u1", "/mnt/daten", "ext4", 1), "Datenträger d")
-        self.assertIn("# smb-config: Datenträger d\nUUID=u1", added)
+        self.assertIn("# filebox: Datenträger d\nUUID=u1", added)
         self.assertEqual(dk.fstab_targets(added), ["/proc", "/", "/mnt/daten"])
         removed, n = dk.fstab_remove(added, "/mnt/daten")
         self.assertEqual(n, 1)
@@ -105,7 +105,7 @@ class DiskCoreTest(unittest.TestCase):
         cfg = Config(shares=[Share(name="a", path="/mnt/daten/a"),
                              Share(name="b", path="/mnt/daten/b"),
                              Share(name="c", path="/srv/c")])
-        cfg.backup_jobs = [BackupJob(name="usb", kind="usb", location="/mnt/daten/smb-config-backup")]
+        cfg.backup_jobs = [BackupJob(name="usb", kind="usb", location="/mnt/daten/filebox-backup")]
         fake = {"/mnt/daten": (100, 5), "/": (100, 50)}
         self.assertEqual(dk.low_space(cfg, ["/mnt/daten", "/"], fake.get), ["/mnt/daten 95 %"])
         self.assertEqual(dk.users_of_mount(cfg, "/mnt/daten"), (["a", "b"], ["usb"]))
@@ -160,7 +160,7 @@ class DiskMenuTest(unittest.TestCase):
         self.assertIn(("make_dir", "/mnt/daten"), system.calls)
         self.assertIn(("mount", "/mnt/daten"), system.calls)
         self.assertIn("UUID=data-uuid  /mnt/daten  ext4", system.fstab)
-        self.assertIn("# smb-config: Datenträger Daten", system.fstab)
+        self.assertIn("# filebox: Datenträger Daten", system.fstab)
 
     def test_failed_mount_restores_fstab(self):
         system = DiskSystem(mount_rc=32)
@@ -195,7 +195,7 @@ class DiskMenuTest(unittest.TestCase):
         dmenu.unmount_menu(app)
         self.assertIn(("umount", "/mnt/daten"), system.calls)
         self.assertNotIn("/mnt/daten", system.fstab)
-        self.assertNotIn("smb-config", system.fstab)
+        self.assertNotIn("filebox", system.fstab)
 
     def test_orphan_fstab_entry_offered(self):
         fstab = dk.fstab_add("", dk.fstab_line("gone", "/mnt/alt", "ext4", 1), "Datenträger")

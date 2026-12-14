@@ -1,3 +1,3 @@
-"""filebox (Befehl: smb-config) – Samba im Stil von raspi-config konfigurieren."""
+"""filebox – Samba im Stil von raspi-config konfigurieren."""
 
-__version__ = "1.4.1"
+__version__ = "1.5.0"

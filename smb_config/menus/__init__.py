@@ -1,1 +1,1 @@
-"""Untermenüs von smb-config."""
+"""Untermenüs von filebox."""

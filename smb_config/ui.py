@@ -24,7 +24,7 @@ def safe_text(text: str) -> str:
 
 
 class UI:
-    def __init__(self, title: str = "smb-config", backtitle: str = ""):
+    def __init__(self, title: str = "filebox", backtitle: str = ""):
         self.title = title
         self.backtitle = backtitle
 
@@ -137,7 +137,7 @@ class UI:
 
     def textbox(self, content, title=None):
         h, w, _ = self._size()
-        fd, path = tempfile.mkstemp(prefix="smb-config-", suffix=".txt")
+        fd, path = tempfile.mkstemp(prefix="filebox-", suffix=".txt")
         try:
             with os.fdopen(fd, "w", encoding="utf-8") as fh:
                 fh.write(content if content.strip() else "(keine Ausgabe)")

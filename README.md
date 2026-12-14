@@ -4,20 +4,23 @@ Samba auf dem Raspberry Pi im Stil von `raspi-config` einrichten: Shares, Benutz
 Gruppen und Zugriffsrechte über Menüs anlegen, ändern und löschen. Die `smb.conf`
 wird automatisch erzeugt, geprüft, gesichert und Samba neu geladen.
 
-Der Befehl auf dem Pi heißt weiterhin `smb-config`. Details zum Aufbau: [SPEC.md](SPEC.md)
+Befehl auf dem Pi: `sudo filebox`. Details zum Aufbau: [SPEC.md](SPEC.md)
+
+Bis Version 1.4.0 hieß das Programm `smb-config`. `install.sh` erkennt eine solche Installation
+und zieht Einstellungen, Schlüssel und Sicherungs-Timer nach Rückfrage auf `filebox` um.
 
 ## Installation
 
 Projektordner auf den Pi kopieren, z. B. von Windows aus:
 
 ```powershell
-scp -r D:\Claude\smb-config pi@raspberrypi:~/
+scp -r D:\Claude\filebox pi@raspberrypi:~/
 ```
 
 Auf dem Pi:
 
 ```sh
-cd ~/smb-config
+cd ~/filebox
 chmod +x install.sh uninstall.sh
 sudo ./install.sh
 ```
@@ -38,14 +41,15 @@ Danach bringt jedes Update den zuletzt **committeten** Stand auf den Pi und inst
 powershell -ExecutionPolicy Bypass -File .\deploy.ps1
 ```
 
-Auf dem Pi liegt das Repository in `~/easy-file-server`; `git push` aktualisiert die Dateien dort
+Auf dem Pi liegt das Repository in `~/filebox`; `git push` aktualisiert die Dateien dort
 direkt (`receive.denyCurrentBranch updateInstead`).
 
 ## Benutzung
 
 ```sh
-sudo smb-config            # normal
-smb-config --dry-run       # Probelauf: ändert nichts, zeigt die Befehle am Ende an
+sudo filebox            # normal
+filebox --dry-run       # Probelauf: ändert nichts, zeigt die Befehle am Ende an
+sudo filebox apply      # smb.conf und Sicherungs-Timer ohne Menü neu erzeugen
 ```
 
 Typischer Ablauf:
@@ -83,7 +87,7 @@ Automatische, **verschlüsselte** Sicherung der Shares mit [restic](https://rest
   Die Sicherung läuft nur, wenn genau diese Platte eingehängt ist.
 - **pCloud**: `+` → *pCloud*. Einmalig am Windows-PC
   [rclone](https://rclone.org/downloads/) entpacken und `.\rclone.exe authorize "pcloud"`
-  ausführen, den ausgegebenen Block in smb-config einfügen.
+  ausführen, den ausgegebenen Block in filebox einfügen.
 
 Die Sicherung läuft täglich zur gewählten Uhrzeit (wird nachgeholt, wenn der Pi aus war),
 alte Stände werden nach der Aufbewahrungsregel entfernt (Standard: 7 Tage, 4 Wochen, 12 Monate).
@@ -95,9 +99,9 @@ Wiederherstellen legt immer einen neuen Ordner `Wiederhergestellt_<datum>` im Sh
 Auf der Kommandozeile:
 
 ```sh
-sudo smb-config backup status
-sudo smb-config backup run usb
-journalctl -u smb-config-backup@usb      # Log
+sudo filebox backup status
+sudo filebox backup run usb
+journalctl -u filebox-backup@usb      # Log
 ```
 
 ### Datenträger (Menü 8)
@@ -120,14 +124,14 @@ Linux-Konto in die Gruppe `smbdata` aufgenommen wird. Für Docker-Container zeig
 
 | Datei | Zweck |
 |---|---|
-| `/etc/smb-config/config.json` | Konfiguration von smb-config (Quelle der Wahrheit) |
+| `/etc/filebox/config.json` | Konfiguration von filebox (Quelle der Wahrheit) |
 | `/etc/samba/smb.conf` | wird erzeugt – nicht von Hand bearbeiten |
-| `/etc/samba/smb-config.local.conf` | eigene Zusatzoptionen für `[global]` (optional, wird eingebunden) |
-| `/var/backups/smb-config/` | Sicherungen der Konfiguration (letzte 10) + `smb.conf.original` |
-| `/etc/smb-config/backup/<job>.key` | Schlüssel der Datensicherung – **zusätzlich extern aufbewahren!** |
-| `/etc/smb-config/rclone.conf` | pCloud-Zugang (rclone) |
-| `/var/lib/smb-config/backup-<job>.json` | Ergebnis des letzten Sicherungslaufs |
-| `/etc/fstab.smb-config.bak` | Stand der fstab vor der letzten Änderung durch Menü 8 |
+| `/etc/samba/filebox.local.conf` | eigene Zusatzoptionen für `[global]` (optional, wird eingebunden) |
+| `/var/backups/filebox/` | Sicherungen der Konfiguration (letzte 10) + `smb.conf.original` |
+| `/etc/filebox/backup/<job>.key` | Schlüssel der Datensicherung – **zusätzlich extern aufbewahren!** |
+| `/etc/filebox/rclone.conf` | pCloud-Zugang (rclone) |
+| `/var/lib/filebox/backup-<job>.json` | Ergebnis des letzten Sicherungslaufs |
+| `/etc/fstab.filebox.bak` | Stand der fstab vor der letzten Änderung durch Menü 8 |
 
 ## Rechte-Modell
 

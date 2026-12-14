@@ -78,11 +78,11 @@ class TempCase(unittest.TestCase):
         b = self.tmp.name
         self.bp = bk.BackupPaths(key_dir=os.path.join(b, "keys"), state_dir=os.path.join(b, "state"),
                                  rclone_conf=os.path.join(b, "rclone.conf"),
-                                 unit_dir=os.path.join(b, "units"), binary="/usr/local/sbin/smb-config")
+                                 unit_dir=os.path.join(b, "units"), binary="/usr/local/sbin/filebox")
         self.share_dir = os.path.join(b, "srv", "daten")
         os.makedirs(self.share_dir)
         self.cfg = Config(shares=[Share("daten", self.share_dir), Share("fotos", "/srv/fotos")])
-        self.usb = BackupJob("usb", "usb", "/mnt/backup/smb-config-backup", disk_uuid="U1")
+        self.usb = BackupJob("usb", "usb", "/mnt/backup/filebox-backup", disk_uuid="U1")
         self.cloud = BackupJob("pcloud", "pcloud", "Backups/pi", remote="pc", upload_limit=500)
         self.cfg.backup_jobs = [self.usb, self.cloud]
 
@@ -97,7 +97,7 @@ class TempCase(unittest.TestCase):
 
 class CommandTest(TempCase):
     def test_repository_and_env(self):
-        self.assertEqual(bk.repository(self.usb), "/mnt/backup/smb-config-backup")
+        self.assertEqual(bk.repository(self.usb), "/mnt/backup/filebox-backup")
         self.assertEqual(bk.repository(self.cloud), "rclone:pc:Backups/pi")
         env = bk.restic_env(self.cloud, self.bp)
         self.assertEqual(env["RESTIC_PASSWORD_FILE"], self.bp.key_file("pcloud"))
@@ -106,7 +106,7 @@ class CommandTest(TempCase):
     def test_backup_cmd(self):
         cmd = bk.backup_cmd(self.usb, ["/srv/a"])
         self.assertEqual(cmd[:2], ["restic", "backup"])
-        self.assertIn("/mnt/backup/smb-config-backup", cmd)       # Repo ausgeschlossen
+        self.assertIn("/mnt/backup/filebox-backup", cmd)       # Repo ausgeschlossen
         self.assertIn(".recycle", cmd)
         self.assertNotIn("--limit-upload", cmd)
         self.assertEqual(cmd[-1], "/srv/a")
@@ -140,7 +140,7 @@ class CommandTest(TempCase):
     def test_units(self):
         self.assertIn("OnCalendar=*-*-* 03:00:00", bk.timer_unit(self.usb))
         self.assertIn("Persistent=true", bk.timer_unit(self.usb))
-        self.assertIn("ExecStart=/usr/local/sbin/smb-config backup run %i", bk.service_unit(self.bp))
+        self.assertIn("ExecStart=/usr/local/sbin/filebox backup run %i", bk.service_unit(self.bp))
 
 
 class TokenTest(unittest.TestCase):
@@ -297,7 +297,7 @@ class RepositoryTest(TempCase):
         ok, result = bk.restore(self.usb, self.bp, sys_, "abc", include, self.share_dir, final)
         self.assertTrue(ok, result)
         self.assertTrue(os.path.exists(os.path.join(final, "Fotos", "bild.jpg")))
-        self.assertEqual([n for n in os.listdir(self.share_dir) if n.startswith(".smb-config")], [])
+        self.assertEqual([n for n in os.listdir(self.share_dir) if n.startswith(".filebox")], [])
 
     def test_restore_missing_path(self):
         sys_ = FakeSystem({"restic restore": done()})
@@ -362,7 +362,7 @@ class MenuFlowTest(TempCase):
         job = app.cfg.find_job("usb")
         self.assertIsNotNone(job)
         self.assertEqual((job.location, job.disk_uuid, job.shares, job.time),
-                         ("/mnt/backup/smb-config-backup", "U1", ["daten"], "02:30"))
+                         ("/mnt/backup/filebox-backup", "U1", ["daten"], "02:30"))
         self.assertIn(["add_fstab", "/mnt/backup", "U1", "ext4"], sys_.calls)
         self.assertIn(["restic", "init"], sys_.calls)
         self.assertTrue(os.path.exists(self.bp.key_file("usb")))
