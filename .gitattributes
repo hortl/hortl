@@ -1,0 +1,2 @@
+# Der Pi braucht LF-Zeilenenden (sonst bricht install.sh mit "bad interpreter" ab)
+* text=auto eol=lf
