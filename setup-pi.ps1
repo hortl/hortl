@@ -1,5 +1,5 @@
 <#
-Einmalige Einrichtung: Updates von Easy File Server per Git ueber SSH auf den Pi.
+Einmalige Einrichtung: Updates von filebox per Git ueber SSH auf den Pi.
 
 Aufruf (im Projektordner):
     .\setup-pi.ps1 -User <benutzername-auf-dem-pi>

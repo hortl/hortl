@@ -1,6 +1,4 @@
-# Easy File Server
-
-*Concept by Ralph Schnackenberg and Design by "claude"*
+# filebox
 
 Samba auf dem Raspberry Pi im Stil von `raspi-config` einrichten: Shares, Benutzer,
 Gruppen und Zugriffsrechte über Menüs anlegen, ändern und löschen. Die `smb.conf`

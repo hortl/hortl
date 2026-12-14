@@ -157,17 +157,15 @@ class AuthLogTest(unittest.TestCase):
 
 class BannerTest(unittest.TestCase):
     def test_banner_shape(self):
-        self.assertEqual(len(BANNER), 6)
+        self.assertIn(len(BANNER), (5, 6))  # 6 nur mit Unterlängen (g, y)
         self.assertLessEqual(max(map(len, BANNER)), 80)
         self.assertNotIn("||", "\n".join(BANNER))  # sauber verschmolzen
 
     def test_subtitle(self):
         text = banner(subtitle("9.8.7"))
         lines = text.split("\n")
-        self.assertIn("Samba einfach konfigurieren", lines[-3])
-        self.assertEqual(lines[-2].strip(), "Version 9.8.7")
-        self.assertEqual(lines[-1].strip(),
-                         'Concept by Ralph Schnackenberg and Design by "claude"')
+        self.assertEqual(lines[-2], "")
+        self.assertEqual(lines[-1].strip(), "Version 9.8.7")
 
 
 class GlobalMenuFlowTest(unittest.TestCase):

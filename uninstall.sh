@@ -23,7 +23,7 @@ systemctl daemon-reload || true
 rm -f /usr/local/sbin/smb-config
 rm -rf /opt/smb-config
 
-echo "Easy File Server wurde entfernt."
+echo "filebox wurde entfernt."
 [ "$found_timer" -eq 1 ] && echo "Die automatischen Datensicherungen wurden abgeschaltet."
 echo "Unverändert geblieben sind:"
 echo "  /etc/samba/smb.conf            (läuft weiter wie bisher)"

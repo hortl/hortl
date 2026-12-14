@@ -24,6 +24,7 @@ _FONT = {
     "f": ["  __ ", " / _|", "| |_ ", "|  _|", "|_|  ", "     "],
     "i": [" _ ", "(_)", "| |", "| |", "|_|", "   "],
     "g": ["       ", "  __ _ ", " / _` |", "| (_| |", " \\__, |", " |___/ "],
+    "x": ["      ", "__  __", "\\ \\/ /", " >  < ", "/_/\\_\\", "      "],
 }
 
 
@@ -105,15 +106,13 @@ def big_text(text: str, gap: int = 2) -> list:
     return [row.rstrip() for row in rows if row.strip()]
 
 
-APP_NAME = "Easy File Server"
+APP_NAME = "filebox"
 BANNER = big_text(APP_NAME)
 BANNER_WIDTH = max(len(line) for line in BANNER)
 
 
 def subtitle(version: str) -> str:
-    return ("Samba einfach konfigurieren\n"
-            f"Version {version}\n"
-            'Concept by Ralph Schnackenberg and Design by "claude"')
+    return f"Version {version}"
 
 
 def banner(sub: str = "") -> str:

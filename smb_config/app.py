@@ -104,7 +104,7 @@ class App:
         if cols >= BANNER_WIDTH + 12 and rows >= 8 + art_lines + 1 + head_lines + menu_items + 2:
             centered = "\n".join(line.center(BANNER_WIDTH).rstrip() for line in stats.split("\n"))
             return f"{art}\n\n{centered}"
-        return f"{APP_NAME} {__version__} - Samba einfach konfigurieren\n{stats}"
+        return f"{APP_NAME} {__version__}\n{stats}"
 
     def run(self) -> None:
         from .menus import backup, disks, groups, settings, shares, status, users

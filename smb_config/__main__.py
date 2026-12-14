@@ -131,7 +131,7 @@ def main(argv=None) -> int:
         paths = Paths()
         bpaths = BackupPaths()
     system = System(dry_run=args.dry_run)
-    ui = UI(title=APP_NAME, backtitle=f"{APP_NAME} {__version__} - Samba einfach konfigurieren"
+    ui = UI(title=APP_NAME, backtitle=f"{APP_NAME} {__version__}"
             + ("  [PROBELAUF - keine Änderungen am System]" if args.dry_run else ""))
     lock = _lock(paths.lock_file)
 

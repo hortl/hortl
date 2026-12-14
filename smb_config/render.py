@@ -5,7 +5,7 @@ from .model import SMBDATA, WRITE, Config, Share
 
 HEADER = """\
 # ---------------------------------------------------------------------------
-# Verwaltet von Easy File Server - manuelle Änderungen werden überschrieben!
+# Verwaltet von filebox - manuelle Änderungen werden überschrieben!
 # Konfiguration ändern:  sudo smb-config
 # Eigene Zusatzoptionen: /etc/samba/smb-config.local.conf
 # ---------------------------------------------------------------------------

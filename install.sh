@@ -73,7 +73,7 @@ chmod 755 "$BIN"
 echo
 PYTHONPATH=$PREFIX python3 -m smb_config.banner || true
 echo
-echo "Easy File Server ist installiert. Starten mit:"
+echo "filebox ist installiert. Starten mit:"
 echo "    sudo smb-config"
 echo "Probelauf ohne Änderungen:"
 echo "    smb-config --dry-run"

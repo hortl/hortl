@@ -4,14 +4,13 @@ Zeilen höchstens 72 Zeichen, damit whiptail nichts abschneidet.
 """
 
 MAIN = r"""
-EASY FILE SERVER - SAMBA EINFACH KONFIGURIEREN
+FILEBOX
 
-Easy File Server richtet Samba-Freigaben auf dem Raspberry Pi ein,
-sodass Windows-Rechner sie im Datei-Explorer nutzen können.
+filebox richtet Samba-Freigaben auf dem Raspberry Pi ein, sodass
+Windows-Rechner sie im Datei-Explorer nutzen können.
 Gestartet wird es mit:  sudo smb-config
-Concept by Ralph Schnackenberg and Design by "claude"
 
-So arbeitet Easy File Server
+So arbeitet filebox
   Alle Einstellungen liegen in /etc/smb-config/config.json. Daraus
   wird die Datei /etc/samba/smb.conf vollständig erzeugt. Nach jeder
   gespeicherten Änderung
