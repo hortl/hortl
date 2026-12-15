@@ -566,9 +566,12 @@ Warnung bei wenig Platz
   im Hauptmenü und hier ein Hinweis "(!) Wenig Speicherplatz".
 
 Sicherheit
-  Die Systemplatte (SD-Karte) wird nie zum Formatieren oder
-  Aushängen angeboten. Vor jeder Änderung an /etc/fstab wird die
-  alte Datei als /etc/fstab.filebox.bak gesichert.
+  Die Systemplatte (SD-Karte oder Boot-SSD) wird nie zum
+  Formatieren angeboten, ihre System-Partitionen nie zum
+  Aushängen. Eine zusätzliche Datenpartition auf der Boot-SSD
+  (z. B. /dev/nvme0n1p3) kann aber eingebunden werden. Vor jeder
+  Änderung an /etc/fstab wird die alte Datei als
+  /etc/fstab.filebox.bak gesichert.
 """
 
 DISK_MOUNT = r"""

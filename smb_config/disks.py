@@ -23,7 +23,8 @@ FSTAB_MARK = "# filebox:"
 WARN_PERCENT = 90                               # ab hier "wenig Platz"
 LABEL_RE = re.compile(r"^[A-Za-z0-9_-]{1,11}$")  # passt für ext4 (16) und exFAT (11)
 
-LSBLK_COLUMNS = "NAME,PATH,SIZE,TYPE,FSTYPE,LABEL,UUID,MOUNTPOINT,MODEL,TRAN,PKNAME"
+SYSTEM_MOUNTS = ("/", "/boot", "/boot/firmware", "[SWAP]")
+LSBLK_COLUMNS ="NAME,PATH,SIZE,TYPE,FSTYPE,LABEL,UUID,MOUNTPOINT,MODEL,TRAN,PKNAME"
 
 
 # ---- Erkennen ----------------------------------------------------------------
@@ -64,21 +65,24 @@ def parse_lsblk(text: str) -> list:
             continue
         walk(dev, None)
 
-    system_disks = {v["disk"] for v in volumes
-                    if v["mountpoint"] in ("/", "/boot", "/boot/firmware", "[SWAP]")}
+    system_disks = {v["disk"] for v in volumes if v["mountpoint"] in SYSTEM_MOUNTS}
     for v in volumes:
-        v["system"] = v["disk"] in system_disks
+        # Gesperrt: die ganze Systemplatte (nie formatieren) und ihre System-Partitionen.
+        # Eine zusätzliche Datenpartition auf der Boot-SSD bleibt einbindbar.
+        v["system_disk"] = v["disk"] in system_disks
+        v["system"] = v["mountpoint"] in SYSTEM_MOUNTS or (
+            v["type"] == "disk" and v["system_disk"])
     return volumes
 
 
 def state(vol: dict) -> str:
     """system | mounted | ready (Dateisystem vorhanden) | unknown_fs | empty | parted"""
+    if vol["type"] == "disk" and vol["children"]:
+        return "parted"          # Platte mit Partitionen - die Partitionen zählen
     if vol["system"]:
         return "system"
     if vol["mountpoint"]:
         return "mounted"
-    if vol["type"] == "disk" and vol["children"]:
-        return "parted"          # Platte mit Partitionen - die Partitionen zählen
     if vol["fstype"] in MOUNTABLE_FS:
         return "ready"
     if vol["fstype"]:
@@ -87,7 +91,7 @@ def state(vol: dict) -> str:
 
 
 STATE_LABEL = {
-    "system": "Systemplatte (SD-Karte) - wird nicht angefasst",
+    "system": "System (Betriebssystem) - wird nicht angefasst",
     "mounted": "eingebunden",
     "ready": "bereit zum Einbinden",
     "unknown_fs": "unbekanntes Dateisystem",

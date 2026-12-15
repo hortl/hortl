@@ -180,8 +180,17 @@ def mount_menu(app) -> None:
     vols = volumes(app)
     ready = [v for v in vols if dk.state(v) == "ready"]
     if not ready:
-        empty = [v["path"] for v in vols if dk.state(v) == "empty"]
-        if empty:
+        empty = [v["path"] for v in vols if dk.state(v) == "empty" and not v["system_disk"]]
+        on_system = [v["path"] for v in vols if dk.state(v) == "empty" and v["system_disk"]
+                     and v["type"] == "part"]
+        if on_system:
+            ui.msgbox("Auf der Systemplatte gibt es eine Partition ohne Dateisystem:\n"
+                      f"  {', '.join(on_system)}\n\n"
+                      "Die Systemplatte formatiert filebox aus Sicherheitsgründen nie selbst.\n"
+                      "Einmalig im Terminal (prüfe den Namen genau!):\n"
+                      f"  sudo mkfs.ext4 -m 0 -L daten {on_system[0]}\n\n"
+                      "Danach hier 'Einbinden' wählen.", title="Einbinden")
+        elif empty:
             ui.msgbox("Keine Platte mit Dateisystem gefunden.\n\n"
                       f"Leer: {', '.join(empty)} - zuerst unter 'Vorbereiten' formatieren.")
         else:

@@ -49,6 +49,29 @@ class DiskCoreTest(unittest.TestCase):
         self.assertEqual(self.vols["/dev/sda1"]["disk"], "/dev/sda")
         self.assertEqual(self.vols["/dev/sda"]["model"], "Samsung T7")
 
+    def test_data_partition_on_boot_ssd(self):
+        """Pi 5 bootet von NVMe; p3 ist eine Datenpartition auf derselben SSD."""
+        text = json.dumps({"blockdevices": [
+            {"name": "nvme0n1", "path": "/dev/nvme0n1", "size": 1000000000000, "type": "disk",
+             "children": [
+                 {"name": "nvme0n1p1", "path": "/dev/nvme0n1p1", "size": 5, "type": "part",
+                  "fstype": "vfat", "mountpoint": "/boot/firmware", "uuid": "b"},
+                 {"name": "nvme0n1p2", "path": "/dev/nvme0n1p2", "size": 5, "type": "part",
+                  "fstype": "ext4", "mountpoint": "/", "uuid": "r"},
+                 {"name": "nvme0n1p3", "path": "/dev/nvme0n1p3", "size": 9, "type": "part",
+                  "fstype": "ext4", "label": "daten", "uuid": "d", "mountpoint": None},
+                 {"name": "nvme0n1p4", "path": "/dev/nvme0n1p4", "size": 9, "type": "part",
+                  "fstype": None, "mountpoint": None}]}]})
+        vols = {v["path"]: v for v in dk.parse_lsblk(text)}
+        self.assertEqual(dk.state(vols["/dev/nvme0n1p1"]), "system")
+        self.assertEqual(dk.state(vols["/dev/nvme0n1p2"]), "system")
+        self.assertEqual(dk.state(vols["/dev/nvme0n1p3"]), "ready")      # einbindbar
+        self.assertEqual(dk.state(vols["/dev/nvme0n1p4"]), "empty")
+        self.assertTrue(vols["/dev/nvme0n1p4"]["system_disk"])
+        self.assertEqual(dmenu.format_candidates(list(vols.values())), [])  # nie formatieren
+        vols["/dev/nvme0n1p3"]["mountpoint"] = "/mnt/daten"
+        self.assertEqual(dk.state(vols["/dev/nvme0n1p3"]), "mounted")    # aushängbar
+
     def test_format_candidates_never_system(self):
         paths = [v["path"] for v in dmenu.format_candidates(list(self.vols.values()))]
         self.assertEqual(paths, ["/dev/sda", "/dev/sdb"])
