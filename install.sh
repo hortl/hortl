@@ -34,7 +34,7 @@ if [ -n "$missing" ]; then
     echo "Folgende Pakete fehlen:$missing"
     if ask "Jetzt installieren?"; then
         apt-get update
-        DEBIAN_FRONTEND=noninteractive apt-get install -y $missing
+        DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends $missing
     else
         echo "Abgebrochen - filebox braucht diese Pakete."
         exit 1
