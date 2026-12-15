@@ -52,7 +52,7 @@ if ($LASTEXITCODE -eq 0) {
     Write-Host "Anmeldung per Schluessel klappt bereits."
 } else {
     Write-Host "Bitte EINMAL das Passwort von $target eingeben:"
-    ssh $target "umask 077; mkdir -p ~/.ssh; touch ~/.ssh/authorized_keys; grep -qxF '$pub' ~/.ssh/authorized_keys || echo '$pub' >> ~/.ssh/authorized_keys"
+    ssh -o StrictHostKeyChecking=accept-new $target "umask 077; mkdir -p ~/.ssh; touch ~/.ssh/authorized_keys; grep -qxF '$pub' ~/.ssh/authorized_keys || echo '$pub' >> ~/.ssh/authorized_keys"
     if ($LASTEXITCODE -ne 0) { Fail "Verbindung zu $target fehlgeschlagen (Adresse, Name, Passwort?)." }
 }
 
