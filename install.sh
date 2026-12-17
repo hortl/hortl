@@ -160,6 +160,7 @@ find "$PREFIX" -name "__pycache__" -type d -exec rm -rf {} +
 chmod -R u=rwX,go=rX "$PREFIX"
 chmod 755 "$PREFIX/uninstall.sh"
 
+mkdir -p "$(dirname "$BIN")"
 cat > "$BIN" <<EOF
 #!/bin/sh
 PYTHONPATH=$PREFIX exec python3 -m hortl "\$@"
