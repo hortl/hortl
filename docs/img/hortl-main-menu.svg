@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 883 600" width="883" height="600" role="img" aria-label="hortl main menu in the terminal">
+<rect width="100%" height="100%" fill="#1b1b1b"/>
+<g font-family="DejaVu Sans Mono,Menlo,Consolas,monospace" font-size="16" style="white-space:pre">
+<rect x="0.0" y="0" width="471.0" height="20" fill="#1f4fa8"/>
+<text x="0.0" y="15" fill="#d4d4d4" textLength="105.6" lengthAdjust="spacingAndGlyphs">hortl 2.2.1</text>
+<text x="124.8" y="15" fill="#d4d4d4" textLength="345.6" lengthAdjust="spacingAndGlyphs">[DRY RUN - no changes to the system]</text>
+<rect x="470.4" y="0" width="413.4" height="20" fill="#1f4fa8"/>
+<rect x="0.0" y="20" width="67.8" height="20" fill="#1f4fa8"/>
+<rect x="67.2" y="20" width="317.4" height="20" fill="#d4d4d4"/>
+<text x="67.2" y="35" fill="#1b1b1b" textLength="307.2" lengthAdjust="spacingAndGlyphs">┌──────────────────────────────┤</text>
+<rect x="384.0" y="20" width="106.2" height="20" fill="#d4d4d4"/>
+<text x="384.0" y="35" fill="#b83a3a" textLength="105.6" lengthAdjust="spacingAndGlyphs">hortl 2.2.1</text>
+<rect x="489.6" y="20" width="327.0" height="20" fill="#d4d4d4"/>
+<text x="499.2" y="35" fill="#1b1b1b" textLength="316.8" lengthAdjust="spacingAndGlyphs">├───────────────────────────────┐</text>
+<rect x="816.0" y="20" width="67.8" height="20" fill="#1f4fa8"/>
+<rect x="0.0" y="40" width="67.8" height="20" fill="#1f4fa8"/>
+<rect x="67.2" y="40" width="749.4" height="20" fill="#d4d4d4"/>
+<text x="67.2" y="55" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="96.0" y="55" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">_</text>
+<text x="259.2" y="55" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">_</text>
+<text x="297.6" y="55" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">_</text>
+<text x="806.4" y="55" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="816.0" y="40" width="10.2" height="20" fill="#1b1b1b"/>
+<rect x="825.6" y="40" width="58.2" height="20" fill="#1f4fa8"/>
+<rect x="0.0" y="60" width="67.8" height="20" fill="#1f4fa8"/>
+<rect x="67.2" y="60" width="749.4" height="20" fill="#d4d4d4"/>
+<text x="67.2" y="75" fill="#1b1b1b" textLength="67.2" lengthAdjust="spacingAndGlyphs">│ | |__</text>
+<text x="163.2" y="75" fill="#1b1b1b" textLength="28.8" lengthAdjust="spacingAndGlyphs">___</text>
+<text x="211.2" y="75" fill="#1b1b1b" textLength="105.6" lengthAdjust="spacingAndGlyphs">_ __| |_| |</text>
+<text x="806.4" y="75" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="816.0" y="60" width="10.2" height="20" fill="#1b1b1b"/>
+<rect x="825.6" y="60" width="58.2" height="20" fill="#1f4fa8"/>
+<rect x="0.0" y="80" width="67.8" height="20" fill="#1f4fa8"/>
+<rect x="67.2" y="80" width="749.4" height="20" fill="#d4d4d4"/>
+<text x="67.2" y="95" fill="#1b1b1b" textLength="249.6" lengthAdjust="spacingAndGlyphs">│ | &#x27;_ \ / _ \| &#x27;__| __| |</text>
+<text x="806.4" y="95" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="816.0" y="80" width="10.2" height="20" fill="#1b1b1b"/>
+<rect x="825.6" y="80" width="58.2" height="20" fill="#1f4fa8"/>
+<rect x="0.0" y="100" width="67.8" height="20" fill="#1f4fa8"/>
+<rect x="67.2" y="100" width="749.4" height="20" fill="#d4d4d4"/>
+<text x="67.2" y="115" fill="#1b1b1b" textLength="163.2" lengthAdjust="spacingAndGlyphs">│ | | | | (_) | |</text>
+<text x="249.6" y="115" fill="#1b1b1b" textLength="67.2" lengthAdjust="spacingAndGlyphs">| |_| |</text>
+<text x="806.4" y="115" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="816.0" y="100" width="10.2" height="20" fill="#1b1b1b"/>
+<rect x="825.6" y="100" width="58.2" height="20" fill="#1f4fa8"/>
+<rect x="0.0" y="120" width="67.8" height="20" fill="#1f4fa8"/>
+<rect x="67.2" y="120" width="749.4" height="20" fill="#d4d4d4"/>
+<text x="67.2" y="135" fill="#1b1b1b" textLength="163.2" lengthAdjust="spacingAndGlyphs">│ |_| |_|\___/|_|</text>
+<text x="259.2" y="135" fill="#1b1b1b" textLength="57.6" lengthAdjust="spacingAndGlyphs">\__|_|</text>
+<text x="806.4" y="135" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="816.0" y="120" width="10.2" height="20" fill="#1b1b1b"/>
+<rect x="825.6" y="120" width="58.2" height="20" fill="#1f4fa8"/>
+<rect x="0.0" y="140" width="67.8" height="20" fill="#1f4fa8"/>
+<rect x="67.2" y="140" width="749.4" height="20" fill="#d4d4d4"/>
+<text x="67.2" y="155" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="806.4" y="155" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="816.0" y="140" width="10.2" height="20" fill="#1b1b1b"/>
+<rect x="825.6" y="140" width="58.2" height="20" fill="#1f4fa8"/>
+<rect x="0.0" y="160" width="67.8" height="20" fill="#1f4fa8"/>
+<rect x="67.2" y="160" width="749.4" height="20" fill="#d4d4d4"/>
+<text x="67.2" y="175" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="134.4" y="175" fill="#1b1b1b" textLength="124.8" lengthAdjust="spacingAndGlyphs">Version 2.2.1</text>
+<text x="806.4" y="175" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="816.0" y="160" width="10.2" height="20" fill="#1b1b1b"/>
+<rect x="825.6" y="160" width="58.2" height="20" fill="#1f4fa8"/>
+<rect x="0.0" y="180" width="67.8" height="20" fill="#1f4fa8"/>
+<rect x="67.2" y="180" width="749.4" height="20" fill="#d4d4d4"/>
+<text x="67.2" y="195" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="806.4" y="195" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="816.0" y="180" width="10.2" height="20" fill="#1b1b1b"/>
+<rect x="825.6" y="180" width="58.2" height="20" fill="#1f4fa8"/>
+<rect x="0.0" y="200" width="67.8" height="20" fill="#1f4fa8"/>
+<rect x="67.2" y="200" width="749.4" height="20" fill="#d4d4d4"/>
+<text x="67.2" y="215" fill="#1b1b1b" textLength="355.2" lengthAdjust="spacingAndGlyphs">│ 3 share(s) · 3 user(s) · 1 group(s)</text>
+<text x="441.6" y="215" fill="#1b1b1b" textLength="86.4" lengthAdjust="spacingAndGlyphs">[DRY RUN]</text>
+<text x="806.4" y="215" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="816.0" y="200" width="10.2" height="20" fill="#1b1b1b"/>
+<rect x="825.6" y="200" width="58.2" height="20" fill="#1f4fa8"/>
+<rect x="0.0" y="220" width="67.8" height="20" fill="#1f4fa8"/>
+<rect x="67.2" y="220" width="749.4" height="20" fill="#d4d4d4"/>
+<text x="67.2" y="235" fill="#1b1b1b" textLength="441.6" lengthAdjust="spacingAndGlyphs">│ Choose an area - explanations under &#x27;? Help&#x27;</text>
+<text x="806.4" y="235" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="816.0" y="220" width="10.2" height="20" fill="#1b1b1b"/>
+<rect x="825.6" y="220" width="58.2" height="20" fill="#1f4fa8"/>
+<rect x="0.0" y="240" width="67.8" height="20" fill="#1f4fa8"/>
+<rect x="67.2" y="240" width="749.4" height="20" fill="#d4d4d4"/>
+<text x="67.2" y="255" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="806.4" y="255" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="816.0" y="240" width="10.2" height="20" fill="#1b1b1b"/>
+<rect x="825.6" y="240" width="58.2" height="20" fill="#1f4fa8"/>
+<rect x="0.0" y="260" width="67.8" height="20" fill="#1f4fa8"/>
+<rect x="67.2" y="260" width="96.6" height="20" fill="#d4d4d4"/>
+<text x="67.2" y="275" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="163.2" y="260" width="547.8" height="20" fill="#b83a3a"/>
+<text x="163.2" y="275" fill="#d4d4d4" textLength="76.8" lengthAdjust="spacingAndGlyphs">1 Shares</text>
+<text x="297.6" y="275" fill="#d4d4d4" textLength="364.8" lengthAdjust="spacingAndGlyphs">Shared folders and their access rights</text>
+<rect x="710.4" y="260" width="106.2" height="20" fill="#d4d4d4"/>
+<text x="806.4" y="275" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="816.0" y="260" width="10.2" height="20" fill="#1b1b1b"/>
+<rect x="825.6" y="260" width="58.2" height="20" fill="#1f4fa8"/>
+<rect x="0.0" y="280" width="67.8" height="20" fill="#1f4fa8"/>
+<rect x="67.2" y="280" width="749.4" height="20" fill="#d4d4d4"/>
+<text x="67.2" y="295" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="163.2" y="295" fill="#1b1b1b" textLength="67.2" lengthAdjust="spacingAndGlyphs">2 Users</text>
+<text x="297.6" y="295" fill="#1b1b1b" textLength="345.6" lengthAdjust="spacingAndGlyphs">Accounts for signing in from Windows</text>
+<text x="806.4" y="295" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="816.0" y="280" width="10.2" height="20" fill="#1b1b1b"/>
+<rect x="825.6" y="280" width="58.2" height="20" fill="#1f4fa8"/>
+<rect x="0.0" y="300" width="67.8" height="20" fill="#1f4fa8"/>
+<rect x="67.2" y="300" width="749.4" height="20" fill="#d4d4d4"/>
+<text x="67.2" y="315" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="163.2" y="315" fill="#1b1b1b" textLength="76.8" lengthAdjust="spacingAndGlyphs">3 Groups</text>
+<text x="297.6" y="315" fill="#1b1b1b" textLength="345.6" lengthAdjust="spacingAndGlyphs">Combine users for shared permissions</text>
+<text x="806.4" y="315" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="816.0" y="300" width="10.2" height="20" fill="#1b1b1b"/>
+<rect x="825.6" y="300" width="58.2" height="20" fill="#1f4fa8"/>
+<rect x="0.0" y="320" width="67.8" height="20" fill="#1f4fa8"/>
+<rect x="67.2" y="320" width="749.4" height="20" fill="#d4d4d4"/>
+<text x="67.2" y="335" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="163.2" y="335" fill="#1b1b1b" textLength="76.8" lengthAdjust="spacingAndGlyphs">4 Global</text>
+<text x="297.6" y="335" fill="#1b1b1b" textLength="374.4" lengthAdjust="spacingAndGlyphs">Server name, network, security, logging</text>
+<text x="806.4" y="335" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="816.0" y="320" width="10.2" height="20" fill="#1b1b1b"/>
+<rect x="825.6" y="320" width="58.2" height="20" fill="#1f4fa8"/>
+<rect x="0.0" y="340" width="67.8" height="20" fill="#1f4fa8"/>
+<rect x="67.2" y="340" width="749.4" height="20" fill="#d4d4d4"/>
+<text x="67.2" y="355" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="163.2" y="355" fill="#1b1b1b" textLength="86.4" lengthAdjust="spacingAndGlyphs">5 Windows</text>
+<text x="297.6" y="355" fill="#1b1b1b" textLength="412.8" lengthAdjust="spacingAndGlyphs">Show the server under &#x27;Network&#x27; in Explorer</text>
+<text x="806.4" y="355" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="816.0" y="340" width="10.2" height="20" fill="#1b1b1b"/>
+<rect x="825.6" y="340" width="58.2" height="20" fill="#1f4fa8"/>
+<rect x="0.0" y="360" width="67.8" height="20" fill="#1f4fa8"/>
+<rect x="67.2" y="360" width="749.4" height="20" fill="#d4d4d4"/>
+<text x="67.2" y="375" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="163.2" y="375" fill="#1b1b1b" textLength="76.8" lengthAdjust="spacingAndGlyphs">6 Status</text>
+<text x="297.6" y="375" fill="#1b1b1b" textLength="374.4" lengthAdjust="spacingAndGlyphs">Services, connections, sign-ins, repair</text>
+<text x="806.4" y="375" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="816.0" y="360" width="10.2" height="20" fill="#1b1b1b"/>
+<rect x="825.6" y="360" width="58.2" height="20" fill="#1f4fa8"/>
+<rect x="0.0" y="380" width="67.8" height="20" fill="#1f4fa8"/>
+<rect x="67.2" y="380" width="749.4" height="20" fill="#d4d4d4"/>
+<text x="67.2" y="395" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="163.2" y="395" fill="#1b1b1b" textLength="76.8" lengthAdjust="spacingAndGlyphs">7 Backup</text>
+<text x="297.6" y="395" fill="#1b1b1b" textLength="355.2" lengthAdjust="spacingAndGlyphs">Backup (USB, cloud), earlier versions</text>
+<text x="806.4" y="395" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="816.0" y="380" width="10.2" height="20" fill="#1b1b1b"/>
+<rect x="825.6" y="380" width="58.2" height="20" fill="#1f4fa8"/>
+<rect x="0.0" y="400" width="67.8" height="20" fill="#1f4fa8"/>
+<rect x="67.2" y="400" width="749.4" height="20" fill="#d4d4d4"/>
+<text x="67.2" y="415" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="163.2" y="415" fill="#1b1b1b" textLength="67.2" lengthAdjust="spacingAndGlyphs">8 Disks</text>
+<text x="297.6" y="415" fill="#1b1b1b" textLength="288.0" lengthAdjust="spacingAndGlyphs">Mount disks, free space, usage</text>
+<text x="806.4" y="415" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="816.0" y="400" width="10.2" height="20" fill="#1b1b1b"/>
+<rect x="825.6" y="400" width="58.2" height="20" fill="#1f4fa8"/>
+<rect x="0.0" y="420" width="67.8" height="20" fill="#1f4fa8"/>
+<rect x="67.2" y="420" width="749.4" height="20" fill="#d4d4d4"/>
+<text x="67.2" y="435" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="163.2" y="435" fill="#1b1b1b" textLength="96.0" lengthAdjust="spacingAndGlyphs">9 Language</text>
+<text x="297.6" y="435" fill="#1b1b1b" textLength="259.2" lengthAdjust="spacingAndGlyphs">Sprache / Language: English</text>
+<text x="806.4" y="435" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="816.0" y="420" width="10.2" height="20" fill="#1b1b1b"/>
+<rect x="825.6" y="420" width="58.2" height="20" fill="#1f4fa8"/>
+<rect x="0.0" y="440" width="67.8" height="20" fill="#1f4fa8"/>
+<rect x="67.2" y="440" width="749.4" height="20" fill="#d4d4d4"/>
+<text x="67.2" y="455" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="163.2" y="455" fill="#1b1b1b" textLength="499.2" lengthAdjust="spacingAndGlyphs">0 About hortl Version, license, disclaimer, hortl.de</text>
+<text x="806.4" y="455" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="816.0" y="440" width="10.2" height="20" fill="#1b1b1b"/>
+<rect x="825.6" y="440" width="58.2" height="20" fill="#1f4fa8"/>
+<rect x="0.0" y="460" width="67.8" height="20" fill="#1f4fa8"/>
+<rect x="67.2" y="460" width="749.4" height="20" fill="#d4d4d4"/>
+<text x="67.2" y="475" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="163.2" y="475" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">?</text>
+<text x="297.6" y="475" fill="#1b1b1b" textLength="297.6" lengthAdjust="spacingAndGlyphs">Help - explanation of this menu</text>
+<text x="806.4" y="475" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="816.0" y="460" width="10.2" height="20" fill="#1b1b1b"/>
+<rect x="825.6" y="460" width="58.2" height="20" fill="#1f4fa8"/>
+<rect x="0.0" y="480" width="67.8" height="20" fill="#1f4fa8"/>
+<rect x="67.2" y="480" width="749.4" height="20" fill="#d4d4d4"/>
+<text x="67.2" y="495" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="806.4" y="495" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="816.0" y="480" width="10.2" height="20" fill="#1b1b1b"/>
+<rect x="825.6" y="480" width="58.2" height="20" fill="#1f4fa8"/>
+<rect x="0.0" y="500" width="67.8" height="20" fill="#1f4fa8"/>
+<rect x="67.2" y="500" width="749.4" height="20" fill="#d4d4d4"/>
+<text x="67.2" y="515" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="806.4" y="515" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="816.0" y="500" width="10.2" height="20" fill="#1b1b1b"/>
+<rect x="825.6" y="500" width="58.2" height="20" fill="#1f4fa8"/>
+<rect x="0.0" y="520" width="67.8" height="20" fill="#1f4fa8"/>
+<rect x="67.2" y="520" width="749.4" height="20" fill="#d4d4d4"/>
+<text x="67.2" y="535" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="268.8" y="535" fill="#1b1b1b" textLength="76.8" lengthAdjust="spacingAndGlyphs">&lt;Select&gt;</text>
+<text x="537.6" y="535" fill="#1b1b1b" textLength="57.6" lengthAdjust="spacingAndGlyphs">&lt;Quit&gt;</text>
+<text x="806.4" y="535" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="816.0" y="520" width="10.2" height="20" fill="#1b1b1b"/>
+<rect x="825.6" y="520" width="58.2" height="20" fill="#1f4fa8"/>
+<rect x="0.0" y="540" width="67.8" height="20" fill="#1f4fa8"/>
+<rect x="67.2" y="540" width="749.4" height="20" fill="#d4d4d4"/>
+<text x="67.2" y="555" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="806.4" y="555" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="816.0" y="540" width="10.2" height="20" fill="#1b1b1b"/>
+<rect x="825.6" y="540" width="58.2" height="20" fill="#1f4fa8"/>
+<rect x="0.0" y="560" width="67.8" height="20" fill="#1f4fa8"/>
+<rect x="67.2" y="560" width="749.4" height="20" fill="#d4d4d4"/>
+<text x="67.2" y="575" fill="#1b1b1b" textLength="748.8" lengthAdjust="spacingAndGlyphs">└────────────────────────────────────────────────────────────────────────────┘</text>
+<rect x="816.0" y="560" width="10.2" height="20" fill="#1b1b1b"/>
+<rect x="825.6" y="560" width="58.2" height="20" fill="#1f4fa8"/>
+<rect x="0.0" y="580" width="77.4" height="20" fill="#1f4fa8"/>
+<rect x="76.8" y="580" width="749.4" height="20" fill="#1b1b1b"/>
+<rect x="825.6" y="580" width="58.2" height="20" fill="#1f4fa8"/>
+</g></svg>

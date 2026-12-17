@@ -133,6 +133,11 @@ def main() -> int:
     data = archive()
     write("download/hortl-latest.tar.gz", data, binary=True)
     write(f"download/hortl-v{__version__}.tar.gz", data, binary=True)
+    img = os.path.join(ROOT, "docs", "img")
+    if os.path.isdir(img):
+        os.makedirs(os.path.join(OUT, "img"), exist_ok=True)
+        for name in os.listdir(img):
+            shutil.copy(os.path.join(img, name), os.path.join(OUT, "img", name))
     site = os.path.join(ROOT, "site")
     if os.path.isdir(site):
         for name in os.listdir(site):
@@ -141,6 +146,7 @@ def main() -> int:
           "AddDefaultCharset utf-8\n"
           "<Files \"install\">\n  ForceType text/plain\n</Files>\n"
           "AddType text/plain .sh\n"
+          "AddType image/svg+xml .svg\n"
           "Options -Indexes\n")
     for folder, _dirs, files in os.walk(OUT):
         for name in sorted(files):

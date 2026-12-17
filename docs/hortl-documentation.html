@@ -48,6 +48,9 @@
 .hortl summary{cursor:pointer;font-weight:600}
 .hortl details>*:not(summary){margin-top:.7em}
 .hortl .hortl-menu{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:600;color:var(--hortl-accent)}
+.hortl .hortl-shot{margin:0 0 1.6em;text-align:center}
+.hortl .hortl-shot img{width:100%;max-width:880px;height:auto;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.hortl .hortl-shot figcaption{color:#5b6472;font-size:.9em;margin-top:.5em}
 @media (max-width:640px){.hortl .hortl-toc ol{columns:1}.hortl td:first-child{white-space:normal}.hortl .hortl-hero{padding:20px}}
 </style>
 
@@ -59,6 +62,11 @@
 <pre><code>curl -fsSL https://hortl.de/install | sudo sh</code></pre>
 <small>Version 2.2 · One command on the server – then start <code>sudo hortl</code>. · English &amp; Deutsch · Free software (GPL-3.0) · <a href="https://hortl.de" style="color:#fff">hortl.de</a></small>
 </div>
+
+<figure class="hortl-shot">
+<img src="https://hortl.de/img/hortl-main-menu.svg" alt="The hortl main menu in the terminal" width="883" height="600" loading="lazy">
+<figcaption>This is what hortl looks like: the main menu in the terminal, operated with arrow keys and Enter (shown in a dry run with sample data).</figcaption>
+</figure>
 
 <ul class="hortl-features">
 <li><strong>Shares through menus</strong>Share folders with Windows, macOS and Linux, permissions per user or group – the server appears in Explorer under “Network”.</li>

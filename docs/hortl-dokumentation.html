@@ -49,6 +49,9 @@
 .hortl summary{cursor:pointer;font-weight:600}
 .hortl details>*:not(summary){margin-top:.7em}
 .hortl .hortl-menu{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:600;color:var(--hortl-accent)}
+.hortl .hortl-shot{margin:0 0 1.6em;text-align:center}
+.hortl .hortl-shot img{width:100%;max-width:880px;height:auto;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.hortl .hortl-shot figcaption{color:#5b6472;font-size:.9em;margin-top:.5em}
 @media (max-width:640px){.hortl .hortl-toc ol{columns:1}.hortl td:first-child{white-space:normal}.hortl .hortl-hero{padding:20px}}
 </style>
 
@@ -60,6 +63,11 @@
 <pre><code>curl -fsSL https://hortl.de/install | sudo sh</code></pre>
 <small>Version 2.2 · Ein Befehl auf dem Server – danach <code>sudo hortl</code> starten. · Deutsch &amp; English · Freie Software (GPL-3.0) · <a href="https://hortl.de" style="color:#fff">hortl.de</a></small>
 </div>
+
+<figure class="hortl-shot">
+<img src="https://hortl.de/img/hortl-hauptmenue.svg" alt="Das Hauptmenü von hortl im Terminal" width="883" height="600" loading="lazy">
+<figcaption>So sieht hortl aus: das Hauptmenü im Terminal, bedient mit Pfeiltasten und Enter (hier im Probelauf mit Beispieldaten).</figcaption>
+</figure>
 
 <ul class="hortl-features">
 <li><strong>Freigaben per Menü</strong>Ordner für Windows, macOS und Linux freigeben, Rechte pro Benutzer oder Gruppe – der Server erscheint im Explorer unter „Netzwerk“.</li>
