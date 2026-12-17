@@ -2,22 +2,30 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # hortl - One-Click-Installation / one-click installation
 #
-#   curl -fsSL https://raw.githubusercontent.com/GITHUB-NAME/hortl/main/get.sh | sudo sh
+#   curl -fsSL https://hortl.de/install | sudo sh
 #
 # Ohne Rückfragen / without questions:
-#   curl -fsSL https://raw.githubusercontent.com/GITHUB-NAME/hortl/main/get.sh | sudo sh -s -- --yes
+#   curl -fsSL https://hortl.de/install | sudo sh -s -- --yes
 #
 # Bestimmte Version / specific version:
-#   ... | sudo HORTL_REF=v2.2.0 sh
+#   curl -fsSL https://hortl.de/install | sudo HORTL_REF=v2.2.0 sh
 #
 # Das Skript lädt den Quellcode als Archiv herunter (git wird nicht benötigt),
 # ruft install.sh auf und räumt danach wieder auf. Ein Update ist derselbe Aufruf.
 # Downloads the source archive (no git needed), runs install.sh and cleans up.
+#
+#   HORTL_REPO=name/hortl   Archiv stattdessen von GitHub / archive from GitHub
+#   HORTL_URL=https://...   Archiv von eigener Adresse / archive from own address
 set -eu
 
-REPO="${HORTL_REPO:-GITHUB-NAME/hortl}"
-REF="${HORTL_REF:-main}"
-URL="${HORTL_URL:-https://github.com/$REPO/archive/$REF.tar.gz}"
+REF="${HORTL_REF:-latest}"
+if [ -n "${HORTL_REPO:-}" ]; then
+    [ "$REF" = latest ] && REF=main
+    DEFAULT_URL="https://github.com/$HORTL_REPO/archive/$REF.tar.gz"
+else
+    DEFAULT_URL="https://hortl.de/download/hortl-$REF.tar.gz"
+fi
+URL="${HORTL_URL:-$DEFAULT_URL}"
 
 case "${HORTL_LANG:-${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}}" in
     de*) L=de ;;
@@ -27,7 +35,7 @@ t() { if [ "$L" = de ]; then printf '%s' "$1"; else printf '%s' "$2"; fi; }
 say()  { printf '\033[1;36m==>\033[0m %s\n' "$*"; }
 fail() { printf '\033[1;31m%s:\033[0m %s\n' "$(t Fehler Error)" "$*" >&2; exit 1; }
 
-[ "$(id -u)" -eq 0 ] || fail "$(t "bitte mit sudo starten" "please run with sudo"):  curl -fsSL <url>/get.sh | sudo sh"
+[ "$(id -u)" -eq 0 ] || fail "$(t "bitte mit sudo starten" "please run with sudo"):  curl -fsSL https://hortl.de/install | sudo sh"
 command -v apt-get >/dev/null 2>&1 \
     || fail "$(t "hortl braucht ein Debian-basiertes System (Debian, Ubuntu, Raspberry Pi OS)." \
                  "hortl needs a Debian-based system (Debian, Ubuntu, Raspberry Pi OS).")"

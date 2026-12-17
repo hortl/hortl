@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Baut die Website hortl.de nach dist/site/ / builds the website.
+
+    python tools/build_site.py
+
+Inhalt:
+  index.html, en/index.html   Dokumentation (aus docs/*.html) als ganze Seiten
+  install, get.sh             One-Click-Installer
+  download/hortl-latest.tar.gz, download/hortl-v<version>.tar.gz
+  impressum.html, datenschutz.html (aus site/, falls vorhanden)
+  .htaccess                   Zeichensatz und Typ für den Installer
+
+Das Archiv enthält nur, was zur Installation gehört (kein deploy.ps1 o. Ä.).
+"""
+import gzip
+import io
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "dist", "site")
+ARCHIVE_FILES = ["hortl", "install.sh", "uninstall.sh", "get.sh", "LICENSE",
+                 "README.md", "README.de.md"]
+
+sys.path.insert(0, ROOT)
+from hortl import __version__  # noqa: E402
+
+PAGE = """<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{description}">
+<link rel="alternate" hreflang="de" href="https://hortl.de/">
+<link rel="alternate" hreflang="en" href="https://hortl.de/en/">
+<style>
+body{{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fff}}
+.site-bar{{max-width:860px;margin:0 auto;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-size:.95em}}
+.site-bar a{{color:#0f766e;text-decoration:none;font-weight:600}}
+.site-main{{padding:0 16px}}
+.site-foot{{max-width:860px;margin:3em auto 0;padding:18px 16px 30px;border-top:1px solid #dfe3e8;color:#5b6472;font-size:.9em;display:flex;flex-wrap:wrap;gap:6px 18px}}
+.site-foot a{{color:#5b6472}}
+</style>
+</head>
+<body>
+<header class="site-bar"><a href="{home}">hortl</a><a href="{other_href}" hreflang="{other_lang}">{other_label}</a></header>
+<main class="site-main">
+{body}
+</main>
+<footer class="site-foot">
+<span>hortl {version} · GPL-3.0-or-later</span>
+<a href="{home}#hortl-{license_id}">{license_label}</a>
+<a href="/download/hortl-latest.tar.gz">{source_label}</a>
+<a href="/impressum.html">Impressum</a>
+<a href="/datenschutz.html">{privacy_label}</a>
+</footer>
+</body>
+</html>
+"""
+
+LANGS = {
+    "de": dict(src="docs/hortl-dokumentation.html", out="index.html", home="/",
+               title="hortl – der schlanke Samba-Fileserver für Debian und Raspberry Pi",
+               description="Samba-Freigaben, Benutzer, Platten und verschlüsselte Backups "
+                           "über Menüs einrichten. Freie Software für Debian, Ubuntu und "
+                           "Raspberry Pi OS.",
+               other_href="/en/", other_lang="en", other_label="English",
+               license_id="lizenz", license_label="Lizenz &amp; Haftungsausschluss",
+               source_label="Quellcode", privacy_label="Datenschutz"),
+    "en": dict(src="docs/hortl-documentation.html", out="en/index.html", home="/en/",
+               title="hortl – the lean Samba file server for Debian and Raspberry Pi",
+               description="Set up Samba shares, users, disks and encrypted backups "
+                           "through menus. Free software for Debian, Ubuntu and "
+                           "Raspberry Pi OS.",
+               other_href="/", other_lang="de", other_label="Deutsch",
+               license_id="license", license_label="License &amp; disclaimer",
+               source_label="Source code", privacy_label="Privacy (German)"),
+}
+
+
+def fragment(path: str) -> str:
+    with open(os.path.join(ROOT, path), encoding="utf-8") as fh:
+        text = fh.read()
+    return re.sub(r"^<!--.*?-->\s*", "", text, flags=re.S)   # Hinweis für WordPress weg
+
+
+def write(rel: str, data, binary=False) -> None:
+    path = os.path.join(OUT, rel)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "wb" if binary else "w", **({} if binary else
+                                                 {"encoding": "utf-8", "newline": "\n"})) as fh:
+        fh.write(data)
+
+
+def archive() -> bytes:
+    """tar.gz des committeten Stands (nur Installationsdateien), Ordner hortl-<version>/."""
+    raw = subprocess.run(["git", "archive", "--format=tar", f"--prefix=hortl-{__version__}/",
+                          "HEAD", *ARCHIVE_FILES], cwd=ROOT, check=True,
+                         capture_output=True).stdout
+    buf = io.BytesIO()
+    with gzip.GzipFile(fileobj=buf, mode="wb", mtime=0) as gz:
+        gz.write(raw)
+    data = buf.getvalue()
+    with tarfile.open(fileobj=io.BytesIO(data)) as tar:   # Plausibilität
+        names = tar.getnames()
+    assert f"hortl-{__version__}/install.sh" in names, names[:5]
+    return data
+
+
+def main() -> int:
+    dirty = subprocess.run(["git", "status", "--porcelain", "--", *ARCHIVE_FILES], cwd=ROOT,
+                           capture_output=True, text=True).stdout.strip()
+    if dirty:
+        print("Nicht committete Änderungen an Installationsdateien - bitte erst committen:\n"
+              + dirty)
+        return 1
+    if os.path.isdir(OUT):
+        shutil.rmtree(OUT)
+    for lang, cfg in LANGS.items():
+        write(cfg["out"], PAGE.format(lang=lang, body=fragment(cfg["src"]),
+                                      version=__version__, **{k: v for k, v in cfg.items()
+                                                              if k not in ("src", "out")}))
+    with open(os.path.join(ROOT, "get.sh"), encoding="utf-8") as fh:
+        installer = fh.read()
+    write("install", installer)
+    write("get.sh", installer)
+    data = archive()
+    write("download/hortl-latest.tar.gz", data, binary=True)
+    write(f"download/hortl-v{__version__}.tar.gz", data, binary=True)
+    site = os.path.join(ROOT, "site")
+    if os.path.isdir(site):
+        for name in os.listdir(site):
+            shutil.copy(os.path.join(site, name), os.path.join(OUT, name))
+    write(".htaccess",
+          "AddDefaultCharset utf-8\n"
+          "<Files \"install\">\n  ForceType text/plain\n</Files>\n"
+          "AddType text/plain .sh\n"
+          "Options -Indexes\n")
+    for folder, _dirs, files in os.walk(OUT):
+        for name in sorted(files):
+            path = os.path.join(folder, name)
+            print(f"{os.path.relpath(path, OUT):40} {os.path.getsize(path):>8} B")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

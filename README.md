@@ -19,7 +19,7 @@ an installation and, after asking, moves settings, keys, backup timers and fstab
 **One-click** (on the server, needs only `curl`):
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/GITHUB-NAME/hortl/main/get.sh | sudo sh
+curl -fsSL https://hortl.de/install | sudo sh
 ```
 
 `get.sh` downloads the current version as an archive, runs `install.sh` and cleans up afterwards.
@@ -32,11 +32,11 @@ An update is the same command. Options:
 | `HORTL_REPO=name/hortl` | different GitHub repository (fork) |
 | `HORTL_URL=https://.../hortl.tar.gz` | archive from your own address |
 
-**With git:**
+**From the source archive:**
 
 ```sh
-git clone https://github.com/GITHUB-NAME/hortl.git
-cd hortl
+mkdir hortl && cd hortl
+curl -fsSL https://hortl.de/download/hortl-latest.tar.gz | tar -xz --strip-components=1
 sudo ./install.sh          # --yes: no questions
 ```
 

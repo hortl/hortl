@@ -2,7 +2,6 @@
   hortl – Documentation
   For WordPress: paste the whole content of this file into a "Custom HTML" block.
   All styles are scoped to .hortl and do not change the theme. No JavaScript needed.
-  Before publishing, replace "GITHUB-NAME" with your own GitHub name.
   German version: hortl-dokumentation.html
   SPDX-License-Identifier: GPL-3.0-or-later
 -->
@@ -57,7 +56,7 @@
 <div class="hortl-hero">
 <h1>hortl</h1>
 <p>The lean file server for Debian – and a perfect fit for the Raspberry Pi. Shares, users, permissions, disks and encrypted backups – set up through clear menus in the style of <code>raspi-config</code>, without ever editing <code>smb.conf</code> by hand.</p>
-<pre><code>curl -fsSL https://raw.githubusercontent.com/GITHUB-NAME/hortl/main/get.sh | sudo sh</code></pre>
+<pre><code>curl -fsSL https://hortl.de/install | sudo sh</code></pre>
 <small>Version 2.2 · One command on the server – then start <code>sudo hortl</code>. · English &amp; Deutsch · Free software (GPL-3.0) · <a href="https://hortl.de" style="color:#fff">hortl.de</a></small>
 </div>
 
@@ -107,7 +106,7 @@
 
 <h3>One-click installation (recommended)</h3>
 <p>Log in on the server or via SSH and run this one command:</p>
-<pre><code>curl -fsSL https://raw.githubusercontent.com/GITHUB-NAME/hortl/main/get.sh | sudo sh</code></pre>
+<pre><code>curl -fsSL https://hortl.de/install | sudo sh</code></pre>
 <p>The script</p>
 <ol>
 <li>downloads the current version of hortl (git is not needed),</li>
@@ -116,23 +115,22 @@
 <li>cleans up the downloaded files.</li>
 </ol>
 <p>Without any questions (e.g. for automated setups):</p>
-<pre><code>curl -fsSL https://raw.githubusercontent.com/GITHUB-NAME/hortl/main/get.sh | sudo sh -s -- --yes</code></pre>
+<pre><code>curl -fsSL https://hortl.de/install | sudo sh -s -- --yes</code></pre>
 <p>A specific version instead of the latest one:</p>
-<pre><code>curl -fsSL https://raw.githubusercontent.com/GITHUB-NAME/hortl/main/get.sh | sudo HORTL_REF=v2.2.0 sh</code></pre>
+<pre><code>curl -fsSL https://hortl.de/install | sudo HORTL_REF=v2.2.0 sh</code></pre>
 <div class="hortl-note">
 <p><strong>Read first, then run?</strong> A good habit with scripts from the internet. This is how it works in two steps:</p>
-<pre><code>curl -fsSLO https://raw.githubusercontent.com/GITHUB-NAME/hortl/main/get.sh
+<pre><code>curl -fsSL https://hortl.de/install -o get.sh
 less get.sh
 sudo sh get.sh</code></pre>
 </div>
 
-<h3>Installation with git</h3>
-<p>If you want to keep the source code or contribute:</p>
-<pre><code>sudo apt install -y git
-git clone https://github.com/GITHUB-NAME/hortl.git
-cd hortl
+<h3>Installation from the source archive</h3>
+<p>If you want to look at or keep the source code first:</p>
+<pre><code>mkdir hortl &amp;&amp; cd hortl
+curl -fsSL https://hortl.de/download/hortl-latest.tar.gz | tar -xz --strip-components=1
 sudo ./install.sh</code></pre>
-<p>An update is then <code>git pull</code> followed by <code>sudo ./install.sh</code>.</p>
+<p>All versions are available under <code>https://hortl.de/download/</code> as <code>hortl-v&lt;version&gt;.tar.gz</code>.</p>
 
 <h3>Check the installation</h3>
 <pre><code>hortl --version
@@ -361,8 +359,8 @@ Sign in in the browser and allow access. Copy the block printed between <code>--
 <h2 id="hortl-update">13. Update and uninstall</h2>
 <h3>Update</h3>
 <p>An update is the same command as the installation. Settings, users and shares are kept:</p>
-<pre><code>curl -fsSL https://raw.githubusercontent.com/GITHUB-NAME/hortl/main/get.sh | sudo sh</code></pre>
-<p>With a git installation: <code>git pull</code> and <code>sudo ./install.sh</code>.</p>
+<pre><code>curl -fsSL https://hortl.de/install | sudo sh</code></pre>
+<p>With an installation from the archive: unpack the new archive and run <code>sudo ./install.sh</code>.</p>
 <h3>Uninstall</h3>
 <pre><code>sudo /opt/hortl/uninstall.sh</code></pre>
 <p>Only the program (and the backup timers) is removed. Samba keeps running with the last generated <code>smb.conf</code>; users, shares, data, backups and keys stay unchanged.</p>

@@ -18,7 +18,7 @@ Rückfrage auf `hortl` um.
 **One-Click** (auf dem Server, braucht nur `curl`):
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/GITHUB-NAME/hortl/main/get.sh | sudo sh
+curl -fsSL https://hortl.de/install | sudo sh
 ```
 
 `get.sh` lädt den aktuellen Stand als Archiv, ruft `install.sh` auf und räumt danach auf.
@@ -31,11 +31,11 @@ Ein Update ist derselbe Befehl. Optionen:
 | `HORTL_REPO=name/hortl` | anderes GitHub-Repository (Fork) |
 | `HORTL_URL=https://.../hortl.tar.gz` | Archiv von einer eigenen Adresse |
 
-**Mit git:**
+**Aus dem Quellcode-Archiv:**
 
 ```sh
-git clone https://github.com/GITHUB-NAME/hortl.git
-cd hortl
+mkdir hortl && cd hortl
+curl -fsSL https://hortl.de/download/hortl-latest.tar.gz | tar -xz --strip-components=1
 sudo ./install.sh          # --yes: ohne Rückfragen
 ```
 
