@@ -8,7 +8,7 @@
 #   curl -fsSL https://hortl.de/install | sudo sh -s -- --yes
 #
 # Bestimmte Version / specific version:
-#   curl -fsSL https://hortl.de/install | sudo HORTL_REF=v2.2.1 sh
+#   curl -fsSL https://hortl.de/install | sudo HORTL_REF=v2.3.0 sh
 #
 # Das Skript lädt den Quellcode als Archiv herunter (git wird nicht benötigt),
 # ruft install.sh auf und räumt danach wieder auf. Ein Update ist derselbe Aufruf.

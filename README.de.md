@@ -29,7 +29,7 @@ Ein Update ist derselbe Befehl. Optionen:
 | Aufruf | Wirkung |
 |---|---|
 | `... \| sudo sh -s -- --yes` | ohne Rückfragen, fehlende Pakete werden installiert |
-| `... \| sudo HORTL_REF=v2.2.1 sh` | bestimmte Version (Tag oder Branch) |
+| `... \| sudo HORTL_REF=v2.3.0 sh` | bestimmte Version (Tag oder Branch) |
 | `HORTL_REPO=name/hortl` | anderes GitHub-Repository (Fork) |
 | `HORTL_URL=https://.../hortl.tar.gz` | Archiv von einer eigenen Adresse |
 
@@ -121,6 +121,10 @@ Die Sicherung läuft täglich zur gewählten Uhrzeit (wird nachgeholt, wenn der 
 alte Stände werden nach der Aufbewahrungsregel entfernt (Standard: 7 Tage, 4 Wochen, 12 Monate).
 Wiederherstellen legt immer einen neuen Ordner `Wiederhergestellt_<datum>` im Share an.
 
+**Probe-Wiederherstellung** (*Testen* im Sicherungsjob, automatisch am 1. jedes Monats): hortl
+holt 5 zufällige Dateien aus dem neuesten Stand in einen Arbeitsordner, liest sie vollständig und
+vergleicht sie bitgenau mit den seither unveränderten Originalen. An den Shares ändert sich nichts.
+
 > **Den Schlüssel unbedingt getrennt vom Server aufbewahren** (wird nach dem Einrichten angezeigt,
 > später unter *Schlüssel*). Ohne ihn sind die Sicherungen nicht lesbar.
 
@@ -129,6 +133,7 @@ Auf der Kommandozeile:
 ```sh
 sudo hortl backup status
 sudo hortl backup run usb
+sudo hortl backup verify usb       # Probe-Wiederherstellung
 journalctl -u hortl-backup@usb      # Log
 ```
 
@@ -159,6 +164,7 @@ Linux-Konto in die Gruppe `smbdata` aufgenommen wird. Für Docker-Container zeig
 | `/etc/hortl/backup/<job>.key` | Schlüssel der Datensicherung – **zusätzlich extern aufbewahren!** |
 | `/etc/hortl/rclone.conf` | Cloud-Verbindungen (rclone) |
 | `/var/lib/hortl/backup-<job>.json` | Ergebnis des letzten Sicherungslaufs |
+| `/var/lib/hortl/verify-<job>.json` | Ergebnis der letzten Probe-Wiederherstellung |
 | `/etc/fstab.hortl.bak` | Stand der fstab vor der letzten Änderung durch Menü 8 |
 
 ## Rechte-Modell

@@ -63,7 +63,7 @@
 <h1>hortl</h1>
 <p>Der schlanke Fileserver für Debian – und perfekt für den Raspberry Pi. Freigaben, Benutzer, Rechte, Platten und verschlüsselte Backups – eingerichtet über übersichtliche Menüs im Stil von <code>raspi-config</code>, ganz ohne Handarbeit an der <code>smb.conf</code>.</p>
 <pre><code>curl -fsSL https://hortl.de/install | sudo sh</code></pre>
-<small>Version 2.2 · Ein Befehl auf dem Server – danach <code>sudo hortl</code> starten. · Deutsch &amp; English · Freie Software (GPL-3.0) · <a href="https://hortl.de" style="color:#fff">hortl.de</a> · <a href="https://github.com/hortl/hortl" style="color:#fff">GitHub</a></small>
+<small>Version 2.3 · Ein Befehl auf dem Server – danach <code>sudo hortl</code> starten. · Deutsch &amp; English · Freie Software (GPL-3.0) · <a href="https://hortl.de" style="color:#fff">hortl.de</a> · <a href="https://github.com/hortl/hortl" style="color:#fff">GitHub</a></small>
 </div>
 
 <figure class="hortl-shot">
@@ -129,7 +129,7 @@
 <p>Ganz ohne Rückfragen (z. B. für automatisierte Einrichtungen):</p>
 <pre><code>curl -fsSL https://hortl.de/install | sudo sh -s -- --yes</code></pre>
 <p>Eine bestimmte Version statt des neuesten Stands:</p>
-<pre><code>curl -fsSL https://hortl.de/install | sudo HORTL_REF=v2.2.1 sh</code></pre>
+<pre><code>curl -fsSL https://hortl.de/install | sudo HORTL_REF=v2.3.0 sh</code></pre>
 <div class="hortl-note">
 <p><strong>Erst lesen, dann ausführen?</strong> Gute Gewohnheit bei Skripten aus dem Internet. So geht es in zwei Schritten:</p>
 <pre><code>curl -fsSL https://hortl.de/install -o get.sh
@@ -310,6 +310,10 @@ Im Browser anmelden und den Zugriff erlauben. Den ausgegebenen Block zwischen <c
 <h3>Wiederherstellen</h3>
 <p>Im Sicherungsjob einen Stand und einen Share wählen. hortl legt die Dateien immer in einem <em>neuen</em> Ordner <code>Wiederhergestellt_&lt;datum&gt;</code> im Share ab – vorhandene Dateien werden nie überschrieben.</p>
 
+<h3>Sicherung testen</h3>
+<p>Eine Sicherung ist nur so gut wie ihre Wiederherstellung. Unter <em>Testen</em> im Sicherungsjob macht hortl eine <strong>Probe-Wiederherstellung</strong>: 5 zufällig ausgewählte Dateien aus dem neuesten Stand werden in einen Arbeitsordner zurückgeholt, vollständig gelesen (restic prüft dabei jeden Datenblock) und mit den seither unveränderten Originalen bitgenau verglichen. Danach wird der Arbeitsordner gelöscht – an den Shares ändert sich nichts.</p>
+<p>Automatisch läuft dieser Test am 1. jedes Monats nach der Sicherung, zusammen mit <code>restic check</code>. Schlägt er fehl, zeigt hortl die Sicherung als <em>FEHLER</em> an. Bei Cloud-Sicherungen werden für den Test einige Megabyte heruntergeladen.</p>
+
 <div class="hortl-danger">
 <p><strong>Den Schlüssel unbedingt getrennt vom Server aufbewahren!</strong> hortl zeigt ihn nach dem Einrichten an (später unter <em>Schlüssel</em>). Ohne ihn sind die Sicherungen nicht lesbar – auch nicht für dich. Am besten ausdrucken oder im Passwortmanager speichern.</p>
 </div>
@@ -359,6 +363,7 @@ Im Browser anmelden und den Zugriff erlauben. Den ausgegebenen Block zwischen <c
 <tr><td><code>sudo hortl apply</code></td><td><code>smb.conf</code> und Sicherungs-Timer ohne Menü neu erzeugen</td></tr>
 <tr><td><code>sudo hortl backup status</code></td><td>Status aller Sicherungen</td></tr>
 <tr><td><code>sudo hortl backup run &lt;job&gt;</code></td><td>eine Sicherung sofort ausführen</td></tr>
+<tr><td><code>sudo hortl backup verify &lt;job&gt;</code></td><td>Probe-Wiederherstellung einer Stichprobe</td></tr>
 <tr><td><code>journalctl -u hortl-backup@&lt;job&gt;</code></td><td>Protokoll einer Sicherung</td></tr>
 </table>
 

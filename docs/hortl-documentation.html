@@ -62,7 +62,7 @@
 <h1>hortl</h1>
 <p>The lean file server for Debian – and a perfect fit for the Raspberry Pi. Shares, users, permissions, disks and encrypted backups – set up through clear menus in the style of <code>raspi-config</code>, without ever editing <code>smb.conf</code> by hand.</p>
 <pre><code>curl -fsSL https://hortl.de/install | sudo sh</code></pre>
-<small>Version 2.2 · One command on the server – then start <code>sudo hortl</code>. · English &amp; Deutsch · Free software (GPL-3.0) · <a href="https://hortl.de" style="color:#fff">hortl.de</a> · <a href="https://github.com/hortl/hortl" style="color:#fff">GitHub</a></small>
+<small>Version 2.3 · One command on the server – then start <code>sudo hortl</code>. · English &amp; Deutsch · Free software (GPL-3.0) · <a href="https://hortl.de" style="color:#fff">hortl.de</a> · <a href="https://github.com/hortl/hortl" style="color:#fff">GitHub</a></small>
 </div>
 
 <figure class="hortl-shot">
@@ -128,7 +128,7 @@
 <p>Without any questions (e.g. for automated setups):</p>
 <pre><code>curl -fsSL https://hortl.de/install | sudo sh -s -- --yes</code></pre>
 <p>A specific version instead of the latest one:</p>
-<pre><code>curl -fsSL https://hortl.de/install | sudo HORTL_REF=v2.2.1 sh</code></pre>
+<pre><code>curl -fsSL https://hortl.de/install | sudo HORTL_REF=v2.3.0 sh</code></pre>
 <div class="hortl-note">
 <p><strong>Read first, then run?</strong> A good habit with scripts from the internet. This is how it works in two steps:</p>
 <pre><code>curl -fsSL https://hortl.de/install -o get.sh
@@ -309,6 +309,10 @@ Sign in in the browser and allow access. Copy the block printed between <code>--
 <h3>Restore</h3>
 <p>Choose a snapshot and a share in the backup job. hortl always puts the files into a <em>new</em> folder <code>Restored_&lt;date&gt;</code> in the share – existing files are never overwritten.</p>
 
+<h3>Test a backup</h3>
+<p>A backup is only as good as its restore. Under <em>Test</em> in the backup job hortl performs a <strong>test restore</strong>: 5 randomly chosen files from the newest snapshot are fetched into a scratch folder, read completely (restic checks every data block) and compared bit by bit with the originals that are unchanged since. The scratch folder is deleted afterwards – the shares are not touched.</p>
+<p>The test also runs automatically on the 1st of every month after the backup, together with <code>restic check</code>. If it fails, hortl shows the backup as <em>ERROR</em>. For cloud backups a few megabytes are downloaded for the test.</p>
+
 <div class="hortl-danger">
 <p><strong>Keep the key separate from the server!</strong> hortl shows it after setup (later under <em>Key</em>). Without it the backups cannot be read – not even by you. Best print it or store it in a password manager.</p>
 </div>
@@ -358,6 +362,7 @@ Sign in in the browser and allow access. Copy the block printed between <code>--
 <tr><td><code>sudo hortl apply</code></td><td>regenerate <code>smb.conf</code> and backup timers without the menu</td></tr>
 <tr><td><code>sudo hortl backup status</code></td><td>status of all backups</td></tr>
 <tr><td><code>sudo hortl backup run &lt;job&gt;</code></td><td>run a backup immediately</td></tr>
+<tr><td><code>sudo hortl backup verify &lt;job&gt;</code></td><td>test restore of a random sample</td></tr>
 <tr><td><code>journalctl -u hortl-backup@&lt;job&gt;</code></td><td>log of a backup</td></tr>
 </table>
 <p>The language of the command line follows the system language (<code>LANG</code>); <code>HORTL_LANG=en</code> or <code>HORTL_LANG=de</code> overrides it.</p>

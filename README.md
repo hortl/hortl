@@ -30,7 +30,7 @@ An update is the same command. Options:
 | Call | Effect |
 |---|---|
 | `... \| sudo sh -s -- --yes` | no questions, missing packages are installed |
-| `... \| sudo HORTL_REF=v2.2.1 sh` | specific version (tag or branch) |
+| `... \| sudo HORTL_REF=v2.3.0 sh` | specific version (tag or branch) |
 | `HORTL_REPO=name/hortl` | different GitHub repository (fork) |
 | `HORTL_URL=https://.../hortl.tar.gz` | archive from your own address |
 
@@ -104,6 +104,10 @@ The backup runs daily at the chosen time (made up for if the server was off); ol
 removed according to the retention rule (default: 7 days, 4 weeks, 12 months). Restoring always
 creates a new folder `Restored_<date>` in the share.
 
+**Test restore** (*Test* in the backup job, automatically on the 1st of every month): hortl
+fetches 5 random files from the newest snapshot into a scratch folder, reads them completely and
+compares them bit by bit with the originals that are unchanged since. The shares are not touched.
+
 > **Keep the key separate from the server** (shown after setup, later under *Key*).
 > Without it the backups cannot be read.
 
@@ -112,6 +116,7 @@ On the command line:
 ```sh
 sudo hortl backup status
 sudo hortl backup run usb
+sudo hortl backup verify usb       # test restore
 journalctl -u hortl-backup@usb      # log
 ```
 
@@ -141,6 +146,7 @@ Linux account to the group `smbdata`. For Docker containers the entry *Docker* s
 | `/etc/hortl/backup/<job>.key` | backup key – **also keep it somewhere else!** |
 | `/etc/hortl/rclone.conf` | cloud connections (rclone) |
 | `/var/lib/hortl/backup-<job>.json` | result of the last backup run |
+| `/var/lib/hortl/verify-<job>.json` | result of the last test restore |
 | `/etc/fstab.hortl.bak` | fstab before the last change by menu 8 |
 
 ## Permission model
