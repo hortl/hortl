@@ -11,23 +11,36 @@ und zieht Einstellungen, Schlüssel und Sicherungs-Timer nach Rückfrage auf `fi
 
 ## Installation
 
-Projektordner auf den Pi kopieren, z. B. von Windows aus:
-
-```powershell
-scp -r D:\Claude\filebox pi@raspberrypi:~/
-```
-
-Auf dem Pi:
+**One-Click** (auf dem Pi, braucht nur `curl`):
 
 ```sh
-cd ~/filebox
-chmod +x install.sh uninstall.sh
-sudo ./install.sh
+curl -fsSL https://raw.githubusercontent.com/GITHUB-NAME/filebox/main/get.sh | sudo sh
 ```
 
-Das Skript installiert bei Bedarf (nach Rückfrage) `samba`, `whiptail` und `wsdd`.
+`get.sh` lädt den aktuellen Stand als Archiv, ruft `install.sh` auf und räumt danach auf.
+Ein Update ist derselbe Befehl. Optionen:
 
-### Updates per Git über SSH (empfohlen)
+| Aufruf | Wirkung |
+|---|---|
+| `... \| sudo sh -s -- --yes` | ohne Rückfragen, fehlende Pakete werden installiert |
+| `... \| sudo FILEBOX_REF=v1.6.0 sh` | bestimmte Version (Tag oder Branch) |
+| `FILEBOX_REPO=name/filebox` | anderes GitHub-Repository (Fork) |
+| `FILEBOX_URL=https://.../filebox.tar.gz` | Archiv von einer eigenen Adresse |
+
+**Mit git:**
+
+```sh
+git clone https://github.com/GITHUB-NAME/filebox.git
+cd filebox
+sudo ./install.sh          # --yes: ohne Rückfragen
+```
+
+`install.sh` installiert bei Bedarf (nach Rückfrage) `samba`, `whiptail` und `wsdd`.
+
+Die vollständige Benutzer-Dokumentation (HTML, z. B. für WordPress) liegt in
+[docs/filebox-dokumentation.html](docs/filebox-dokumentation.html).
+
+### Entwicklung: Updates vom Windows-PC per Git über SSH
 
 Einmal einrichten (fragt einmal das Pi-Passwort und ggf. das sudo-Passwort):
 
@@ -151,7 +164,7 @@ python -m unittest discover -s tests -v
 ## Deinstallation
 
 ```sh
-sudo ./uninstall.sh
+sudo /opt/filebox/uninstall.sh
 ```
 
 Samba läuft mit der zuletzt erzeugten `smb.conf` weiter; Benutzer, Shares und

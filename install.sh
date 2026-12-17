@@ -1,10 +1,24 @@
 #!/bin/sh
 # Installiert filebox nach /opt/filebox und legt den Befehl
-# /usr/local/sbin/filebox an.   Aufruf:  sudo ./install.sh
+# /usr/local/sbin/filebox an.
+#   sudo ./install.sh          fragt vor jeder Paketinstallation nach
+#   sudo ./install.sh --yes    beantwortet alle Fragen mit "ja"
+# Auch per get.sh (One-Click) aufrufbar; Fragen kommen dann vom Terminal.
 set -e
 
-PREFIX=/opt/filebox
-BIN=/usr/local/sbin/filebox
+ASSUME_YES=${FILEBOX_YES:-0}
+for arg in "$@"; do
+    case "$arg" in
+        -y|--yes) ASSUME_YES=1 ;;
+        -h|--help)
+            echo "Aufruf: sudo ./install.sh [--yes]"
+            exit 0 ;;
+        *) echo "Unbekannte Option: $arg"; exit 1 ;;
+    esac
+done
+
+PREFIX=${FILEBOX_PREFIX:-/opt/filebox}
+BIN=${FILEBOX_BIN:-/usr/local/sbin/filebox}
 SRC=$(cd "$(dirname "$0")" && pwd)
 
 if [ "$(id -u)" -ne 0 ]; then
@@ -14,12 +28,29 @@ fi
 
 ask() {  # ask "Frage" -> 0 = ja (Standard), 1 = nein
     printf "%s [J/n] " "$1"
-    read -r answer || answer=""
+    if [ "$ASSUME_YES" = 1 ]; then
+        echo "j"
+        return 0
+    fi
+    # Bei "curl ... | sudo sh" ist stdin das Skript selbst -> vom Terminal lesen
+    if [ -t 0 ]; then
+        read -r answer || answer=""
+    elif [ -r /dev/tty ] && (: < /dev/tty) 2>/dev/null; then
+        read -r answer < /dev/tty || answer=""
+    else
+        echo "j  (keine Eingabe möglich - Standard)"
+        answer=""
+    fi
     case "$answer" in
         n|N|nein|Nein) return 1 ;;
         *) return 0 ;;
     esac
 }
+
+if ! command -v apt-get >/dev/null 2>&1; then
+    echo "filebox braucht ein Debian-basiertes System (Raspberry Pi OS, Debian, Ubuntu)."
+    exit 1
+fi
 
 installed() {
     dpkg-query -W -f='${Status}' "$1" 2>/dev/null | grep -q "install ok installed"
@@ -93,8 +124,10 @@ fi
 rm -rf "$PREFIX/smb_config"
 mkdir -p "$PREFIX"
 cp -r "$SRC/smb_config" "$PREFIX/"
+cp "$SRC/uninstall.sh" "$PREFIX/uninstall.sh"
 find "$PREFIX" -name "__pycache__" -type d -exec rm -rf {} +
 chmod -R u=rwX,go=rX "$PREFIX"
+chmod 755 "$PREFIX/uninstall.sh"
 
 cat > "$BIN" <<EOF
 #!/bin/sh

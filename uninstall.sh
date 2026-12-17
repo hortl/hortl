@@ -1,11 +1,11 @@
 #!/bin/sh
 # Entfernt das Programm filebox. Samba, die erzeugte smb.conf, Benutzer,
 # Gruppen, Shares, Sicherungen und Schlüssel bleiben unverändert.
-# Aufruf: sudo ./uninstall.sh
+# Aufruf: sudo /opt/filebox/uninstall.sh  (oder sudo ./uninstall.sh im Quellordner)
 set -e
 
 if [ "$(id -u)" -ne 0 ]; then
-    echo "Bitte mit Root-Rechten starten:  sudo ./uninstall.sh"
+    echo "Bitte mit Root-Rechten starten:  sudo $0"
     exit 1
 fi
 

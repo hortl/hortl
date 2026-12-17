@@ -1,0 +1,384 @@
+<!--
+  filebox – Dokumentation
+  Für WordPress: Inhalt dieser Datei komplett in einen Block "Individuelles HTML"
+  (Custom HTML) einfügen. Alle Stile sind auf .fbx begrenzt und verändern das
+  Theme nicht. Kein JavaScript nötig.
+  Vor dem Veröffentlichen "GITHUB-NAME" durch den eigenen GitHub-Namen ersetzen.
+-->
+<style>
+.fbx{--fbx-accent:#0f766e;--fbx-accent-soft:#e6f4f2;--fbx-ink:#1f2937;--fbx-muted:#5b6472;--fbx-line:#dfe3e8;--fbx-code-bg:#0f172a;--fbx-code-ink:#e2e8f0;--fbx-warn:#b45309;--fbx-warn-soft:#fdf3e2;--fbx-danger:#b91c1c;--fbx-danger-soft:#fdecec;color:var(--fbx-ink);line-height:1.65;max-width:860px;margin:0 auto}
+.fbx *{box-sizing:border-box}
+.fbx h2{font-size:1.55em;line-height:1.25;margin:2.4em 0 .6em;padding-top:.6em;border-top:1px solid var(--fbx-line)}
+.fbx h3{font-size:1.2em;line-height:1.3;margin:1.8em 0 .5em}
+.fbx h4{font-size:1.02em;margin:1.4em 0 .4em}
+.fbx p,.fbx ul,.fbx ol{margin:0 0 1em}
+.fbx li{margin:.25em 0}
+.fbx a{color:var(--fbx-accent)}
+.fbx code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:#f1f3f5;padding:.1em .35em;border-radius:4px;word-break:break-word}
+.fbx pre{background:var(--fbx-code-bg);color:var(--fbx-code-ink);padding:14px 16px;border-radius:8px;overflow-x:auto;margin:0 0 1.2em;font-size:.88em;line-height:1.55;white-space:pre}
+.fbx pre code{background:none;padding:0;color:inherit;font-size:1em;word-break:normal}
+.fbx pre .fbx-c{color:#94a3b8}
+.fbx table{width:100%;border-collapse:collapse;margin:0 0 1.4em;font-size:.95em}
+.fbx th,.fbx td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--fbx-line)}
+.fbx th{background:#f6f7f9;font-weight:600}
+.fbx td:first-child{white-space:nowrap}
+.fbx .fbx-hero{background:linear-gradient(135deg,#0f766e,#115e59);color:#fff;border-radius:12px;padding:28px 28px 22px;margin:0 0 1.6em}
+.fbx .fbx-hero h1{color:#fff;font-size:2.2em;margin:0 0 .2em;letter-spacing:.01em}
+.fbx .fbx-hero p{color:#e6f4f2;font-size:1.08em;margin:0 0 1em}
+.fbx .fbx-hero pre{background:rgba(0,0,0,.35);margin:0 0 .6em}
+.fbx .fbx-hero small{color:#cdeae6}
+.fbx .fbx-hero code{background:rgba(255,255,255,.16);color:#fff}
+.fbx .fbx-hero pre code{background:none}
+.fbx .fbx-features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0 0 1.4em;padding:0;list-style:none}
+.fbx .fbx-features li{border:1px solid var(--fbx-line);border-radius:10px;padding:12px 14px;margin:0}
+.fbx .fbx-features strong{display:block;margin-bottom:.15em}
+.fbx .fbx-toc{background:#f6f7f9;border-radius:10px;padding:14px 18px;margin:0 0 1.6em}
+.fbx .fbx-toc ol{columns:2;column-gap:28px;margin:.4em 0 0;padding-left:1.2em}
+.fbx .fbx-toc li{break-inside:avoid}
+.fbx .fbx-note,.fbx .fbx-warn,.fbx .fbx-danger{border-left:4px solid var(--fbx-accent);background:var(--fbx-accent-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 1.2em}
+.fbx .fbx-warn{border-color:var(--fbx-warn);background:var(--fbx-warn-soft)}
+.fbx .fbx-danger{border-color:var(--fbx-danger);background:var(--fbx-danger-soft)}
+.fbx .fbx-note p:last-child,.fbx .fbx-warn p:last-child,.fbx .fbx-danger p:last-child{margin-bottom:0}
+.fbx .fbx-steps{counter-reset:fbx-step;list-style:none;padding-left:0}
+.fbx .fbx-steps>li{counter-increment:fbx-step;position:relative;padding-left:44px;margin:0 0 1.2em}
+.fbx .fbx-steps>li::before{content:counter(fbx-step);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--fbx-accent);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.9em}
+.fbx kbd{font-family:inherit;font-size:.85em;border:1px solid #c9ced6;border-bottom-width:2px;border-radius:4px;padding:.05em .4em;background:#fff}
+.fbx details{border:1px solid var(--fbx-line);border-radius:8px;padding:10px 14px;margin:0 0 .7em}
+.fbx details[open]{padding-bottom:4px}
+.fbx summary{cursor:pointer;font-weight:600}
+.fbx details>*:not(summary){margin-top:.7em}
+.fbx .fbx-menu{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:600;color:var(--fbx-accent)}
+@media (max-width:640px){.fbx .fbx-toc ol{columns:1}.fbx td:first-child{white-space:normal}.fbx .fbx-hero{padding:20px}}
+</style>
+
+<div class="fbx">
+
+<div class="fbx-hero">
+<h1>filebox</h1>
+<p>Der schlanke Fileserver für den Raspberry Pi. Freigaben, Benutzer, Rechte, Platten und verschlüsselte Backups – eingerichtet über übersichtliche Menüs im Stil von <code>raspi-config</code>, ganz ohne Handarbeit an der <code>smb.conf</code>.</p>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/GITHUB-NAME/filebox/main/get.sh | sudo sh</code></pre>
+<small>Ein Befehl auf dem Pi – danach <code>sudo filebox</code> starten.</small>
+</div>
+
+<ul class="fbx-features">
+<li><strong>Freigaben per Menü</strong>Ordner im Netzwerk freigeben, Lese- und Schreibrechte pro Benutzer oder Gruppe vergeben.</li>
+<li><strong>Sicher von Haus aus</strong>SMB1 abgeschaltet, jede Änderung wird mit <code>testparm</code> geprüft und vorher gesichert.</li>
+<li><strong>Platten einbinden</strong>USB-Platten und SSDs dauerhaft einhängen, formatieren und Speicherplatz im Blick behalten.</li>
+<li><strong>Verschlüsselte Backups</strong>Automatische Sicherung mit restic auf USB-Platte oder in die pCloud – mit Versionen.</li>
+<li><strong>Windows-freundlich</strong>Der Pi erscheint im Explorer unter „Netzwerk“; optimiert auch für macOS.</li>
+<li><strong>Für Dienste</strong>Paperless, Nextcloud, Jellyfin &amp; Co. bekommen kontrollierten Zugriff auf die Daten.</li>
+</ul>
+
+<nav class="fbx-toc">
+<strong>Inhalt</strong>
+<ol>
+<li><a href="#fbx-voraussetzungen">Voraussetzungen</a></li>
+<li><a href="#fbx-installation">Installation</a></li>
+<li><a href="#fbx-schnellstart">Schnellstart in 5 Schritten</a></li>
+<li><a href="#fbx-bedienung">Bedienung</a></li>
+<li><a href="#fbx-menues">Die Menüs im Detail</a></li>
+<li><a href="#fbx-datentraeger">Datenträger</a></li>
+<li><a href="#fbx-backup">Datensicherung</a></li>
+<li><a href="#fbx-dienste">Dienstkonten (Paperless &amp; Co.)</a></li>
+<li><a href="#fbx-zugriff">Zugriff von Windows, macOS, Linux</a></li>
+<li><a href="#fbx-funktionsweise">So arbeitet filebox</a></li>
+<li><a href="#fbx-kommandozeile">Kommandozeile</a></li>
+<li><a href="#fbx-dateien">Wichtige Dateien</a></li>
+<li><a href="#fbx-update">Update und Deinstallation</a></li>
+<li><a href="#fbx-faq">Fehlerbehebung &amp; FAQ</a></li>
+</ol>
+</nav>
+
+<h2 id="fbx-voraussetzungen">1. Voraussetzungen</h2>
+<ul>
+<li><strong>Hardware:</strong> Raspberry Pi 3, 4 oder 5 (empfohlen: Pi 4/5 mit SSD oder USB-Festplatte für die Daten). Andere Rechner mit Debian funktionieren ebenso.</li>
+<li><strong>Betriebssystem:</strong> Raspberry Pi OS (Lite reicht), Debian 12/13 oder Ubuntu – jedes System mit <code>apt</code>.</li>
+<li><strong>Zugang:</strong> ein Benutzer mit <code>sudo</code>-Rechten und ein Terminal am Pi oder per SSH.</li>
+<li><strong>Netzwerk:</strong> Der Pi sollte im Router eine <em>feste IP-Adresse</em> bekommen (z. B. in der FRITZ!Box: <em>Heimnetz → Netzwerk → Gerät bearbeiten → „Immer die gleiche IPv4-Adresse zuweisen“</em>).</li>
+</ul>
+<div class="fbx-note">
+<p><strong>Tipp für SSH:</strong> Im <em>Raspberry Pi Imager</em> lässt sich SSH schon beim Schreiben der SD-Karte aktivieren (<em>OS anpassen → Dienste → SSH aktivieren</em>). Nachträglich geht es am Pi mit <code>sudo systemctl enable --now ssh</code>.</p>
+</div>
+<p>Alles Weitere – Samba, whiptail und wsdd – installiert filebox selbst. Für Backups werden <code>restic</code> und <code>rclone</code> bei Bedarf aus dem Menü heraus nachinstalliert.</p>
+
+<h2 id="fbx-installation">2. Installation</h2>
+
+<h3>One-Click-Installation (empfohlen)</h3>
+<p>Am Pi oder per SSH einloggen und diesen einen Befehl ausführen:</p>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/GITHUB-NAME/filebox/main/get.sh | sudo sh</code></pre>
+<p>Das Skript</p>
+<ol>
+<li>lädt die aktuelle Version von filebox herunter (git wird nicht benötigt),</li>
+<li>fragt, ob fehlende Pakete installiert werden dürfen (<code>samba</code>, <code>whiptail</code>, <code>python3</code>, <code>wsdd</code>),</li>
+<li>installiert das Programm nach <code>/opt/filebox</code> und den Befehl <code>filebox</code> nach <code>/usr/local/sbin</code>,</li>
+<li>räumt die heruntergeladenen Dateien wieder auf.</li>
+</ol>
+<p>Ganz ohne Rückfragen (z. B. für automatisierte Einrichtungen):</p>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/GITHUB-NAME/filebox/main/get.sh | sudo sh -s -- --yes</code></pre>
+<p>Eine bestimmte Version statt des neuesten Stands:</p>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/GITHUB-NAME/filebox/main/get.sh | sudo FILEBOX_REF=v1.6.0 sh</code></pre>
+<div class="fbx-note">
+<p><strong>Erst lesen, dann ausführen?</strong> Gute Gewohnheit bei Skripten aus dem Internet. So geht es in zwei Schritten:</p>
+<pre><code>curl -fsSLO https://raw.githubusercontent.com/GITHUB-NAME/filebox/main/get.sh
+less get.sh
+sudo sh get.sh</code></pre>
+</div>
+
+<h3>Installation mit git</h3>
+<p>Wer den Quellcode behalten oder mitentwickeln möchte:</p>
+<pre><code>sudo apt install -y git
+git clone https://github.com/GITHUB-NAME/filebox.git
+cd filebox
+sudo ./install.sh</code></pre>
+<p>Ein Update ist dann <code>git pull</code> gefolgt von <code>sudo ./install.sh</code>.</p>
+
+<h3>Installation prüfen</h3>
+<pre><code>filebox --version
+filebox --dry-run     <span class="fbx-c"># Probelauf: zeigt alles, ändert nichts</span></code></pre>
+
+<div class="fbx-note">
+<p><strong>Samba war schon eingerichtet?</strong> Beim ersten Start übernimmt filebox die vorhandenen Freigaben aus der bestehenden <code>/etc/samba/smb.conf</code>. Die Originaldatei wird unter <code>/var/backups/filebox/smb.conf.original</code> aufbewahrt.</p>
+</div>
+
+<h2 id="fbx-schnellstart">3. Schnellstart in 5 Schritten</h2>
+<p>filebox starten:</p>
+<pre><code>sudo filebox</code></pre>
+<ol class="fbx-steps">
+<li><strong>Datenplatte einbinden</strong> – <span class="fbx-menu">8 Datenträger → Einbinden</span><br>USB-Platte oder SSD-Partition auswählen, Einhängepunkt bestätigen (z. B. <code>/mnt/daten</code>). Die Platte wird dauerhaft eingetragen; der Pi startet auch, wenn sie einmal fehlt.</li>
+<li><strong>Benutzer anlegen</strong> – <span class="fbx-menu">2 Benutzer → +</span><br>Name (z. B. <code>anna</code>) und Passwort (mind. 8 Zeichen). Das ist das Passwort für den Zugriff von Windows aus – unabhängig vom Linux-Passwort.</li>
+<li><strong>Optional: Gruppe anlegen</strong> – <span class="fbx-menu">3 Gruppen → +</span><br>z. B. <code>familie</code>, Mitglieder ankreuzen. Rechte für die Gruppe gelten für alle Mitglieder.</li>
+<li><strong>Share anlegen</strong> – <span class="fbx-menu">1 Shares → +</span><br>Name (z. B. <code>daten</code>), Ordner (Vorschlag liegt auf der eingebundenen Platte), Typ <em>privat</em> und Rechte: <code>anna</code> oder Gruppe <code>familie</code> = lesen + schreiben.</li>
+<li><strong>Unter Windows öffnen</strong><br>Im Explorer in die Adresszeile <code>\\&lt;pi-name&gt;\daten</code> eingeben (oder <code>\\192.168.178.50\daten</code>), mit Benutzername und Samba-Passwort anmelden und „Anmeldedaten speichern“ anhaken.</li>
+</ol>
+
+<h2 id="fbx-bedienung">4. Bedienung</h2>
+<table>
+<tr><th>Taste</th><th>Wirkung</th></tr>
+<tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>im Menü bewegen</td></tr>
+<tr><td><kbd>Enter</kbd></td><td>auswählen / bestätigen</td></tr>
+<tr><td><kbd>Leertaste</kbd></td><td>in Listen an- und abwählen</td></tr>
+<tr><td><kbd>Tab</kbd></td><td>zu den Buttons wechseln</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>zurück</td></tr>
+<tr><td><kbd>Bild ↑</kbd> <kbd>Bild ↓</kbd></td><td>in langen Texten blättern</td></tr>
+</table>
+<p><strong>Hilfe ist immer dabei:</strong> Jedes Menü erklärt oben kurz seine Aufgabe. Der letzte Eintrag <span class="fbx-menu">? Hilfe</span> beschreibt ausführlich alle Funktionen des Menüs.</p>
+<p><strong>Probelauf:</strong> <code>filebox --dry-run</code> startet die Menüs ohne Root-Rechte. Es wird nichts am System geändert; am Ende zeigt filebox, welche Befehle es ausgeführt hätte – ideal zum Ausprobieren.</p>
+
+<h2 id="fbx-menues">5. Die Menüs im Detail</h2>
+
+<h3><span class="fbx-menu">1</span> Shares (Freigaben)</h3>
+<p>Ein Share ist ein Ordner auf dem Pi, der im Netzwerk als <code>\\&lt;pi-name&gt;\&lt;share&gt;</code> erscheint.</p>
+<ul>
+<li><strong>Typ:</strong> <em>privat</em> = nur berechtigte Benutzer; <em>öffentlich</em> = zusätzlich Gäste ohne Passwort (nur lesen oder auch schreiben).</li>
+<li><strong>Rechte:</strong> pro Eintrag <em>kein Zugriff</em>, <em>lesen</em> oder <em>lesen + schreiben</em> – für einzelne Benutzer, Gruppen oder „Alle Samba-Benutzer“. Bei mehreren Einträgen gilt das höhere Recht.</li>
+<li><strong>Bearbeiten:</strong> Beschreibung, Pfad, Name, Sichtbarkeit (versteckte Shares), Zusatzoptionen für Experten, Ordnerrechte neu setzen.</li>
+<li><strong>Löschen</strong> entfernt nur die Freigabe – Ordner und Dateien bleiben immer erhalten.</li>
+</ul>
+<p>Liegt ein Share auf der SD-Karte, weist filebox darauf hin: Daten gehören besser auf eine SSD oder USB-Platte.</p>
+
+<h3><span class="fbx-menu">2</span> Benutzer</h3>
+<ul>
+<li><span class="fbx-menu">+</span> neuen Benutzer anlegen. filebox erstellt dafür ein Linux-Konto <em>ohne</em> Login und ohne Home-Verzeichnis – es dient nur dem Dateizugriff.</li>
+<li><span class="fbx-menu">L</span> ein vorhandenes Linux-Konto (z. B. <code>pi</code>) zusätzlich für Samba freischalten.</li>
+<li><span class="fbx-menu">D</span> Dienstkonten – siehe <a href="#fbx-dienste">Abschnitt 8</a>.</li>
+<li>Pro Benutzer: Passwort ändern, Gruppen, vorübergehend sperren, löschen. Dateien auf den Shares bleiben beim Löschen erhalten.</li>
+</ul>
+
+<h3><span class="fbx-menu">3</span> Gruppen</h3>
+<p>Gruppen fassen Benutzer zusammen. Beispiel: Gruppe <code>familie</code> hat auf dem Share <code>fotos</code> „lesen + schreiben“ – neue Familienmitglieder müssen nur noch in die Gruppe aufgenommen werden. Vorhandene Linux-Gruppen lassen sich übernehmen.</p>
+
+<h3><span class="fbx-menu">4</span> Global</h3>
+<table>
+<tr><th>Bereich</th><th>Einstellungen</th></tr>
+<tr><td>Name</td><td>Arbeitsgruppe, Servername, Beschreibung</td></tr>
+<tr><td>Netzwerk</td><td>NetBIOS aus/an, nur bestimmte Netzwerkschnittstellen, Zugriff nur aus dem Heimnetz oder von eigenen Adressen</td></tr>
+<tr><td>Sicherheit</td><td>Mindestprotokoll (SMB2, SMB3, SMB3.1.1), Verschlüsselung, Signierung – SMB1 ist immer aus</td></tr>
+<tr><td>Kompatibilität</td><td>macOS-Optimierung (<code>vfs_fruit</code>), Hilfsdateien wie <code>.DS_Store</code> und <code>Thumbs.db</code> blockieren</td></tr>
+<tr><td>Protokoll</td><td>Log-Level, Anmeldungen protokollieren</td></tr>
+<tr><td>Weitere</td><td>eigene <code>option = wert</code>-Zeilen für Experten</td></tr>
+</table>
+<div class="fbx-note">
+<p><strong>Empfehlung fürs Heimnetz:</strong> NetBIOS <em>aus</em> + wsdd (Menü 5), Zugriff <em>nur Heimnetz</em>, Mindestprotokoll <em>SMB2</em> (SMB3, wenn keine alten Geräte wie Scanner oder Mediaplayer zugreifen), Anmeldungen <em>protokollieren</em>.</p>
+</div>
+
+<h3><span class="fbx-menu">5</span> Windows</h3>
+<p>Schaltet <strong>wsdd</strong> ein, damit der Pi im Windows-Explorer unter „Netzwerk“ erscheint. Aktuelle Windows-Versionen finden Samba-Server ohne wsdd dort nicht mehr – der direkte Zugriff über <code>\\&lt;pi-name&gt;</code> klappt aber immer.</p>
+
+<h3><span class="fbx-menu">6</span> Status</h3>
+<table>
+<tr><td>Übersicht</td><td>Samba-Version, laufende Dienste, alle Shares (fehlende Ordner werden markiert), freier Speicherplatz</td></tr>
+<tr><td>Clients</td><td>verbundene Rechner und gerade geöffnete Dateien</td></tr>
+<tr><td>Anmeldungen</td><td>protokollierte Anmeldeversuche mit Ergebnis (OK, falsches Passwort …)</td></tr>
+<tr><td>Prüfen / Anzeigen</td><td>aktive <code>smb.conf</code> mit <code>testparm</code> prüfen bzw. anzeigen</td></tr>
+<tr><td>Reparieren</td><td>setzt Gruppe und Rechte aller Share-Ordner neu – hilft bei „Zugriff verweigert“</td></tr>
+</table>
+
+<h3><span class="fbx-menu">7</span> Backup</h3>
+<ul>
+<li><strong>Datensicherung:</strong> automatische, verschlüsselte Sicherung der Shares – siehe <a href="#fbx-backup">Abschnitt 7</a>.</li>
+<li><strong>Konfiguration:</strong> filebox sichert vor jeder Änderung seine Einstellungen (die letzten 10 Stände). Hier lässt sich ein früherer Stand von Shares, Rechten und Einstellungen zurückholen.</li>
+</ul>
+
+<h3><span class="fbx-menu">8</span> Datenträger</h3>
+<p>Platten einbinden, vorbereiten, aushängen und Speicherplatz – siehe nächster Abschnitt.</p>
+
+<h2 id="fbx-datentraeger">6. Datenträger</h2>
+<table>
+<tr><th>Funktion</th><th>Was passiert</th></tr>
+<tr><td>Übersicht</td><td>alle Platten und Partitionen mit Größe, Dateisystem und Zustand (System, eingebunden, bereit zum Einbinden, leer)</td></tr>
+<tr><td>Einbinden</td><td>Partition dauerhaft einhängen, z. B. unter <code>/mnt/daten</code>. Eintrag per UUID in <code>/etc/fstab</code> mit <code>nofail</code> – der Pi startet auch ohne Platte. Anschließend kann direkt ein Share angelegt werden.</td></tr>
+<tr><td>Vorbereiten</td><td>neue Platte formatieren: <strong>ext4</strong> (empfohlen) oder exFAT (auch an Windows/Mac lesbar)</td></tr>
+<tr><td>Aushängen</td><td>Platte sicher entfernen oder Einbindung dauerhaft aufheben</td></tr>
+<tr><td>Belegung</td><td>freier Platz pro Platte und belegter Platz pro Share. Ab 90 % warnt das Hauptmenü.</td></tr>
+</table>
+<div class="fbx-danger">
+<p><strong>Vorbereiten löscht alle Daten auf der Platte.</strong> Zur Sicherheit muss der Gerätename (z. B. <code>sda</code>) eingetippt werden. Die Systemplatte, von der der Pi startet, wird nie zum Formatieren angeboten.</p>
+</div>
+<h4>Datenpartition auf der Boot-SSD (Pi 5)</h4>
+<p>Startet der Pi von einer NVMe-SSD, kann ein Teil davon als eigene Datenpartition dienen. filebox erkennt das: Die Systempartitionen (<code>/</code>, <code>/boot/firmware</code>) bleiben gesperrt, die Datenpartition lässt sich normal einbinden. Hat sie noch kein Dateisystem, zeigt filebox den passenden Befehl, z. B.:</p>
+<pre><code>sudo mkfs.ext4 -m 0 -L daten /dev/nvme0n1p3</code></pre>
+<p><strong>NTFS und exFAT:</strong> Fremde Dateisysteme kennen keine Linux-Rechte. filebox hängt sie deshalb so ein, dass die Gruppe <code>smbdata</code> Zugriff hat. Für beste Leistung und die macOS-Optimierung (Menü 4) ist ext4 die bessere Wahl.</p>
+
+<h2 id="fbx-backup">7. Datensicherung</h2>
+<p>filebox sichert die Inhalte der Shares automatisch mit <a href="https://restic.net" target="_blank" rel="noopener">restic</a>: <strong>verschlüsselt</strong> (AES-256), <strong>platzsparend</strong> (nur Änderungen) und mit <strong>mehreren Versionen</strong> – auch versehentlich gelöschte oder von einem Trojaner verschlüsselte Dateien lassen sich so zurückholen.</p>
+
+<h3>Ziele</h3>
+<ul>
+<li><strong>USB-Platte:</strong> Platte einbinden (z. B. unter <code>/mnt/backup</code>), dann <span class="fbx-menu">7 Backup → Datensicherung → + → USB-Platte</span>. Die Sicherung läuft nur, wenn genau diese Platte eingehängt ist – eine leere Ersatzplatte wird nie versehentlich beschrieben.</li>
+<li><strong>pCloud:</strong> <span class="fbx-menu">+ → pCloud</span>. Einmalig am PC <a href="https://rclone.org/downloads/" target="_blank" rel="noopener">rclone</a> entpacken und <code>rclone authorize "pcloud"</code> ausführen, den ausgegebenen Block in filebox einfügen. Die Daten werden schon auf dem Pi verschlüsselt – pCloud sieht nur unlesbare Blöcke.</li>
+</ul>
+
+<h3>Zeitplan und Aufbewahrung</h3>
+<p>Die Sicherung läuft täglich zur gewählten Uhrzeit und wird nachgeholt, wenn der Pi zu dieser Zeit aus war. Alte Stände werden nach der Aufbewahrungsregel entfernt – Standard: 7 tägliche, 4 wöchentliche und 12 monatliche Stände.</p>
+
+<h3>Wiederherstellen</h3>
+<p>Im Sicherungsjob einen Stand und einen Share wählen. filebox legt die Dateien immer in einem <em>neuen</em> Ordner <code>Wiederhergestellt_&lt;datum&gt;</code> im Share ab – vorhandene Dateien werden nie überschrieben.</p>
+
+<div class="fbx-danger">
+<p><strong>Den Schlüssel unbedingt getrennt vom Pi aufbewahren!</strong> filebox zeigt ihn nach dem Einrichten an (später unter <em>Schlüssel</em>). Ohne ihn sind die Sicherungen nicht lesbar – auch nicht für dich. Am besten ausdrucken oder im Passwortmanager speichern.</p>
+</div>
+
+<h2 id="fbx-dienste">8. Dienstkonten (Paperless &amp; Co.)</h2>
+<p>Programme auf dem Pi wie <strong>Paperless-ngx</strong>, <strong>Nextcloud</strong> oder <strong>Jellyfin</strong> sollen oft auf dieselben Dateien zugreifen wie die Windows-Rechner. Unter <span class="fbx-menu">2 Benutzer → D Dienstkonten</span> nimmt filebox das Linux-Konto des Programms in die Gruppe <code>smbdata</code> auf – damit darf es die Dateien der Shares lesen und schreiben.</p>
+<p><strong>Docker-Container</strong> laufen mit eigenen Benutzer-IDs. Der Eintrag <em>Docker</em> zeigt die Gruppen-ID von <code>smbdata</code> und Beispiele für die Compose-Datei:</p>
+<pre><code>services:
+  paperless:
+    group_add:
+      - "1001"            <span class="fbx-c"># GID von smbdata, siehe filebox → Docker</span>
+    environment:
+      USERMAP_GID: "1001"
+    volumes:
+      - /mnt/daten/scans:/usr/src/paperless/consume</code></pre>
+
+<h2 id="fbx-zugriff">9. Zugriff von Windows, macOS und Linux</h2>
+<table>
+<tr><th>System</th><th>So geht's</th></tr>
+<tr><td>Windows</td><td>Explorer → Adresszeile <code>\\&lt;pi-name&gt;\&lt;share&gt;</code>. Als Laufwerk: Rechtsklick auf „Dieser PC“ → <em>Netzlaufwerk verbinden</em>.</td></tr>
+<tr><td>macOS</td><td>Finder → <kbd>⌘</kbd> <kbd>K</kbd> → <code>smb://&lt;pi-name&gt;/&lt;share&gt;</code>. Tipp: In Menü 4 die macOS-Optimierung einschalten.</td></tr>
+<tr><td>Linux</td><td>Dateimanager → <code>smb://&lt;pi-name&gt;/&lt;share&gt;</code> oder dauerhaft per <code>cifs</code>-Eintrag in der fstab.</td></tr>
+<tr><td>Smartphone</td><td>Dateien-App (iOS: <em>Mit Server verbinden</em>) bzw. eine SMB-fähige App unter Android.</td></tr>
+</table>
+<p>Klappt der Name nicht, funktioniert immer die IP-Adresse, z. B. <code>\\192.168.178.50\daten</code>.</p>
+
+<h2 id="fbx-funktionsweise">10. So arbeitet filebox</h2>
+<p>Alle Einstellungen stehen in einer einzigen Datei: <code>/etc/filebox/config.json</code>. Daraus erzeugt filebox die komplette <code>/etc/samba/smb.conf</code>. Bei jeder gespeicherten Änderung</p>
+<ol>
+<li>prüft <code>testparm</code> die neue Konfiguration,</li>
+<li>wird der bisherige Stand gesichert (<code>/var/backups/filebox</code>),</li>
+<li>wird die neue <code>smb.conf</code> aktiviert und Samba neu geladen – ohne laufende Verbindungen zu trennen.</li>
+</ol>
+<p>Ist eine Änderung fehlerhaft, wird nichts übernommen.</p>
+<div class="fbx-warn">
+<p><strong>Die <code>smb.conf</code> nicht von Hand bearbeiten</strong> – filebox überschreibt sie beim nächsten Speichern. Eigene Zusätze gehören in <span class="fbx-menu">4 Global → Weitere</span>, in die Zusatzoptionen eines Shares oder in <code>/etc/samba/filebox.local.conf</code>.</p>
+</div>
+<h3>Das Rechte-Modell</h3>
+<p>Alle Samba-Benutzer sind Mitglied der Linux-Gruppe <code>smbdata</code>. Share-Ordner gehören <code>root:smbdata</code> (privat <code>2770</code>, öffentlich <code>2775</code>), neue Dateien erben automatisch die Gruppe. <em>Wer</em> was darf, regelt ausschließlich Samba über die Rechte im Share. Das hält die Dateirechte einfach und vermeidet die typischen „Zugriff verweigert“-Probleme.</p>
+
+<h2 id="fbx-kommandozeile">11. Kommandozeile</h2>
+<table>
+<tr><th>Befehl</th><th>Wirkung</th></tr>
+<tr><td><code>sudo filebox</code></td><td>Menüs starten</td></tr>
+<tr><td><code>filebox --dry-run</code></td><td>Probelauf ohne Änderungen am System</td></tr>
+<tr><td><code>filebox --version</code></td><td>Version anzeigen</td></tr>
+<tr><td><code>sudo filebox apply</code></td><td><code>smb.conf</code> und Sicherungs-Timer ohne Menü neu erzeugen</td></tr>
+<tr><td><code>sudo filebox backup status</code></td><td>Status aller Sicherungen</td></tr>
+<tr><td><code>sudo filebox backup run &lt;job&gt;</code></td><td>eine Sicherung sofort ausführen</td></tr>
+<tr><td><code>journalctl -u filebox-backup@&lt;job&gt;</code></td><td>Protokoll einer Sicherung</td></tr>
+</table>
+
+<h2 id="fbx-dateien">12. Wichtige Dateien</h2>
+<table>
+<tr><th>Datei</th><th>Zweck</th></tr>
+<tr><td><code>/etc/filebox/config.json</code></td><td>Einstellungen von filebox (Quelle für alles andere)</td></tr>
+<tr><td><code>/etc/samba/smb.conf</code></td><td>wird erzeugt – nicht von Hand ändern</td></tr>
+<tr><td><code>/etc/samba/filebox.local.conf</code></td><td>eigene Zusatzoptionen für <code>[global]</code> (optional)</td></tr>
+<tr><td><code>/var/backups/filebox/</code></td><td>frühere Stände der Konfiguration + <code>smb.conf.original</code></td></tr>
+<tr><td><code>/etc/filebox/backup/&lt;job&gt;.key</code></td><td>Schlüssel der Datensicherung – zusätzlich extern aufbewahren!</td></tr>
+<tr><td><code>/etc/filebox/rclone.conf</code></td><td>pCloud-Zugang</td></tr>
+<tr><td><code>/etc/fstab.filebox.bak</code></td><td>Stand der fstab vor der letzten Änderung durch Menü 8</td></tr>
+<tr><td><code>/opt/filebox/</code></td><td>das Programm selbst</td></tr>
+</table>
+
+<h2 id="fbx-update">13. Update und Deinstallation</h2>
+<h3>Update</h3>
+<p>Ein Update ist derselbe Befehl wie die Installation. Einstellungen, Benutzer und Shares bleiben erhalten:</p>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/GITHUB-NAME/filebox/main/get.sh | sudo sh</code></pre>
+<p>Bei einer git-Installation: <code>git pull</code> und <code>sudo ./install.sh</code>.</p>
+<h3>Deinstallation</h3>
+<pre><code>sudo /opt/filebox/uninstall.sh</code></pre>
+<p>Entfernt wird nur das Programm (und die Sicherungs-Timer). Samba läuft mit der zuletzt erzeugten <code>smb.conf</code> weiter; Benutzer, Shares, Daten, Sicherungen und Schlüssel bleiben unverändert.</p>
+
+<h2 id="fbx-faq">14. Fehlerbehebung &amp; FAQ</h2>
+
+<details>
+<summary>Der Pi erscheint unter Windows nicht unter „Netzwerk“.</summary>
+<p>In <span class="fbx-menu">5 Windows</span> wsdd einschalten. Unabhängig davon funktioniert der direkte Aufruf <code>\\&lt;pi-name&gt;\&lt;share&gt;</code> bzw. <code>\\&lt;ip-adresse&gt;\&lt;share&gt;</code> immer. In Windows muss das Netzwerk als „Privat“ eingestuft sein.</p>
+</details>
+
+<details>
+<summary>„Zugriff verweigert“, obwohl der Benutzer Rechte hat.</summary>
+<p>Meist stimmen die Dateirechte im Ordner nicht, etwa nach dem Kopieren von Dateien als root oder durch andere Programme. Lösung: <span class="fbx-menu">6 Status → Reparieren</span> (optional inklusive aller Dateien). Bei Programmen wie Paperless zusätzlich ein Dienstkonto einrichten (<a href="#fbx-dienste">Abschnitt 8</a>).</p>
+</details>
+
+<details>
+<summary>Windows fragt immer wieder nach dem Passwort.</summary>
+<p>Benutzername und Samba-Passwort prüfen. Nach einer Passwortänderung die gespeicherte Anmeldung in Windows erneuern: <em>Systemsteuerung → Anmeldeinformationsverwaltung → Windows-Anmeldeinformationen</em>. Unter <span class="fbx-menu">6 Status → Anmeldungen</span> zeigt filebox, warum eine Anmeldung fehlschlug (Protokoll muss in Menü 4 eingeschaltet sein).</p>
+</details>
+
+<details>
+<summary>Ein altes Gerät (Scanner, Mediaplayer) kann nicht mehr zugreifen.</summary>
+<p>Wahrscheinlich ist das Mindestprotokoll zu hoch. Unter <span class="fbx-menu">4 Global → Sicherheit</span> auf SMB2 stellen. SMB1 bleibt aus Sicherheitsgründen immer abgeschaltet.</p>
+</details>
+
+<details>
+<summary>Cockpit meldet „Samba is Misconfigured – include = registry is missing“.</summary>
+<p>Die Meldung stammt vom Cockpit-Plugin <em>File Sharing</em>, das Freigaben in einer eigenen Samba-Registry verwalten will. filebox und das Plugin würden sich gegenseitig überschreiben. <strong>Nicht auf „Fix now“ klicken.</strong> Entweder die Meldung schließen oder das Plugin entfernen – Cockpit selbst funktioniert weiter:</p>
+<pre><code>sudo apt remove cockpit-file-sharing</code></pre>
+</details>
+
+<details>
+<summary>Die eingebundene Platte ist nach einem Neustart nicht da.</summary>
+<p>Ist die Platte angeschlossen und hat Strom? USB-Festplatten am Pi brauchen oft einen Hub mit eigenem Netzteil. Unter <span class="fbx-menu">8 Datenträger → Übersicht</span> prüfen, ob sie erkannt wird. Dank <code>nofail</code> startet der Pi auch ohne Platte – die Shares darauf sind dann leer bzw. nicht erreichbar.</p>
+</details>
+
+<details>
+<summary>Kann ich die smb.conf trotzdem selbst anpassen?</summary>
+<p>Ja, aber nicht direkt. Eigene Zeilen für den ganzen Server kommen in <span class="fbx-menu">4 Global → Weitere</span>, für einzelne Shares in deren Zusatzoptionen. filebox prüft sie mit <code>testparm</code>, bevor sie aktiv werden.</p>
+</details>
+
+<details>
+<summary>Ich habe eine Einstellung kaputtgemacht. Wie komme ich zurück?</summary>
+<p><span class="fbx-menu">7 Backup → Konfiguration</span> zeigt die letzten 10 Stände. Einen auswählen und <em>Wiederherstellen</em> – auch dieser Schritt lässt sich wieder rückgängig machen.</p>
+</details>
+
+<details>
+<summary>Funktioniert filebox auch ohne Raspberry Pi?</summary>
+<p>Ja. filebox läuft auf jedem Debian-basierten System mit <code>apt</code> (Debian, Ubuntu, Raspberry Pi OS) – auch auf einem alten PC, einem Mini-PC oder in einer virtuellen Maschine.</p>
+</details>
+
+<details>
+<summary>Ist filebox ein NAS-Betriebssystem wie OpenMediaVault?</summary>
+<p>Nein – und das ist Absicht. filebox installiert kein eigenes System und keine Weboberfläche, sondern richtet nur Samba sauber auf deinem vorhandenen Raspberry Pi OS ein. Alles bleibt Standard-Linux: Entfernt man filebox, läuft Samba einfach weiter.</p>
+</details>
+
+</div>
