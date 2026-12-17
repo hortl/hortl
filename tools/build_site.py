@@ -58,6 +58,7 @@ body{{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 <a href="{home}#hortl-{license_id}">{license_label}</a>
 <a href="https://github.com/hortl/hortl">GitHub</a>
 <a href="{home}#hortl-community">Community</a>
+<a href="{home}#hortl-{donate_id}">{donate_label}</a>
 <a href="/download/hortl-latest.tar.gz">{source_label}</a>
 <a href="/impressum.html">Impressum</a>
 <a href="/datenschutz.html">{privacy_label}</a>
@@ -74,7 +75,8 @@ LANGS = {
                            "Raspberry Pi OS.",
                other_href="/en/", other_lang="en", other_label="English",
                license_id="lizenz", license_label="Lizenz &amp; Haftungsausschluss",
-               source_label="Quellcode", privacy_label="Datenschutz"),
+               source_label="Quellcode", privacy_label="Datenschutz",
+               donate_id="unterstuetzen", donate_label="Unterstützen"),
     "en": dict(src="docs/hortl-documentation.html", out="en/index.html", home="/en/",
                title="hortl – the lean Samba file server for Debian and Raspberry Pi",
                description="Set up Samba shares, users, disks and encrypted backups "
@@ -82,7 +84,8 @@ LANGS = {
                            "Raspberry Pi OS.",
                other_href="/", other_lang="de", other_label="Deutsch",
                license_id="license", license_label="License &amp; disclaimer",
-               source_label="Source code", privacy_label="Privacy (German)"),
+               source_label="Source code", privacy_label="Privacy (German)",
+               donate_id="donate", donate_label="Donate"),
 }
 
 
