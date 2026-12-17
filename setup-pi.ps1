@@ -74,7 +74,6 @@ if ($LASTEXITCODE -eq 0) { & $git remote set-url pi $url } else { & $git remote 
 if ($LASTEXITCODE -ne 0) { Fail "git push ist fehlgeschlagen." }
 
 Write-Host "`nFertig. Der Pi hat jetzt den Stand in ~/$Dir." -ForegroundColor Green
-Write-Host "Ein aelterer, per scp kopierter Ordner (z. B. ~/smb-config) wird nicht mehr gebraucht."
 $answer = Read-Host "Jetzt auf dem Pi installieren (sudo ./install.sh)? [j/N]"
 if ($answer -match '^[jJyY]') { & "$PSScriptRoot\deploy.ps1" -SkipPush }
 else { Write-Host "Spaeter mit:  .\deploy.ps1" }

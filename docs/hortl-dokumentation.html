@@ -55,17 +55,17 @@
 
 <div class="hortl-hero">
 <h1>hortl</h1>
-<p>Der schlanke Fileserver für den Raspberry Pi. Freigaben, Benutzer, Rechte, Platten und verschlüsselte Backups – eingerichtet über übersichtliche Menüs im Stil von <code>raspi-config</code>, ganz ohne Handarbeit an der <code>smb.conf</code>.</p>
+<p>Der schlanke Fileserver für Debian – und perfekt für den Raspberry Pi. Freigaben, Benutzer, Rechte, Platten und verschlüsselte Backups – eingerichtet über übersichtliche Menüs im Stil von <code>raspi-config</code>, ganz ohne Handarbeit an der <code>smb.conf</code>.</p>
 <pre><code>curl -fsSL https://raw.githubusercontent.com/GITHUB-NAME/hortl/main/get.sh | sudo sh</code></pre>
-<small>Version 2.1 · Ein Befehl auf dem Pi – danach <code>sudo hortl</code> starten. · <a href="https://hortl.de" style="color:#fff">hortl.de</a></small>
+<small>Version 2.1 · Ein Befehl auf dem Server – danach <code>sudo hortl</code> starten. · <a href="https://hortl.de" style="color:#fff">hortl.de</a></small>
 </div>
 
 <ul class="hortl-features">
-<li><strong>Freigaben per Menü</strong>Ordner im Netzwerk freigeben, Lese- und Schreibrechte pro Benutzer oder Gruppe vergeben.</li>
+<li><strong>Freigaben per Menü</strong>Ordner für Windows, macOS und Linux freigeben, Rechte pro Benutzer oder Gruppe – der Server erscheint im Explorer unter „Netzwerk“.</li>
 <li><strong>Sicher von Haus aus</strong>SMB1 abgeschaltet, jede Änderung wird mit <code>testparm</code> geprüft und vorher gesichert.</li>
 <li><strong>Platten einbinden</strong>USB-Platten und SSDs dauerhaft einhängen, formatieren und Speicherplatz im Blick behalten.</li>
 <li><strong>Verschlüsselte Backups</strong>Automatische Sicherung mit restic auf USB-Platte oder in die Cloud – Google Drive, OneDrive, Dropbox, Nextcloud und über 70 weitere Dienste.</li>
-<li><strong>Windows-freundlich</strong>Der Pi erscheint im Explorer unter „Netzwerk“; optimiert auch für macOS.</li>
+<li><strong>Läuft überall mit Debian</strong>Debian, Ubuntu oder Raspberry Pi OS – auf dem Mini-PC, in der VM oder sparsam rund um die Uhr auf einem Raspberry Pi.</li>
 <li><strong>Für Dienste</strong>Paperless, Nextcloud, Jellyfin &amp; Co. bekommen kontrollierten Zugriff auf die Daten.</li>
 </ul>
 
@@ -91,20 +91,20 @@
 
 <h2 id="hortl-voraussetzungen">1. Voraussetzungen</h2>
 <ul>
-<li><strong>Hardware:</strong> Raspberry Pi 3, 4 oder 5 (empfohlen: Pi 4/5 mit SSD oder USB-Festplatte für die Daten). Andere Rechner mit Debian funktionieren ebenso.</li>
-<li><strong>Betriebssystem:</strong> Raspberry Pi OS (Lite reicht), Debian 12/13 oder Ubuntu – jedes System mit <code>apt</code>.</li>
-<li><strong>Zugang:</strong> ein Benutzer mit <code>sudo</code>-Rechten und ein Terminal am Pi oder per SSH.</li>
-<li><strong>Netzwerk:</strong> Der Pi sollte im Router eine <em>feste IP-Adresse</em> bekommen (z. B. in der FRITZ!Box: <em>Heimnetz → Netzwerk → Gerät bearbeiten → „Immer die gleiche IPv4-Adresse zuweisen“</em>).</li>
+<li><strong>Betriebssystem:</strong> Debian 12/13, Ubuntu oder Raspberry Pi OS – jedes Debian-basierte System mit <code>apt</code>. Eine Installation ohne Desktop (Server bzw. „Lite“) genügt.</li>
+<li><strong>Hardware:</strong> alles, worauf Debian läuft: Mini-PC, alter Laptop, NAS-Gehäuse, virtuelle Maschine – oder ein Raspberry Pi 4/5, sparsam und leise im Dauerbetrieb. Für die Daten empfiehlt sich eine eigene SSD oder Festplatte.</li>
+<li><strong>Zugang:</strong> ein Benutzer mit <code>sudo</code>-Rechten und ein Terminal am Server oder per SSH.</li>
+<li><strong>Netzwerk:</strong> Der Server sollte im Router eine <em>feste IP-Adresse</em> bekommen (z. B. in der FRITZ!Box: <em>Heimnetz → Netzwerk → Gerät bearbeiten → „Immer die gleiche IPv4-Adresse zuweisen“</em>).</li>
 </ul>
 <div class="hortl-note">
-<p><strong>Tipp für SSH:</strong> Im <em>Raspberry Pi Imager</em> lässt sich SSH schon beim Schreiben der SD-Karte aktivieren (<em>OS anpassen → Dienste → SSH aktivieren</em>). Nachträglich geht es am Pi mit <code>sudo systemctl enable --now ssh</code>.</p>
+<p><strong>Tipp für SSH:</strong> Ist SSH noch aus, schaltet <code>sudo systemctl enable --now ssh</code> es ein. Beim Raspberry Pi geht es schon im <em>Raspberry Pi Imager</em> (<em>OS anpassen → Dienste → SSH aktivieren</em>).</p>
 </div>
 <p>Alles Weitere – Samba, whiptail und wsdd – installiert hortl selbst. Für Backups werden <code>restic</code> und <code>rclone</code> bei Bedarf aus dem Menü heraus nachinstalliert.</p>
 
 <h2 id="hortl-installation">2. Installation</h2>
 
 <h3>One-Click-Installation (empfohlen)</h3>
-<p>Am Pi oder per SSH einloggen und diesen einen Befehl ausführen:</p>
+<p>Am Server oder per SSH einloggen und diesen einen Befehl ausführen:</p>
 <pre><code>curl -fsSL https://raw.githubusercontent.com/GITHUB-NAME/hortl/main/get.sh | sudo sh</code></pre>
 <p>Das Skript</p>
 <ol>
@@ -144,11 +144,11 @@ hortl --dry-run     <span class="hortl-c"># Probelauf: zeigt alles, ändert nich
 <p>hortl starten:</p>
 <pre><code>sudo hortl</code></pre>
 <ol class="hortl-steps">
-<li><strong>Datenplatte einbinden</strong> – <span class="hortl-menu">8 Datenträger → Einbinden</span><br>USB-Platte oder SSD-Partition auswählen, Einhängepunkt bestätigen (z. B. <code>/mnt/daten</code>). Die Platte wird dauerhaft eingetragen; der Pi startet auch, wenn sie einmal fehlt.</li>
+<li><strong>Datenplatte einbinden</strong> – <span class="hortl-menu">8 Datenträger → Einbinden</span><br>USB-Platte oder SSD-Partition auswählen, Einhängepunkt bestätigen (z. B. <code>/mnt/daten</code>). Die Platte wird dauerhaft eingetragen; der Server startet auch, wenn sie einmal fehlt.</li>
 <li><strong>Benutzer anlegen</strong> – <span class="hortl-menu">2 Benutzer → +</span><br>Name (z. B. <code>anna</code>) und Passwort (mind. 8 Zeichen). Das ist das Passwort für den Zugriff von Windows aus – unabhängig vom Linux-Passwort.</li>
 <li><strong>Optional: Gruppe anlegen</strong> – <span class="hortl-menu">3 Gruppen → +</span><br>z. B. <code>familie</code>, Mitglieder ankreuzen. Rechte für die Gruppe gelten für alle Mitglieder.</li>
 <li><strong>Share anlegen</strong> – <span class="hortl-menu">1 Shares → +</span><br>Name (z. B. <code>daten</code>), Ordner (Vorschlag liegt auf der eingebundenen Platte), Typ <em>privat</em> und Rechte: <code>anna</code> oder Gruppe <code>familie</code> = lesen + schreiben.</li>
-<li><strong>Unter Windows öffnen</strong><br>Im Explorer in die Adresszeile <code>\\&lt;pi-name&gt;\daten</code> eingeben (oder <code>\\192.168.178.50\daten</code>), mit Benutzername und Samba-Passwort anmelden und „Anmeldedaten speichern“ anhaken.</li>
+<li><strong>Unter Windows öffnen</strong><br>Im Explorer in die Adresszeile <code>\\&lt;server&gt;\daten</code> eingeben (oder <code>\\192.168.178.50\daten</code>), mit Benutzername und Samba-Passwort anmelden und „Anmeldedaten speichern“ anhaken.</li>
 </ol>
 
 <h2 id="hortl-bedienung">4. Bedienung</h2>
@@ -167,19 +167,19 @@ hortl --dry-run     <span class="hortl-c"># Probelauf: zeigt alles, ändert nich
 <h2 id="hortl-menues">5. Die Menüs im Detail</h2>
 
 <h3><span class="hortl-menu">1</span> Shares (Freigaben)</h3>
-<p>Ein Share ist ein Ordner auf dem Pi, der im Netzwerk als <code>\\&lt;pi-name&gt;\&lt;share&gt;</code> erscheint.</p>
+<p>Ein Share ist ein Ordner auf dem Server, der im Netzwerk als <code>\\&lt;server&gt;\&lt;share&gt;</code> erscheint.</p>
 <ul>
 <li><strong>Typ:</strong> <em>privat</em> = nur berechtigte Benutzer; <em>öffentlich</em> = zusätzlich Gäste ohne Passwort (nur lesen oder auch schreiben).</li>
 <li><strong>Rechte:</strong> pro Eintrag <em>kein Zugriff</em>, <em>lesen</em> oder <em>lesen + schreiben</em> – für einzelne Benutzer, Gruppen oder „Alle Samba-Benutzer“. Bei mehreren Einträgen gilt das höhere Recht.</li>
 <li><strong>Bearbeiten:</strong> Beschreibung, Pfad, Name, Sichtbarkeit (versteckte Shares), Zusatzoptionen für Experten, Ordnerrechte neu setzen.</li>
 <li><strong>Löschen</strong> entfernt nur die Freigabe – Ordner und Dateien bleiben immer erhalten.</li>
 </ul>
-<p>Liegt ein Share auf der SD-Karte, weist hortl darauf hin: Daten gehören besser auf eine SSD oder USB-Platte.</p>
+<p>Liegt ein Share auf der Systemplatte (beim Raspberry Pi: der SD-Karte), weist hortl darauf hin: Daten gehören besser auf eine eigene SSD oder Festplatte.</p>
 
 <h3><span class="hortl-menu">2</span> Benutzer</h3>
 <ul>
 <li><span class="hortl-menu">+</span> neuen Benutzer anlegen. hortl erstellt dafür ein Linux-Konto <em>ohne</em> Login und ohne Home-Verzeichnis – es dient nur dem Dateizugriff.</li>
-<li><span class="hortl-menu">L</span> ein vorhandenes Linux-Konto (z. B. <code>pi</code>) zusätzlich für Samba freischalten.</li>
+<li><span class="hortl-menu">L</span> ein vorhandenes Linux-Konto (z. B. dein eigenes Anmeldekonto) zusätzlich für Samba freischalten.</li>
 <li><span class="hortl-menu">D</span> Dienstkonten – siehe <a href="#hortl-dienste">Abschnitt 8</a>.</li>
 <li>Pro Benutzer: Passwort ändern, Gruppen, vorübergehend sperren, löschen. Dateien auf den Shares bleiben beim Löschen erhalten.</li>
 </ul>
@@ -202,7 +202,7 @@ hortl --dry-run     <span class="hortl-c"># Probelauf: zeigt alles, ändert nich
 </div>
 
 <h3><span class="hortl-menu">5</span> Windows</h3>
-<p>Schaltet <strong>wsdd</strong> ein, damit der Pi im Windows-Explorer unter „Netzwerk“ erscheint. Aktuelle Windows-Versionen finden Samba-Server ohne wsdd dort nicht mehr – der direkte Zugriff über <code>\\&lt;pi-name&gt;</code> klappt aber immer.</p>
+<p>Schaltet <strong>wsdd</strong> ein, damit der Server im Windows-Explorer unter „Netzwerk“ erscheint. Aktuelle Windows-Versionen finden Samba-Server ohne wsdd dort nicht mehr – der direkte Zugriff über <code>\\&lt;server&gt;</code> klappt aber immer.</p>
 
 <h3><span class="hortl-menu">6</span> Status</h3>
 <table>
@@ -226,16 +226,16 @@ hortl --dry-run     <span class="hortl-c"># Probelauf: zeigt alles, ändert nich
 <table>
 <tr><th>Funktion</th><th>Was passiert</th></tr>
 <tr><td>Übersicht</td><td>alle Platten und Partitionen mit Größe, Dateisystem und Zustand (System, eingebunden, bereit zum Einbinden, leer)</td></tr>
-<tr><td>Einbinden</td><td>Partition dauerhaft einhängen, z. B. unter <code>/mnt/daten</code>. Eintrag per UUID in <code>/etc/fstab</code> mit <code>nofail</code> – der Pi startet auch ohne Platte. Anschließend kann direkt ein Share angelegt werden.</td></tr>
+<tr><td>Einbinden</td><td>Partition dauerhaft einhängen, z. B. unter <code>/mnt/daten</code>. Eintrag per UUID in <code>/etc/fstab</code> mit <code>nofail</code> – der Server startet auch ohne Platte. Anschließend kann direkt ein Share angelegt werden.</td></tr>
 <tr><td>Vorbereiten</td><td>neue Platte formatieren: <strong>ext4</strong> (empfohlen) oder exFAT (auch an Windows/Mac lesbar)</td></tr>
 <tr><td>Aushängen</td><td>Platte sicher entfernen oder Einbindung dauerhaft aufheben</td></tr>
 <tr><td>Belegung</td><td>freier Platz pro Platte und belegter Platz pro Share. Ab 90 % warnt das Hauptmenü.</td></tr>
 </table>
 <div class="hortl-danger">
-<p><strong>Vorbereiten löscht alle Daten auf der Platte.</strong> Zur Sicherheit muss der Gerätename (z. B. <code>sda</code>) eingetippt werden. Die Systemplatte, von der der Pi startet, wird nie zum Formatieren angeboten.</p>
+<p><strong>Vorbereiten löscht alle Daten auf der Platte.</strong> Zur Sicherheit muss der Gerätename (z. B. <code>sda</code>) eingetippt werden. Die Systemplatte, von der der Server startet, wird nie zum Formatieren angeboten.</p>
 </div>
-<h4>Datenpartition auf der Boot-SSD (Pi 5)</h4>
-<p>Startet der Pi von einer NVMe-SSD, kann ein Teil davon als eigene Datenpartition dienen. hortl erkennt das: Die Systempartitionen (<code>/</code>, <code>/boot/firmware</code>) bleiben gesperrt, die Datenpartition lässt sich normal einbinden. Hat sie noch kein Dateisystem, zeigt hortl den passenden Befehl, z. B.:</p>
+<h4>Datenpartition auf der Systemplatte</h4>
+<p>Startet der Server von einer großen SSD – etwa ein Mini-PC oder ein Raspberry Pi 5 mit NVMe –, kann ein Teil davon als eigene Datenpartition dienen. hortl erkennt das: Die Systempartitionen (<code>/</code>, <code>/boot/firmware</code>) bleiben gesperrt, die Datenpartition lässt sich normal einbinden. Hat sie noch kein Dateisystem, zeigt hortl den passenden Befehl, z. B.:</p>
 <pre><code>sudo mkfs.ext4 -m 0 -L daten /dev/nvme0n1p3</code></pre>
 <p><strong>NTFS und exFAT:</strong> Fremde Dateisysteme kennen keine Linux-Rechte. hortl hängt sie deshalb so ein, dass die Gruppe <code>smbdata</code> Zugriff hat. Für beste Leistung und die macOS-Optimierung (Menü 4) ist ext4 die bessere Wahl.</p>
 
@@ -245,7 +245,7 @@ hortl --dry-run     <span class="hortl-c"># Probelauf: zeigt alles, ändert nich
 <h3>Ziele</h3>
 <ul>
 <li><strong>USB-Platte:</strong> Platte einbinden (z. B. unter <code>/mnt/backup</code>), dann <span class="hortl-menu">7 Backup → Datensicherung → + → USB-Platte</span>. Die Sicherung läuft nur, wenn genau diese Platte eingehängt ist – eine leere Ersatzplatte wird nie versehentlich beschrieben.</li>
-<li><strong>Cloud-Speicher:</strong> <span class="hortl-menu">+ → Cloud-Speicher</span>. Die Verbindung stellt <a href="https://rclone.org" target="_blank" rel="noopener">rclone</a> her – damit steht jeder Dienst zur Wahl, den rclone kennt. Die Daten werden schon auf dem Pi verschlüsselt; der Anbieter sieht nur unlesbare Blöcke.</li>
+<li><strong>Cloud-Speicher:</strong> <span class="hortl-menu">+ → Cloud-Speicher</span>. Die Verbindung stellt <a href="https://rclone.org" target="_blank" rel="noopener">rclone</a> her – damit steht jeder Dienst zur Wahl, den rclone kennt. Die Daten werden schon auf dem Server verschlüsselt; der Anbieter sieht nur unlesbare Blöcke.</li>
 </ul>
 <p>USB und Cloud lassen sich kombinieren – etwa täglich auf die USB-Platte und zusätzlich in die Cloud als Schutz gegen Brand, Diebstahl oder Überspannung.</p>
 
@@ -253,7 +253,7 @@ hortl --dry-run     <span class="hortl-c"># Probelauf: zeigt alles, ändert nich
 <p>Eine Verbindung wird einmal eingerichtet und kann von mehreren Sicherungen genutzt werden. hortl bietet die beliebtesten Dienste direkt an:</p>
 <table>
 <tr><th>Dienst</th><th>So geht's</th></tr>
-<tr><td>Google Drive<br>Dropbox<br>pCloud</td><td>Der Pi hat keinen Browser, deshalb erfolgt die Anmeldung einmalig am PC: <a href="https://rclone.org/downloads/" target="_blank" rel="noopener">rclone für Windows</a> herunterladen und entpacken (keine Installation nötig), in dem Ordner PowerShell öffnen und ausführen:
+<tr><td>Google Drive<br>Dropbox<br>pCloud</td><td>Ein Server hat meist keinen Browser, deshalb erfolgt die Anmeldung einmalig am PC: <a href="https://rclone.org/downloads/" target="_blank" rel="noopener">rclone für Windows</a> herunterladen und entpacken (keine Installation nötig), in dem Ordner PowerShell öffnen und ausführen:
 <pre><code>.\rclone.exe authorize "drive"      <span class="hortl-c"># bzw. "dropbox" oder "pcloud"</span></code></pre>
 Im Browser anmelden und den Zugriff erlauben. Den ausgegebenen Block zwischen <code>---&gt;</code> und <code>&lt;---End paste</code> kopieren und in hortl einfügen (im SSH-Fenster meist per Rechtsklick).</td></tr>
 <tr><td>Nextcloud<br>ownCloud<br>WebDAV</td><td>WebDAV-Adresse, Benutzername und Passwort eingeben. Die Adresse steht in Nextcloud unter <em>Dateien → Einstellungen → WebDAV</em>. Tipp: ein eigenes App-Passwort anlegen (<em>Einstellungen → Sicherheit</em>).</td></tr>
@@ -267,8 +267,8 @@ Im Browser anmelden und den Zugriff erlauben. Den ausgegebenen Block zwischen <c
 .\rclone.exe config show onedrive   <span class="hortl-c"># Verbindung ausgeben</span></code></pre>
 <p>Die Ausgabe ab der Zeile <code>[onedrive]</code> kopieren und in hortl unter <span class="hortl-menu">Am PC einrichten und hier einfügen</span> einfügen. So funktioniert jeder Dienst – auch OneDrive mit seiner Laufwerksauswahl.</p>
 
-<h4>Weg 2: Der rclone-Assistent auf dem Pi</h4>
-<p>hortl startet den Einrichtungs-Assistenten von rclone direkt im Terminal. Bei der Frage <em>„Use web browser to automatically authenticate?“</em> mit <kbd>n</kbd> antworten: rclone zeigt dann einen <code>rclone authorize …</code>-Befehl, den du am PC ausführst und dessen Ergebnis du auf dem Pi einfügst.</p>
+<h4>Weg 2: Der rclone-Assistent auf dem Server</h4>
+<p>hortl startet den Einrichtungs-Assistenten von rclone direkt im Terminal. Bei der Frage <em>„Use web browser to automatically authenticate?“</em> mit <kbd>n</kbd> antworten: rclone zeigt dann einen <code>rclone authorize …</code>-Befehl, den du am PC ausführst und dessen Ergebnis du auf dem Server einfügst.</p>
 
 <div class="hortl-note">
 <p><strong>Sicherheit der Zugangsdaten:</strong> Alle Verbindungen liegen in <code>/etc/hortl/rclone.conf</code>, lesbar nur für root. Passwörter werden dort verschleiert gespeichert. Unter <span class="hortl-menu">7 Backup → Datensicherung → Verbindungen</span> lassen sich Verbindungen testen und entfernen.</p>
@@ -278,17 +278,17 @@ Im Browser anmelden und den Zugriff erlauben. Den ausgegebenen Block zwischen <c
 </div>
 
 <h3>Zeitplan und Aufbewahrung</h3>
-<p>Die Sicherung läuft täglich zur gewählten Uhrzeit und wird nachgeholt, wenn der Pi zu dieser Zeit aus war. Alte Stände werden nach der Aufbewahrungsregel entfernt – Standard: 7 tägliche, 4 wöchentliche und 12 monatliche Stände.</p>
+<p>Die Sicherung läuft täglich zur gewählten Uhrzeit und wird nachgeholt, wenn der Server zu dieser Zeit aus war. Alte Stände werden nach der Aufbewahrungsregel entfernt – Standard: 7 tägliche, 4 wöchentliche und 12 monatliche Stände.</p>
 
 <h3>Wiederherstellen</h3>
 <p>Im Sicherungsjob einen Stand und einen Share wählen. hortl legt die Dateien immer in einem <em>neuen</em> Ordner <code>Wiederhergestellt_&lt;datum&gt;</code> im Share ab – vorhandene Dateien werden nie überschrieben.</p>
 
 <div class="hortl-danger">
-<p><strong>Den Schlüssel unbedingt getrennt vom Pi aufbewahren!</strong> hortl zeigt ihn nach dem Einrichten an (später unter <em>Schlüssel</em>). Ohne ihn sind die Sicherungen nicht lesbar – auch nicht für dich. Am besten ausdrucken oder im Passwortmanager speichern.</p>
+<p><strong>Den Schlüssel unbedingt getrennt vom Server aufbewahren!</strong> hortl zeigt ihn nach dem Einrichten an (später unter <em>Schlüssel</em>). Ohne ihn sind die Sicherungen nicht lesbar – auch nicht für dich. Am besten ausdrucken oder im Passwortmanager speichern.</p>
 </div>
 
 <h2 id="hortl-dienste">8. Dienstkonten (Paperless &amp; Co.)</h2>
-<p>Programme auf dem Pi wie <strong>Paperless-ngx</strong>, <strong>Nextcloud</strong> oder <strong>Jellyfin</strong> sollen oft auf dieselben Dateien zugreifen wie die Windows-Rechner. Unter <span class="hortl-menu">2 Benutzer → D Dienstkonten</span> nimmt hortl das Linux-Konto des Programms in die Gruppe <code>smbdata</code> auf – damit darf es die Dateien der Shares lesen und schreiben.</p>
+<p>Programme auf dem Server wie <strong>Paperless-ngx</strong>, <strong>Nextcloud</strong> oder <strong>Jellyfin</strong> sollen oft auf dieselben Dateien zugreifen wie die Windows-Rechner. Unter <span class="hortl-menu">2 Benutzer → D Dienstkonten</span> nimmt hortl das Linux-Konto des Programms in die Gruppe <code>smbdata</code> auf – damit darf es die Dateien der Shares lesen und schreiben.</p>
 <p><strong>Docker-Container</strong> laufen mit eigenen Benutzer-IDs. Der Eintrag <em>Docker</em> zeigt die Gruppen-ID von <code>smbdata</code> und Beispiele für die Compose-Datei:</p>
 <pre><code>services:
   paperless:
@@ -302,9 +302,9 @@ Im Browser anmelden und den Zugriff erlauben. Den ausgegebenen Block zwischen <c
 <h2 id="hortl-zugriff">9. Zugriff von Windows, macOS und Linux</h2>
 <table>
 <tr><th>System</th><th>So geht's</th></tr>
-<tr><td>Windows</td><td>Explorer → Adresszeile <code>\\&lt;pi-name&gt;\&lt;share&gt;</code>. Als Laufwerk: Rechtsklick auf „Dieser PC“ → <em>Netzlaufwerk verbinden</em>.</td></tr>
-<tr><td>macOS</td><td>Finder → <kbd>⌘</kbd> <kbd>K</kbd> → <code>smb://&lt;pi-name&gt;/&lt;share&gt;</code>. Tipp: In Menü 4 die macOS-Optimierung einschalten.</td></tr>
-<tr><td>Linux</td><td>Dateimanager → <code>smb://&lt;pi-name&gt;/&lt;share&gt;</code> oder dauerhaft per <code>cifs</code>-Eintrag in der fstab.</td></tr>
+<tr><td>Windows</td><td>Explorer → Adresszeile <code>\\&lt;server&gt;\&lt;share&gt;</code>. Als Laufwerk: Rechtsklick auf „Dieser PC“ → <em>Netzlaufwerk verbinden</em>.</td></tr>
+<tr><td>macOS</td><td>Finder → <kbd>⌘</kbd> <kbd>K</kbd> → <code>smb://&lt;server&gt;/&lt;share&gt;</code>. Tipp: In Menü 4 die macOS-Optimierung einschalten.</td></tr>
+<tr><td>Linux</td><td>Dateimanager → <code>smb://&lt;server&gt;/&lt;share&gt;</code> oder dauerhaft per <code>cifs</code>-Eintrag in der fstab.</td></tr>
 <tr><td>Smartphone</td><td>Dateien-App (iOS: <em>Mit Server verbinden</em>) bzw. eine SMB-fähige App unter Android.</td></tr>
 </table>
 <p>Klappt der Name nicht, funktioniert immer die IP-Adresse, z. B. <code>\\192.168.178.50\daten</code>.</p>
@@ -360,8 +360,8 @@ Im Browser anmelden und den Zugriff erlauben. Den ausgegebenen Block zwischen <c
 <h2 id="hortl-faq">14. Fehlerbehebung &amp; FAQ</h2>
 
 <details>
-<summary>Der Pi erscheint unter Windows nicht unter „Netzwerk“.</summary>
-<p>In <span class="hortl-menu">5 Windows</span> wsdd einschalten. Unabhängig davon funktioniert der direkte Aufruf <code>\\&lt;pi-name&gt;\&lt;share&gt;</code> bzw. <code>\\&lt;ip-adresse&gt;\&lt;share&gt;</code> immer. In Windows muss das Netzwerk als „Privat“ eingestuft sein.</p>
+<summary>Der Server erscheint unter Windows nicht unter „Netzwerk“.</summary>
+<p>In <span class="hortl-menu">5 Windows</span> wsdd einschalten. Unabhängig davon funktioniert der direkte Aufruf <code>\\&lt;server&gt;\&lt;share&gt;</code> bzw. <code>\\&lt;ip-adresse&gt;\&lt;share&gt;</code> immer. In Windows muss das Netzwerk als „Privat“ eingestuft sein.</p>
 </details>
 
 <details>
@@ -387,7 +387,7 @@ Im Browser anmelden und den Zugriff erlauben. Den ausgegebenen Block zwischen <c
 
 <details>
 <summary>Die eingebundene Platte ist nach einem Neustart nicht da.</summary>
-<p>Ist die Platte angeschlossen und hat Strom? USB-Festplatten am Pi brauchen oft einen Hub mit eigenem Netzteil. Unter <span class="hortl-menu">8 Datenträger → Übersicht</span> prüfen, ob sie erkannt wird. Dank <code>nofail</code> startet der Pi auch ohne Platte – die Shares darauf sind dann leer bzw. nicht erreichbar.</p>
+<p>Ist die Platte angeschlossen und hat Strom? USB-Festplatten an einem Raspberry Pi brauchen oft einen Hub mit eigenem Netzteil. Unter <span class="hortl-menu">8 Datenträger → Übersicht</span> prüfen, ob sie erkannt wird. Dank <code>nofail</code> startet der Server auch ohne Platte – die Shares darauf sind dann leer bzw. nicht erreichbar.</p>
 </details>
 
 <details>
@@ -421,13 +421,13 @@ Im Browser anmelden und den Zugriff erlauben. Den ausgegebenen Block zwischen <c
 </details>
 
 <details>
-<summary>Funktioniert hortl auch ohne Raspberry Pi?</summary>
-<p>Ja. hortl läuft auf jedem Debian-basierten System mit <code>apt</code> (Debian, Ubuntu, Raspberry Pi OS) – auch auf einem alten PC, einem Mini-PC oder in einer virtuellen Maschine.</p>
+<summary>Brauche ich einen Raspberry Pi?</summary>
+<p>Nein. hortl ist eine Debian-Anwendung und läuft auf jedem System mit <code>apt</code> – Debian, Ubuntu oder Raspberry Pi OS, auf einem Mini-PC, einem alten Laptop oder in einer virtuellen Maschine. Der Raspberry Pi ist aber eine besonders gute Wahl: klein, leise und mit wenigen Watt sparsam genug für den Dauerbetrieb.</p>
 </details>
 
 <details>
 <summary>Ist hortl ein NAS-Betriebssystem wie OpenMediaVault?</summary>
-<p>Nein – und das ist Absicht. hortl installiert kein eigenes System und keine Weboberfläche, sondern richtet nur Samba sauber auf deinem vorhandenen Raspberry Pi OS ein. Alles bleibt Standard-Linux: Entfernt man hortl, läuft Samba einfach weiter.</p>
+<p>Nein – und das ist Absicht. hortl installiert kein eigenes System und keine Weboberfläche, sondern richtet nur Samba sauber auf deinem vorhandenen Debian-System ein. Alles bleibt Standard-Linux: Entfernt man hortl, läuft Samba einfach weiter.</p>
 </details>
 
 </div>

@@ -1,10 +1,11 @@
 # hortl
 
-Samba auf dem Raspberry Pi im Stil von `raspi-config` einrichten: Shares, Benutzer,
+Samba auf Debian (Debian, Ubuntu, Raspberry Pi OS) im Stil von `raspi-config` einrichten –
+läuft auf jedem Server mit `apt`, besonders gut auf dem Raspberry Pi: Shares, Benutzer,
 Gruppen und Zugriffsrechte über Menüs anlegen, ändern und löschen. Die `smb.conf`
 wird automatisch erzeugt, geprüft, gesichert und Samba neu geladen.
 
-Befehl auf dem Pi: `sudo hortl`. Website: <https://hortl.de>. Details zum Aufbau: [SPEC.md](SPEC.md)
+Befehl auf dem Server: `sudo hortl`. Website: <https://hortl.de>. Details zum Aufbau: [SPEC.md](SPEC.md)
 
 Frühere Namen: `smb-config` (bis 1.4.0) und `filebox` (bis 2.0.1). `install.sh` erkennt eine
 solche Installation und zieht Einstellungen, Schlüssel, Sicherungs-Timer und fstab-Einträge nach
