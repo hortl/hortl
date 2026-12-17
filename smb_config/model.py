@@ -97,16 +97,16 @@ class Globals:
     extra: dict = field(default_factory=dict)
 
 
-BACKUP_KINDS = ("usb", "pcloud")
+BACKUP_KINDS = ("usb", "cloud", "pcloud")  # "pcloud" = filebox 1.x
 
 
 @dataclass
 class BackupJob:
     """Eine automatische Datensicherung (restic-Repository + Zeitplan)."""
     name: str
-    kind: str                       # "usb" | "pcloud"
-    location: str                   # usb: Ordner auf der Platte; pcloud: Ordner in der Cloud
-    remote: str = ""                # pcloud: Name des rclone-Remotes
+    kind: str                       # "usb" | "cloud" (1.x: "pcloud")
+    location: str                   # usb: Ordner auf der Platte; cloud: Ordner beim Dienst
+    remote: str = ""                # cloud: Name der rclone-Verbindung
     disk_uuid: str = ""             # usb: UUID des Dateisystems (richtige Platte?)
     shares: list = field(default_factory=list)   # leer = alle Shares (auch künftige)
     include_config: bool = True     # filebox-/Samba-Konfiguration mitsichern
@@ -116,6 +116,13 @@ class BackupJob:
     keep_weekly: int = 4
     keep_monthly: int = 12
     upload_limit: int = 0           # KiB/s (nur Cloud), 0 = unbegrenzt
+
+
+def _migrate_job(job: "BackupJob") -> "BackupJob":
+    """filebox 1.x kannte nur "pcloud"; ab 2.0 heißt jede rclone-Sicherung "cloud"."""
+    if job.kind == "pcloud":
+        job.kind = "cloud"
+    return job
 
 
 def _build(cls, data: dict):
@@ -187,7 +194,7 @@ class Config:
             shares=[_build(Share, s) for s in data.get("shares", [])],
             users=[_build(User, u) for u in data.get("users", [])],
             groups=[_build(Group, g) for g in data.get("groups", [])],
-            backup_jobs=[_build(BackupJob, j) for j in data.get("backup_jobs", [])],
+            backup_jobs=[_migrate_job(_build(BackupJob, j)) for j in data.get("backup_jobs", [])],
             service_accounts=[str(a) for a in data.get("service_accounts", [])],
         )
 

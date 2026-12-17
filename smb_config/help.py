@@ -26,7 +26,7 @@ Die Menüs
   4 Global    Servername, Netzwerk, Sicherheit, Protokoll.
   5 Windows   Pi im Explorer unter "Netzwerk" anzeigen (wsdd).
   6 Status    Dienste, verbundene Rechner, Anmeldungen, Reparatur.
-  7 Backup    Datensicherung (USB, pCloud), frühere Einstellungen.
+  7 Backup    Datensicherung (USB, Cloud), frühere Einstellungen.
   8 Datenträger  USB-Platten/SSDs einbinden, Speicherplatz, Belegung.
 
 Typischer Ablauf
@@ -366,7 +366,7 @@ BACKUP
 
 Datensicherung
   Sichert die Inhalte der Shares automatisch und verschlüsselt auf
-  eine USB-Platte und/oder in die pCloud. Mehrere Stände werden
+  eine USB-Platte und/oder in die Cloud. Mehrere Stände werden
   aufbewahrt, sodass auch versehentlich gelöschte oder veränderte
   Dateien zurückgeholt werden können.
 
@@ -404,13 +404,16 @@ Ziele
   USB-Platte  Ordner filebox-backup auf einer eingehängten
               Platte. Gesichert wird nur, wenn genau diese Platte
               eingehängt ist - nie auf die SD-Karte.
-  pCloud      Über rclone in einen pCloud-Ordner. In der Cloud
+  Cloud       Über rclone zu jedem Dienst, den rclone kennt:
+              Google Drive, OneDrive, Dropbox, pCloud, Nextcloud,
+              SFTP, S3, Backblaze B2 und viele mehr. In der Cloud
               liegen nur verschlüsselte, unlesbare Dateien.
 
 Einträge
-  <name>     Sicherung bedienen und einstellen
-  +          Neue Sicherung einrichten
-  Programme  restic/rclone prüfen und installieren
+  <name>         Sicherung bedienen und einstellen
+  +              Neue Sicherung einrichten
+  Verbindungen   Cloud-Zugänge anzeigen, testen, entfernen
+  Programme      restic/rclone prüfen und installieren
 
 Automatik
   Jede Sicherung läuft täglich zur eingestellten Uhrzeit. War der
@@ -442,7 +445,7 @@ Shares            Alle Shares (auch künftige) oder eine Auswahl;
 Zeitplan          Tägliche Startzeit (HH:MM).
 Aufbewahrung      Wie viele Stände bleiben, z. B. 7 4 12 = je einer
                   der letzten 7 Tage, 4 Wochen und 12 Monate.
-Upload-Limit      (pCloud) begrenzt die Upload-Geschwindigkeit,
+Upload-Limit      (Cloud) begrenzt die Upload-Geschwindigkeit,
                   damit das Internet nicht ausgebremst wird.
 Pausieren         Automatik anhalten; "Fortsetzen" startet sie
                   wieder. Manuelles Sichern bleibt möglich.
@@ -490,23 +493,40 @@ filebox einen Eintrag in /etc/fstab an (mit "nofail", der Pi
 startet dann auch ohne Platte).
 """
 
-PCLOUD_SELECT = r"""
-PCLOUD-VERBINDUNG
+CLOUD_SELECT = r"""
+CLOUD-VERBINDUNGEN
 
-Eine Verbindung ist der Zugang von rclone zu deinem pCloud-Konto.
+Eine Verbindung ist der Zugang von rclone zu deinem Cloud-Konto.
 Sie wird einmal eingerichtet und kann von mehreren Sicherungen
-genutzt werden. Gespeichert in /etc/filebox/rclone.conf
-(nur für root lesbar).
+genutzt werden. Gespeichert in /etc/filebox/rclone.conf (nur für
+root lesbar). Die Daten selbst verschlüsselt restic schon auf dem
+Pi - der Dienst sieht nur unlesbare Dateien.
 
-Neue Verbindung
-  Am Windows-PC rclone entpacken und ausführen:
-    .\rclone.exe authorize "pcloud"
-  Im Browser bei pCloud anmelden, die Ausgabe zwischen ---> und
-  <--- kopieren und in filebox einfügen. Falls gefragt: Region
-  deines Kontos (Europa oder USA) wählen.
+Google Drive, Dropbox, pCloud
+  Am Windows-PC rclone entpacken (rclone.org/downloads) und
+    .\rclone.exe authorize "drive"     (bzw. "dropbox", "pcloud")
+  ausführen, im Browser anmelden und den Block zwischen ---> und
+  <--- im Terminal einfügen.
 
-Die Verbindung erlaubt rclone den Zugriff auf dein pCloud-Konto.
-Die gesicherten Daten selbst verschlüsselt restic zusätzlich.
+Nextcloud / ownCloud / WebDAV
+  WebDAV-Adresse, Benutzername und Passwort (bei Nextcloud am
+  besten ein App-Passwort).
+
+SFTP-Server
+  NAS, Hetzner Storage Box (Port 23), eigener Server:
+  Adresse, Port, Benutzer, Passwort.
+
+OneDrive und alle weiteren Dienste (über 70: S3, Backblaze B2,
+MEGA, Box, Proton Drive, Koofr, ...)
+  PC         Am PC mit ".\rclone.exe config" einrichten, dann
+             ".\rclone.exe config show <name>" ausgeben lassen
+             und den Abschnitt ab [name] hier einfügen.
+  Assistent  Der Assistent von rclone läuft direkt im Terminal.
+             Bei "Use web browser ...?" mit n antworten und den
+             angezeigten "rclone authorize"-Befehl am PC ausführen.
+
+Passwörter werden in der rclone.conf verschleiert gespeichert
+(rclone obscure).
 """
 
 SERVICES = r"""

@@ -1,4 +1,4 @@
-"""Menü 7 Backup -> Datensicherung (restic auf USB-Platte bzw. über rclone in pCloud)."""
+"""Menü 7 Backup -> Datensicherung (restic auf USB-Platte bzw. über rclone in die Cloud)."""
 from __future__ import annotations
 
 import os
@@ -15,21 +15,68 @@ NEW = "+"
 TOOLS = "Programme"
 FSTAB_TYPES = ("ext4", "ext3", "ext2", "btrfs", "xfs", "exfat", "vfat", "ntfs3")
 
-PCLOUD_HELP = """\
-pCloud-Verbindung einrichten (einmalig)
+REMOTES = "Verbindungen"
+OTHER = "andere"
+
+# Auswahl beim Einrichten einer neuen Cloud-Verbindung
+PROVIDER_MENU = [
+    ("drive", "Google Drive"),
+    ("onedrive", "Microsoft OneDrive"),
+    ("dropbox", "Dropbox"),
+    ("pcloud", "pCloud"),
+    ("webdav", "Nextcloud / ownCloud / WebDAV"),
+    ("sftp", "SFTP-Server (NAS, Hetzner Storage Box, eigener Server)"),
+    (OTHER, "Alle weiteren Dienste (S3, Backblaze B2, MEGA, Box, ...)"),
+]
+
+AUTHORIZE_HELP = """\
+{name}-Verbindung einrichten (einmalig)
 
 Der Pi hat keinen Browser, deshalb erfolgt die Anmeldung an deinem PC:
 
  1. rclone für Windows laden: https://rclone.org/downloads/
     (ZIP entpacken, kein Installieren nötig)
  2. Im entpackten Ordner PowerShell öffnen und ausführen:
-       .\\rclone.exe authorize "pcloud"
- 3. Im Browser bei pCloud anmelden und den Zugriff erlauben.
+       .\\rclone.exe authorize "{type}"
+ 3. Im Browser bei {name} anmelden und den Zugriff erlauben.
  4. In PowerShell erscheint ein Block zwischen ---> und <---End paste.
     Diesen Block kopieren.
 
-Im nächsten Fenster fügst du ihn ein (im SSH-Terminal meist mit
+Danach fügst du ihn hier im Terminal ein (im SSH-Fenster meist mit
 Rechtsklick oder Strg+Umschalt+V)."""
+
+PC_HELP = """\
+Verbindung am PC einrichten und übernehmen
+
+rclone kennt über 70 Dienste. Am PC mit Browser geht die Anmeldung
+am einfachsten:
+
+ 1. rclone für Windows laden: https://rclone.org/downloads/
+    (ZIP entpacken, kein Installieren nötig)
+ 2. Im entpackten Ordner PowerShell öffnen und ausführen:
+       .\\rclone.exe config
+    n (neue Verbindung) -> Name -> Dienst aus der Liste wählen
+    -> Fragen beantworten (meist genügt Enter für den Vorschlag)
+    -> Anmeldung im Browser bestätigen.
+ 3. Danach ausgeben lassen:
+       .\\rclone.exe config show <name>
+ 4. Die Ausgabe ab der Zeile [<name>] kopieren.
+
+Danach fügst du sie hier im Terminal ein."""
+
+WIZARD_HELP = """\
+Der Einrichtungs-Assistent von rclone startet jetzt im Terminal.
+
+  n            neue Verbindung anlegen
+  name>        Name, z. B. onedrive (Kleinbuchstaben)
+  Storage>     Nummer oder Name des Dienstes, z. B. onedrive, s3, b2
+  Fragen       meist genügt Enter für den Vorschlag
+  Use web browser to automatically authenticate?   ->  n
+               rclone zeigt dann einen Befehl "rclone authorize ...",
+               den du am PC ausführst; das Ergebnis hier einfügen.
+  q            Assistent beenden, zurück zu filebox
+
+Die Verbindung wird in der rclone.conf von filebox gespeichert."""
 
 
 def _fmt_time(iso: str | None) -> str:
@@ -61,9 +108,10 @@ def _shares_label(app, job: BackupJob) -> str:
 def menu(app) -> None:
     last = None
     while True:
-        items = [(j.name, f"{bk.KIND_LABEL[j.kind]:<11} {_schedule(j):<15} {_last(app, j)}")
+        items = [(j.name, f"{bk.job_label(j, app.bpaths):<14} {_schedule(j):<15} {_last(app, j)}")
                  for j in app.cfg.backup_jobs]
         items += [(NEW, "Neue Sicherung einrichten"),
+                  (REMOTES, "Cloud-Verbindungen anzeigen / entfernen"),
                   (TOOLS, "restic / rclone prüfen und installieren")]
         choice = app.ui.menu("Automatische, verschlüsselte Sicherung der Shares (restic).\n"
                              "Sicherung wählen = bedienen, '+' = neue einrichten.",
@@ -75,6 +123,8 @@ def menu(app) -> None:
             create(app)
         elif choice == TOOLS:
             tools_menu(app)
+        elif choice == REMOTES:
+            remotes_menu(app)
         else:
             edit(app, choice)
 
@@ -83,7 +133,7 @@ def menu(app) -> None:
 # Programme
 # ---------------------------------------------------------------------------
 def ensure_tools(app, kind: str) -> bool:
-    needed = ["restic"] + (["rclone"] if kind == "pcloud" else [])
+    needed = ["restic"] + (["rclone"] if kind != "usb" else [])
     missing = [t for t in needed if not app.system.which(t)]
     if not missing:
         return True
@@ -105,7 +155,8 @@ def _version(app, tool: str) -> str:
 def tools_menu(app) -> None:
     text = (f"restic: {_version(app, 'restic')}\n"
             f"rclone: {_version(app, 'rclone')}\n\n"
-            "restic sichert und verschlüsselt, rclone stellt die Verbindung zu pCloud her.")
+            "restic sichert und verschlüsselt, rclone stellt die Verbindung zum "
+            "Cloud-Dienst her (Google Drive, OneDrive, Dropbox, pCloud, Nextcloud, ...).")
     missing = [t for t in ("restic", "rclone") if not app.system.which(t)]
     if not missing:
         app.ui.msgbox(text, title="Programme")
@@ -130,18 +181,19 @@ def create(app) -> None:
     ui = app.ui
     kind = ui.radiolist("Wohin soll gesichert werden?",
                         [("usb", "USB-Platte am Pi", True),
-                         ("pcloud", "pCloud (verschlüsselt, über rclone)", False)],
+                         ("cloud", "Cloud-Speicher (Google Drive, OneDrive, Dropbox, "
+                                   "pCloud, Nextcloud, ...)", False)],
                         title="Neue Sicherung")
     if kind is None or not ensure_tools(app, kind):
         return
-    name = ui.ask_valid("Name der Sicherung (z. B. usb oder pcloud):",
+    name = ui.ask_valid("Name der Sicherung (z. B. usb oder cloud):",
                         lambda n: _validate_job_name(app, n),
                         "" if app.cfg.find_job(kind) else kind, title="Neue Sicherung")
     if name is None:
         return
     job = BackupJob(name=name, kind=kind, location="",
                     time="03:00" if kind == "usb" else "04:00")
-    if not (setup_usb(app, job) if kind == "usb" else setup_pcloud(app, job)):
+    if not (setup_usb(app, job) if kind == "usb" else setup_cloud(app, job)):
         return
     if not choose_shares(app, job):
         return
@@ -197,20 +249,43 @@ def setup_usb(app, job: BackupJob) -> bool:
     return True
 
 
-def add_pcloud(app) -> str | None:
-    ui = app.ui
-    ui.msgbox(PCLOUD_HELP, title="pCloud")
-    existing = bk.pcloud_remotes(app.bpaths)
-    name = ui.ask_valid(
-        "Name für diese pCloud-Verbindung:",
+# ---------------------------------------------------------------------------
+# Cloud-Verbindungen (rclone)
+# ---------------------------------------------------------------------------
+def _remote_items(app) -> list:
+    return [(name, bk.provider_name(kind)) for name, kind in bk.remotes(app.bpaths)]
+
+
+def _ask_remote_name(app, suggestion: str) -> str | None:
+    existing = dict(bk.remotes(app.bpaths))
+    name = suggestion if suggestion not in existing else ""
+    return app.ui.ask_valid(
+        "Name für diese Verbindung (Kleinbuchstaben, z. B. gdrive):",
         lambda n: None if NAME_RE.match(n or "") and n not in existing
         else "Ungültiger oder bereits vergebener Name.",
-        "pcloud" if "pcloud" not in existing else "", title="pCloud")
+        name, title="Neue Verbindung")
+
+
+def _save_remote(app, name: str, options: dict) -> str | None:
+    try:
+        bk.add_remote(app.bpaths, app.system, name, options)
+    except (OSError, ValueError) as exc:
+        app.ui.msgbox(f"Die Verbindung konnte nicht gespeichert werden:\n{exc}")
+        return None
+    return name
+
+
+def add_token_remote(app, rclone_type: str) -> str | None:
+    """Google Drive, Dropbox, pCloud: Anmeldung am PC, Token hier einfügen."""
+    ui = app.ui
+    label = bk.provider_name(rclone_type)
+    ui.msgbox(AUTHORIZE_HELP.format(name=label, type=rclone_type), title=label)
+    name = _ask_remote_name(app, rclone_type if rclone_type != "drive" else "gdrive")
     if name is None:
         return None
     while True:
-        text = ui.inputbox("Ausgabe von  rclone authorize \"pcloud\"  hier einfügen:", "",
-                           title="pCloud")
+        text = ui.paste(f"Ausgabe von  rclone authorize \"{rclone_type}\"  einfügen "
+                        "(der Block zwischen ---> und <---End paste):", title=label)
         if text is None:
             return None
         try:
@@ -218,7 +293,7 @@ def add_pcloud(app) -> str | None:
             break
         except ValueError as exc:
             ui.msgbox(f"{exc}\n\nBitte den kompletten Block zwischen ---> und <--- einfügen.")
-    if not hostname:
+    if rclone_type == "pcloud" and not hostname:
         region = ui.radiolist("In welcher Region liegt dein pCloud-Konto?\n"
                               "(Bei der Registrierung gewählt; steht in den pCloud-Einstellungen.)",
                               [("eu", "Europa (Luxemburg)", True), ("us", "USA", False)],
@@ -226,47 +301,228 @@ def add_pcloud(app) -> str | None:
         if region is None:
             return None
         hostname = bk.PCLOUD_HOSTS[region]
-    try:
-        bk.add_pcloud_remote(app.bpaths, app.system, name, token, hostname)
-    except OSError as exc:
-        ui.msgbox(f"rclone-Konfiguration konnte nicht geschrieben werden:\n{exc}")
+    return _save_remote(app, name, bk.token_remote_options(rclone_type, token, hostname))
+
+
+def _ask_secret(app, text: str, title: str) -> str | None:
+    """Passwort abfragen und für die rclone.conf verschleiern."""
+    password = app.ui.passwordbox(text, title=title)
+    if not password:
         return None
-    return name
+    try:
+        return bk.obscure(app.system, password)
+    except (RuntimeError, CommandError) as exc:
+        app.ui.msgbox(f"Passwort konnte nicht gespeichert werden:\n{exc}", title="Fehler")
+        return None
 
 
-def setup_pcloud(app, job: BackupJob) -> bool:
+def add_webdav_remote(app) -> str | None:
     ui = app.ui
-    remotes = bk.pcloud_remotes(app.bpaths)
+    title = "Nextcloud / WebDAV"
+    vendor = ui.radiolist("Welcher Server?",
+                          [("nextcloud", "Nextcloud", True), ("owncloud", "ownCloud", False),
+                           ("other", "anderer WebDAV-Server", False)], title=title)
+    if vendor is None:
+        return None
+    hint = ("Nextcloud: https://cloud.example.de/remote.php/dav/files/<benutzer>/\n"
+            "(steht in Nextcloud unter Dateien -> Einstellungen -> WebDAV)"
+            if vendor == "nextcloud" else "z. B. https://server.example.de/webdav/")
+    url = ui.ask_valid(f"WebDAV-Adresse:\n{hint}",
+                       lambda u: None if u.startswith(("https://", "http://")) and " " not in u
+                       else "Bitte eine Adresse mit https:// angeben.", "", title=title)
+    if url is None:
+        return None
+    user = ui.ask_valid("Benutzername:", lambda u: None if u.strip() else "Bitte angeben.",
+                        "", title=title)
+    if user is None:
+        return None
+    secret = _ask_secret(app, "Passwort (bei Nextcloud am besten ein App-Passwort:\n"
+                         "Einstellungen -> Sicherheit -> Neues App-Passwort):", title)
+    if secret is None:
+        return None
+    name = _ask_remote_name(app, vendor if vendor != "other" else "webdav")
+    if name is None:
+        return None
+    return _save_remote(app, name, {"type": "webdav", "url": url.strip(), "vendor": vendor,
+                                    "user": user.strip(), "pass": secret})
+
+
+def add_sftp_remote(app) -> str | None:
+    ui = app.ui
+    title = "SFTP-Server"
+    host = ui.ask_valid("Adresse des Servers (z. B. u12345.your-storagebox.de oder 192.168.1.20):",
+                        lambda h: None if h.strip() and " " not in h.strip()
+                        else "Bitte eine Adresse angeben.", "", title=title)
+    if host is None:
+        return None
+    port = ui.ask_valid("Port (Standard 22, Hetzner Storage Box: 23):",
+                        lambda p: None if p.isdigit() and 0 < int(p) < 65536
+                        else "Bitte eine Zahl zwischen 1 und 65535.", "22", title=title)
+    if port is None:
+        return None
+    user = ui.ask_valid("Benutzername:", lambda u: None if u.strip() else "Bitte angeben.",
+                        "", title=title)
+    if user is None:
+        return None
+    secret = _ask_secret(app, "Passwort:", title)
+    if secret is None:
+        return None
+    name = _ask_remote_name(app, "sftp")
+    if name is None:
+        return None
+    return _save_remote(app, name, {"type": "sftp", "host": host.strip(), "port": port,
+                                    "user": user.strip(), "pass": secret})
+
+
+def add_pasted_remote(app) -> str | None:
+    """Beliebiger Dienst: am PC mit `rclone config` eingerichtet, Abschnitt einfügen."""
+    ui = app.ui
+    ui.msgbox(PC_HELP, title="Verbindung vom PC")
+    while True:
+        text = ui.paste("Ausgabe von  rclone config show <name>  einfügen "
+                        "(beginnt mit [name]):", title="Verbindung vom PC")
+        if text is None:
+            return None
+        try:
+            name, options = bk.parse_remote_block(text)
+        except ValueError as exc:
+            ui.msgbox(str(exc))
+            continue
+        break
+    if name in dict(bk.remotes(app.bpaths)) or not NAME_RE.match(name):
+        name = _ask_remote_name(app, "")
+        if name is None:
+            return None
+    return _save_remote(app, name, options)
+
+
+def add_wizard_remote(app) -> str | None:
+    """Beliebiger Dienst: Assistent von rclone direkt im Terminal."""
+    app.ui.msgbox(WIZARD_HELP, title="rclone-Assistent")
+    before = dict(bk.remotes(app.bpaths))
+    try:
+        app.system.run_interactive(["rclone", "config", "--config", app.bpaths.rclone_conf])
+    except CommandError as exc:
+        app.ui.msgbox(str(exc), title="Fehler")
+        return None
+    if not app.system.dry_run and os.path.exists(app.bpaths.rclone_conf):
+        os.chmod(app.bpaths.rclone_conf, 0o600)
+    new = [name for name, _kind in bk.remotes(app.bpaths) if name not in before]
+    if not new:
+        app.ui.msgbox("Es wurde keine neue Verbindung angelegt.")
+        return None
+    if len(new) == 1:
+        return new[0]
+    return app.ui.menu("Welche der neuen Verbindungen verwenden?",
+                       [(n, bk.provider_name(dict(bk.remotes(app.bpaths))[n])) for n in new],
+                       title="rclone-Assistent", help=HELP.CLOUD_SELECT)
+
+
+def add_other_remote(app, hint: str = "") -> str | None:
+    ui = app.ui
+    head = (f"{hint}\n\n" if hint else "") + "Wie möchtest du die Verbindung einrichten?"
+    how = ui.menu(head, [("PC", "Am PC einrichten und hier einfügen (empfohlen)"),
+                         ("Assistent", "Assistent von rclone hier im Terminal")],
+                  title="Neue Verbindung", help=HELP.CLOUD_SELECT)
+    if how is None:
+        return None
+    return add_pasted_remote(app) if how == "PC" else add_wizard_remote(app)
+
+
+def add_remote(app) -> str | None:
+    """Neue Cloud-Verbindung einrichten. Liefert ihren Namen oder None."""
+    provider = app.ui.menu("Welchen Dienst möchtest du verwenden?\n"
+                           "Die Daten werden schon auf dem Pi verschlüsselt - der Dienst "
+                           "sieht nur unlesbare Dateien.", PROVIDER_MENU,
+                           title="Neue Verbindung", help=HELP.CLOUD_SELECT)
+    if provider is None:
+        return None
+    if provider in bk.TOKEN_PROVIDERS:
+        return add_token_remote(app, provider)
+    if provider == "webdav":
+        return add_webdav_remote(app)
+    if provider == "sftp":
+        return add_sftp_remote(app)
+    if provider == "onedrive":
+        return add_other_remote(app, "OneDrive braucht bei der Einrichtung eine Auswahl des "
+                                     "Laufwerks, die rclone selbst abfragt.")
+    return add_other_remote(app)
+
+
+def setup_cloud(app, job: BackupJob) -> bool:
+    ui = app.ui
+    items = _remote_items(app)
     choice = NEW
-    if remotes:
-        choice = ui.menu("Welche pCloud-Verbindung verwenden?\n"
+    if items:
+        choice = ui.menu("Welche Cloud-Verbindung verwenden?\n"
                          "Eine Verbindung kann von mehreren Sicherungen genutzt werden.",
-                         [(r, "vorhandene Verbindung") for r in remotes]
-                         + [(NEW, "Neue pCloud-Verbindung einrichten")], title="pCloud",
-                         help=HELP.PCLOUD_SELECT)
+                         items + [(NEW, "Neue Verbindung einrichten")], title="Cloud",
+                         help=HELP.CLOUD_SELECT)
         if choice is None:
             return False
-    remote = add_pcloud(app) if choice == NEW else choice
+    remote = add_remote(app) if choice == NEW else choice
     if remote is None:
         return False
     job.remote = remote
+    label = bk.provider_name(dict(bk.remotes(app.bpaths)).get(remote, ""))
     if not app.system.dry_run:
-        ui.infobox("Teste die Verbindung zu pCloud …")
+        ui.infobox(f"Teste die Verbindung zu {label} …")
         ok, err = bk.check_remote(app.bpaths, app.system, remote)
         if not ok:
-            ui.msgbox(f"Die Verbindung zu pCloud funktioniert nicht:\n\n{err}\n\n"
-                      "Token und Region prüfen; ggf. neue Verbindung einrichten.", title="pCloud")
+            ui.msgbox(f"Die Verbindung zu {label} funktioniert nicht:\n\n{err}\n\n"
+                      "Zugangsdaten prüfen; ggf. unter 'Verbindungen' entfernen und neu "
+                      "einrichten.", title=label)
             return False
     location = ui.ask_valid(
-        "Ordner in pCloud für diese Sicherung:\n"
-        "(Der Inhalt ist verschlüsselt; in pCloud siehst du nur unlesbare Dateien.)",
+        f"Ordner bei {label} für diese Sicherung:\n"
+        "(Der Inhalt ist verschlüsselt; dort siehst du nur unlesbare Dateien.)",
         lambda p: None if p.strip().strip("/") and p.isprintable()
         else "Bitte einen Ordnernamen angeben.",
-        f"Backups/{app.system.hostname()}-samba", title="pCloud")
+        f"Backups/{app.system.hostname()}-filebox", title=label)
     if location is None:
         return False
     job.location = location.strip().strip("/")
     return True
+
+
+def remotes_menu(app) -> None:
+    ui = app.ui
+    while True:
+        items = []
+        for name, label in _remote_items(app):
+            used = [j.name for j in app.cfg.backup_jobs if bk.is_cloud(j) and j.remote == name]
+            items.append((name, f"{label:<18} " + (f"genutzt von: {', '.join(used)}"
+                                                   if used else "nicht genutzt")))
+        items.append((NEW, "Neue Verbindung einrichten"))
+        choice = ui.menu("Cloud-Verbindungen (gespeichert in "
+                         f"{app.bpaths.rclone_conf}).\nVerbindung wählen = testen oder entfernen.",
+                         items, title="Verbindungen", help=HELP.CLOUD_SELECT)
+        if choice is None:
+            return
+        if choice == NEW:
+            if not ensure_tools(app, "cloud"):
+                continue
+            remote = add_remote(app)
+            if remote:
+                ui.msgbox(f"Verbindung '{remote}' gespeichert. Du kannst sie jetzt bei "
+                          "einer neuen Sicherung auswählen.")
+            continue
+        used = [j.name for j in app.cfg.backup_jobs if bk.is_cloud(j) and j.remote == choice]
+        action = ui.menu(f"Verbindung '{choice}'", [("Testen", "Verbindung prüfen"),
+                                                     ("Entfernen", "Zugangsdaten löschen")],
+                         title="Verbindungen", help=HELP.CLOUD_SELECT)
+        if action == "Testen":
+            ui.infobox("Teste die Verbindung …")
+            ok, err = bk.check_remote(app.bpaths, app.system, choice)
+            ui.msgbox("Die Verbindung funktioniert." if ok
+                      else f"Die Verbindung funktioniert nicht:\n\n{err}")
+        elif action == "Entfernen":
+            if used:
+                ui.msgbox(f"'{choice}' wird noch von diesen Sicherungen genutzt: "
+                          f"{', '.join(used)}.\nZuerst die Sicherungen löschen.")
+            elif ui.yesno(f"Zugangsdaten für '{choice}' entfernen?\n\n"
+                          "Die gesicherten Daten beim Dienst bleiben erhalten.", default_no=True):
+                bk.remove_remote(app.bpaths, app.system, choice)
 
 
 def choose_shares(app, job: BackupJob) -> bool:
@@ -364,9 +620,10 @@ def status_text(app, job: BackupJob) -> str:
     st = bk.load_status(app.bpaths, job.name) or {}
     next_run = (app.system.unit_property(bk.timer_name(job.name), "NextElapseUSecRealtime")
                 if job.enabled else "")
-    where = job.location if job.kind == "usb" else f"pCloud ({job.remote}): {job.location}"
+    label = bk.job_label(job, app.bpaths)
+    where = job.location if not bk.is_cloud(job) else f"{label} ({job.remote}): {job.location}"
     lines = [
-        f"Sicherung:     {job.name} ({bk.KIND_LABEL[job.kind]}, verschlüsselt)",
+        f"Sicherung:     {job.name} ({label}, verschlüsselt)",
         f"Ziel:          {where}",
         f"Shares:        {_shares_label(app, job)}",
         f"Konfiguration: {'wird mitgesichert' if job.include_config else 'nein'}",
@@ -375,7 +632,7 @@ def status_text(app, job: BackupJob) -> str:
         f"Aufbewahrung:  {job.keep_daily} Tage, {job.keep_weekly} Wochen, "
         f"{job.keep_monthly} Monate",
     ]
-    if job.kind == "pcloud":
+    if bk.is_cloud(job):
         lines.append(f"Upload-Limit:  {f'{job.upload_limit} KB/s' if job.upload_limit else 'keins'}")
     lines.append("")
     if st:
@@ -434,7 +691,7 @@ def edit(app, name: str) -> None:
             ("Aufbewahrung", f"{job.keep_daily} Tage, {job.keep_weekly} Wochen, "
                              f"{job.keep_monthly} Monate"),
         ]
-        if job.kind == "pcloud":
+        if bk.is_cloud(job):
             items.append(("Upload-Limit", f"{job.upload_limit} KB/s" if job.upload_limit
                           else "unbegrenzt"))
         items += [
@@ -444,7 +701,7 @@ def edit(app, name: str) -> None:
             ("Log", "Ausgabe der letzten Läufe"),
             ("Löschen", "Sicherung entfernen (gesicherte Daten bleiben erhalten)"),
         ]
-        choice = ui.menu(f"Sicherung '{job.name}' - {bk.KIND_LABEL[job.kind]}\n"
+        choice = ui.menu(f"Sicherung '{job.name}' - {bk.job_label(job, app.bpaths)}\n"
                          "Starten, prüfen, wiederherstellen und einstellen.", items,
                          default=last, title="Datensicherung", help=HELP.JOB_EDIT)
         if choice is None:
@@ -479,7 +736,8 @@ def edit(app, name: str) -> None:
         elif choice == "Log":
             ui.textbox(app.system.journal(bk.service_name(job.name)), title=f"Log {job.name}")
         elif choice == "Löschen":
-            where = job.location if job.kind == "usb" else f"pCloud: {job.location}"
+            where = (job.location if not bk.is_cloud(job)
+                     else f"{bk.job_label(job, app.bpaths)}: {job.location}")
             if not ui.yesno(f"Sicherung '{job.name}' entfernen?\n\n"
                             "Die automatische Sicherung wird beendet. Die bereits gesicherten "
                             f"Daten ({where}) und der Schlüssel "

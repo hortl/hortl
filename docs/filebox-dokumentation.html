@@ -57,14 +57,14 @@
 <h1>filebox</h1>
 <p>Der schlanke Fileserver für den Raspberry Pi. Freigaben, Benutzer, Rechte, Platten und verschlüsselte Backups – eingerichtet über übersichtliche Menüs im Stil von <code>raspi-config</code>, ganz ohne Handarbeit an der <code>smb.conf</code>.</p>
 <pre><code>curl -fsSL https://raw.githubusercontent.com/GITHUB-NAME/filebox/main/get.sh | sudo sh</code></pre>
-<small>Ein Befehl auf dem Pi – danach <code>sudo filebox</code> starten.</small>
+<small>Version 2.0 · Ein Befehl auf dem Pi – danach <code>sudo filebox</code> starten.</small>
 </div>
 
 <ul class="fbx-features">
 <li><strong>Freigaben per Menü</strong>Ordner im Netzwerk freigeben, Lese- und Schreibrechte pro Benutzer oder Gruppe vergeben.</li>
 <li><strong>Sicher von Haus aus</strong>SMB1 abgeschaltet, jede Änderung wird mit <code>testparm</code> geprüft und vorher gesichert.</li>
 <li><strong>Platten einbinden</strong>USB-Platten und SSDs dauerhaft einhängen, formatieren und Speicherplatz im Blick behalten.</li>
-<li><strong>Verschlüsselte Backups</strong>Automatische Sicherung mit restic auf USB-Platte oder in die pCloud – mit Versionen.</li>
+<li><strong>Verschlüsselte Backups</strong>Automatische Sicherung mit restic auf USB-Platte oder in die Cloud – Google Drive, OneDrive, Dropbox, Nextcloud und über 70 weitere Dienste.</li>
 <li><strong>Windows-freundlich</strong>Der Pi erscheint im Explorer unter „Netzwerk“; optimiert auch für macOS.</li>
 <li><strong>Für Dienste</strong>Paperless, Nextcloud, Jellyfin &amp; Co. bekommen kontrollierten Zugriff auf die Daten.</li>
 </ul>
@@ -78,7 +78,7 @@
 <li><a href="#fbx-bedienung">Bedienung</a></li>
 <li><a href="#fbx-menues">Die Menüs im Detail</a></li>
 <li><a href="#fbx-datentraeger">Datenträger</a></li>
-<li><a href="#fbx-backup">Datensicherung</a></li>
+<li><a href="#fbx-backup">Datensicherung (USB &amp; Cloud)</a></li>
 <li><a href="#fbx-dienste">Dienstkonten (Paperless &amp; Co.)</a></li>
 <li><a href="#fbx-zugriff">Zugriff von Windows, macOS, Linux</a></li>
 <li><a href="#fbx-funktionsweise">So arbeitet filebox</a></li>
@@ -116,7 +116,7 @@
 <p>Ganz ohne Rückfragen (z. B. für automatisierte Einrichtungen):</p>
 <pre><code>curl -fsSL https://raw.githubusercontent.com/GITHUB-NAME/filebox/main/get.sh | sudo sh -s -- --yes</code></pre>
 <p>Eine bestimmte Version statt des neuesten Stands:</p>
-<pre><code>curl -fsSL https://raw.githubusercontent.com/GITHUB-NAME/filebox/main/get.sh | sudo FILEBOX_REF=v1.6.0 sh</code></pre>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/GITHUB-NAME/filebox/main/get.sh | sudo FILEBOX_REF=v2.0.0 sh</code></pre>
 <div class="fbx-note">
 <p><strong>Erst lesen, dann ausführen?</strong> Gute Gewohnheit bei Skripten aus dem Internet. So geht es in zwei Schritten:</p>
 <pre><code>curl -fsSLO https://raw.githubusercontent.com/GITHUB-NAME/filebox/main/get.sh
@@ -215,7 +215,7 @@ filebox --dry-run     <span class="fbx-c"># Probelauf: zeigt alles, ändert nich
 
 <h3><span class="fbx-menu">7</span> Backup</h3>
 <ul>
-<li><strong>Datensicherung:</strong> automatische, verschlüsselte Sicherung der Shares – siehe <a href="#fbx-backup">Abschnitt 7</a>.</li>
+<li><strong>Datensicherung:</strong> automatische, verschlüsselte Sicherung der Shares auf USB-Platte oder in die Cloud – siehe <a href="#fbx-backup">Abschnitt 7</a>.</li>
 <li><strong>Konfiguration:</strong> filebox sichert vor jeder Änderung seine Einstellungen (die letzten 10 Stände). Hier lässt sich ein früherer Stand von Shares, Rechten und Einstellungen zurückholen.</li>
 </ul>
 
@@ -245,8 +245,37 @@ filebox --dry-run     <span class="fbx-c"># Probelauf: zeigt alles, ändert nich
 <h3>Ziele</h3>
 <ul>
 <li><strong>USB-Platte:</strong> Platte einbinden (z. B. unter <code>/mnt/backup</code>), dann <span class="fbx-menu">7 Backup → Datensicherung → + → USB-Platte</span>. Die Sicherung läuft nur, wenn genau diese Platte eingehängt ist – eine leere Ersatzplatte wird nie versehentlich beschrieben.</li>
-<li><strong>pCloud:</strong> <span class="fbx-menu">+ → pCloud</span>. Einmalig am PC <a href="https://rclone.org/downloads/" target="_blank" rel="noopener">rclone</a> entpacken und <code>rclone authorize "pcloud"</code> ausführen, den ausgegebenen Block in filebox einfügen. Die Daten werden schon auf dem Pi verschlüsselt – pCloud sieht nur unlesbare Blöcke.</li>
+<li><strong>Cloud-Speicher:</strong> <span class="fbx-menu">+ → Cloud-Speicher</span>. Die Verbindung stellt <a href="https://rclone.org" target="_blank" rel="noopener">rclone</a> her – damit steht jeder Dienst zur Wahl, den rclone kennt. Die Daten werden schon auf dem Pi verschlüsselt; der Anbieter sieht nur unlesbare Blöcke.</li>
 </ul>
+<p>USB und Cloud lassen sich kombinieren – etwa täglich auf die USB-Platte und zusätzlich in die Cloud als Schutz gegen Brand, Diebstahl oder Überspannung.</p>
+
+<h3>Cloud-Verbindung einrichten</h3>
+<p>Eine Verbindung wird einmal eingerichtet und kann von mehreren Sicherungen genutzt werden. filebox bietet die beliebtesten Dienste direkt an:</p>
+<table>
+<tr><th>Dienst</th><th>So geht's</th></tr>
+<tr><td>Google Drive<br>Dropbox<br>pCloud</td><td>Der Pi hat keinen Browser, deshalb erfolgt die Anmeldung einmalig am PC: <a href="https://rclone.org/downloads/" target="_blank" rel="noopener">rclone für Windows</a> herunterladen und entpacken (keine Installation nötig), in dem Ordner PowerShell öffnen und ausführen:
+<pre><code>.\rclone.exe authorize "drive"      <span class="fbx-c"># bzw. "dropbox" oder "pcloud"</span></code></pre>
+Im Browser anmelden und den Zugriff erlauben. Den ausgegebenen Block zwischen <code>---&gt;</code> und <code>&lt;---End paste</code> kopieren und in filebox einfügen (im SSH-Fenster meist per Rechtsklick).</td></tr>
+<tr><td>Nextcloud<br>ownCloud<br>WebDAV</td><td>WebDAV-Adresse, Benutzername und Passwort eingeben. Die Adresse steht in Nextcloud unter <em>Dateien → Einstellungen → WebDAV</em>. Tipp: ein eigenes App-Passwort anlegen (<em>Einstellungen → Sicherheit</em>).</td></tr>
+<tr><td>SFTP-Server</td><td>Für ein NAS, einen eigenen Server oder die <em>Hetzner Storage Box</em> (Port 23): Adresse, Port, Benutzer und Passwort.</td></tr>
+<tr><td>OneDrive und alle weiteren</td><td>Amazon S3, Backblaze B2, Wasabi, MEGA, Box, Proton Drive, Koofr, HiDrive, Azure und viele mehr – zwei Wege, siehe unten.</td></tr>
+</table>
+
+<h4>Weg 1: Am PC einrichten und übernehmen (empfohlen)</h4>
+<p>Am PC mit Browser ist die Anmeldung am bequemsten. In PowerShell im rclone-Ordner:</p>
+<pre><code>.\rclone.exe config                 <span class="fbx-c"># n = neue Verbindung, Name, Dienst wählen, Fragen beantworten</span>
+.\rclone.exe config show onedrive   <span class="fbx-c"># Verbindung ausgeben</span></code></pre>
+<p>Die Ausgabe ab der Zeile <code>[onedrive]</code> kopieren und in filebox unter <span class="fbx-menu">Am PC einrichten und hier einfügen</span> einfügen. So funktioniert jeder Dienst – auch OneDrive mit seiner Laufwerksauswahl.</p>
+
+<h4>Weg 2: Der rclone-Assistent auf dem Pi</h4>
+<p>filebox startet den Einrichtungs-Assistenten von rclone direkt im Terminal. Bei der Frage <em>„Use web browser to automatically authenticate?“</em> mit <kbd>n</kbd> antworten: rclone zeigt dann einen <code>rclone authorize …</code>-Befehl, den du am PC ausführst und dessen Ergebnis du auf dem Pi einfügst.</p>
+
+<div class="fbx-note">
+<p><strong>Sicherheit der Zugangsdaten:</strong> Alle Verbindungen liegen in <code>/etc/filebox/rclone.conf</code>, lesbar nur für root. Passwörter werden dort verschleiert gespeichert. Unter <span class="fbx-menu">7 Backup → Datensicherung → Verbindungen</span> lassen sich Verbindungen testen und entfernen.</p>
+</div>
+<div class="fbx-warn">
+<p><strong>Speicherplatz beim Anbieter:</strong> Die erste Sicherung lädt alle Daten hoch – je nach Datenmenge und Upload-Geschwindigkeit kann das Tage dauern. Kostenlose Tarife (z. B. 15 GB bei Google Drive) reichen meist nur für Dokumente. Mit dem <em>Upload-Limit</em> bleibt das Internet währenddessen nutzbar.</p>
+</div>
 
 <h3>Zeitplan und Aufbewahrung</h3>
 <p>Die Sicherung läuft täglich zur gewählten Uhrzeit und wird nachgeholt, wenn der Pi zu dieser Zeit aus war. Alte Stände werden nach der Aufbewahrungsregel entfernt – Standard: 7 tägliche, 4 wöchentliche und 12 monatliche Stände.</p>
@@ -314,7 +343,7 @@ filebox --dry-run     <span class="fbx-c"># Probelauf: zeigt alles, ändert nich
 <tr><td><code>/etc/samba/filebox.local.conf</code></td><td>eigene Zusatzoptionen für <code>[global]</code> (optional)</td></tr>
 <tr><td><code>/var/backups/filebox/</code></td><td>frühere Stände der Konfiguration + <code>smb.conf.original</code></td></tr>
 <tr><td><code>/etc/filebox/backup/&lt;job&gt;.key</code></td><td>Schlüssel der Datensicherung – zusätzlich extern aufbewahren!</td></tr>
-<tr><td><code>/etc/filebox/rclone.conf</code></td><td>pCloud-Zugang</td></tr>
+<tr><td><code>/etc/filebox/rclone.conf</code></td><td>Cloud-Verbindungen (Google Drive, OneDrive, Nextcloud …)</td></tr>
 <tr><td><code>/etc/fstab.filebox.bak</code></td><td>Stand der fstab vor der letzten Änderung durch Menü 8</td></tr>
 <tr><td><code>/opt/filebox/</code></td><td>das Programm selbst</td></tr>
 </table>
@@ -369,6 +398,21 @@ filebox --dry-run     <span class="fbx-c"># Probelauf: zeigt alles, ändert nich
 <details>
 <summary>Ich habe eine Einstellung kaputtgemacht. Wie komme ich zurück?</summary>
 <p><span class="fbx-menu">7 Backup → Konfiguration</span> zeigt die letzten 10 Stände. Einen auswählen und <em>Wiederherstellen</em> – auch dieser Schritt lässt sich wieder rückgängig machen.</p>
+</details>
+
+<details>
+<summary>Welche Cloud-Dienste kann ich für die Sicherung nutzen?</summary>
+<p>Jeden, den <a href="https://rclone.org/overview/" target="_blank" rel="noopener">rclone</a> unterstützt – über 70 Dienste. Google Drive, Dropbox, pCloud, Nextcloud/WebDAV und SFTP richtet filebox direkt ein; OneDrive und alle anderen übernimmt es vom PC oder über den rclone-Assistenten (<a href="#fbx-backup">Abschnitt 7</a>).</p>
+</details>
+
+<details>
+<summary>Die Cloud-Sicherung meldet einen Verbindungsfehler.</summary>
+<p>Unter <span class="fbx-menu">7 Backup → Datensicherung → Verbindungen</span> die Verbindung wählen und <em>Testen</em>. Bei Google Drive, Dropbox und OneDrive läuft die Anmeldung nach langer Zeit oder nach einer Passwortänderung manchmal ab – dann die Verbindung entfernen (vorher die Sicherung löschen; Daten und Schlüssel bleiben erhalten) und neu einrichten. Das <em>Log</em> der Sicherung zeigt die genaue Meldung.</p>
+</details>
+
+<details>
+<summary>Ich hatte vor Version 2.0 eine pCloud-Sicherung. Muss ich etwas tun?</summary>
+<p>Nein. Vorhandene pCloud-Sicherungen werden beim Update automatisch übernommen und laufen unverändert weiter.</p>
 </details>
 
 <details>

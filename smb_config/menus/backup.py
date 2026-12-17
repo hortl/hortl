@@ -25,7 +25,7 @@ def menu(app) -> None:
     while True:
         choice = app.ui.menu("Backup: Daten der Shares sichern und frühere\n"
                              "Einstellungen von filebox zurückholen.", [
-            ("Datensicherung", "Shares automatisch sichern (USB-Platte, pCloud)"),
+            ("Datensicherung", "Shares automatisch sichern (USB-Platte, Cloud)"),
             ("Konfiguration", "Frühere filebox-Einstellungen zurückholen"),
         ], default=last, title="Backup", help=HELP.BACKUP)
         if choice is None:

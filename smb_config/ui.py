@@ -147,6 +147,30 @@ class UI:
             os.remove(path)
 
     # ---- Hilfen -------------------------------------------------------
+    def paste(self, text, title=None):
+        """Mehrzeiligen Text im Terminal einfügen lassen (whiptail kann das nicht).
+
+        Ende = leere Zeile nach dem Text. Liefert None, wenn nichts kam.
+        """
+        print("\033[2J\033[H", end="")
+        if title:
+            print(f"== {title} ==\n")
+        print(text)
+        print("\nEinfügen, danach Enter auf einer leeren Zeile "
+              "(nichts eingeben + Enter = abbrechen):\n")
+        lines = []
+        while True:
+            try:
+                line = input()
+            except EOFError:
+                break
+            if not line.strip():
+                if lines:
+                    break
+                return None
+            lines.append(line)
+        return "\n".join(lines) or None
+
     def ask_valid(self, text, validator, init="", title=None):
         """Fragt so lange, bis der Validator None liefert. None = abgebrochen."""
         value = init

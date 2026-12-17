@@ -1,7 +1,9 @@
 """Datensicherung mit restic.
 
 - USB-Platte: restic-Repository direkt auf der Platte.
-- pCloud:     restic-Repository über rclone in der Cloud.
+- Cloud:      restic-Repository über rclone - jeder Dienst, den rclone
+              kennt (Google Drive, OneDrive, Dropbox, pCloud, Nextcloud,
+              SFTP, S3, Backblaze B2, ...).
 
 restic verschlüsselt jedes Repository (AES-256); der Schlüssel liegt nur auf
 dem Pi (/etc/filebox/backup/<job>.key) und muss zusätzlich sicher
@@ -22,7 +24,24 @@ from datetime import datetime
 
 from .model import BackupJob, Config
 
-KIND_LABEL = {"usb": "USB-Platte", "pcloud": "pCloud"}
+KIND_LABEL = {"usb": "USB-Platte", "cloud": "Cloud", "pcloud": "Cloud"}
+
+# Anzeigenamen der rclone-Typen (Typen ohne Eintrag werden wie in rclone angezeigt)
+PROVIDERS = {
+    "drive": "Google Drive", "onedrive": "OneDrive", "dropbox": "Dropbox",
+    "pcloud": "pCloud", "webdav": "WebDAV/Nextcloud", "sftp": "SFTP",
+    "s3": "S3", "b2": "Backblaze B2", "mega": "MEGA", "box": "Box",
+    "koofr": "Koofr", "jottacloud": "Jottacloud", "hidrive": "HiDrive",
+    "protondrive": "Proton Drive", "azureblob": "Azure Blob", "azurefiles": "Azure Files",
+    "gcs": "Google Cloud Storage", "swift": "OpenStack Swift", "ftp": "FTP",
+    "smb": "SMB/NAS", "yandex": "Yandex Disk", "zoho": "Zoho WorkDrive",
+    "storj": "Storj", "seafile": "Seafile", "filen": "Filen", "icloud": "iCloud Drive",
+    "opendrive": "OpenDrive", "putio": "put.io", "sharefile": "ShareFile",
+    "sugarsync": "SugarSync", "internetarchive": "Internet Archive",
+}
+# Dienste, deren Anmeldung über "rclone authorize" am PC läuft und die filebox
+# selbst eintragen kann (Token einfügen). Wert: zusätzliche Einträge im Abschnitt.
+TOKEN_PROVIDERS = {"drive": {"scope": "drive"}, "dropbox": {}, "pcloud": {}}
 TAG = "filebox"
 EXCLUDES = (".recycle", ".DS_Store", "Thumbs.db", "._*", ".filebox-restore-*")
 CONFIG_SOURCES = ("/etc/filebox", "/etc/samba", "/var/lib/samba/private")
@@ -64,11 +83,27 @@ def service_name(job: str) -> str:
     return f"filebox-backup@{job}.service"
 
 
+def is_cloud(job: BackupJob) -> bool:
+    """Alles außer USB läuft über rclone ("pcloud" = Jobs aus filebox 1.x)."""
+    return job.kind != "usb"
+
+
+def provider_name(rclone_type: str) -> str:
+    return PROVIDERS.get(rclone_type, rclone_type or "Cloud")
+
+
+def job_label(job: BackupJob, bp: "BackupPaths") -> str:
+    """'USB-Platte' bzw. der Dienst der rclone-Verbindung, z. B. 'Google Drive'."""
+    if not is_cloud(job):
+        return KIND_LABEL["usb"]
+    return provider_name(dict(remotes(bp)).get(job.remote, ""))
+
+
 # ---------------------------------------------------------------------------
 # restic-Befehle
 # ---------------------------------------------------------------------------
 def repository(job: BackupJob) -> str:
-    if job.kind == "pcloud":
+    if is_cloud(job):
         return f"rclone:{job.remote}:{job.location}"
     return job.location
 
@@ -82,7 +117,7 @@ def restic_env(job: BackupJob, bp: BackupPaths) -> dict:
 
 
 def _limit(job: BackupJob) -> list:
-    if job.kind == "pcloud" and job.upload_limit:
+    if is_cloud(job) and job.upload_limit:
         return ["--limit-upload", str(job.upload_limit)]
     return []
 
@@ -348,22 +383,96 @@ def parse_token(text: str) -> tuple:
     return json.dumps(data, separators=(",", ":")), hostname
 
 
-def pcloud_remotes(bp: BackupPaths) -> list:
+def _read_rclone_conf(bp: BackupPaths) -> configparser.ConfigParser:
     parser = configparser.ConfigParser(interpolation=None)
     try:
         parser.read(bp.rclone_conf, encoding="utf-8")
     except configparser.Error:
-        return []
-    return [s for s in parser.sections() if parser.get(s, "type", fallback="") == "pcloud"]
+        pass
+    return parser
 
 
-def add_pcloud_remote(bp: BackupPaths, system, name: str, token: str, hostname: str) -> None:
+def remotes(bp: BackupPaths) -> list:
+    """Alle Verbindungen aus der rclone.conf von filebox: [(name, typ), ...]."""
+    parser = _read_rclone_conf(bp)
+    return [(name, parser.get(name, "type", fallback="")) for name in parser.sections()]
+
+
+def pcloud_remotes(bp: BackupPaths) -> list:
+    return [name for name, kind in remotes(bp) if kind == "pcloud"]
+
+
+def add_remote(bp: BackupPaths, system, name: str, options: dict) -> None:
+    """Hängt einen Abschnitt [name] an die rclone.conf an (Datei bleibt 0600)."""
+    if "type" not in options:
+        raise ValueError("Der Verbindung fehlt der Eintrag 'type'.")
+    if name in dict(remotes(bp)):
+        raise ValueError(f"Eine Verbindung '{name}' existiert bereits.")
     existing = ""
     if os.path.exists(bp.rclone_conf):
         with open(bp.rclone_conf, encoding="utf-8") as fh:
             existing = fh.read()
-    section = f"\n[{name}]\ntype = pcloud\nhostname = {hostname}\ntoken = {token}\n"
-    system.write_file(bp.rclone_conf, existing.rstrip("\n") + "\n" + section, mode=0o600)
+    lines = [f"[{name}]"] + [f"{key} = {value}" for key, value in options.items()]
+    content = existing.rstrip("\n") + ("\n\n" if existing.strip() else "") + "\n".join(lines) + "\n"
+    system.write_file(bp.rclone_conf, content, mode=0o600)
+
+
+def remove_remote(bp: BackupPaths, system, name: str) -> None:
+    parser = _read_rclone_conf(bp)
+    if not parser.remove_section(name):
+        return
+    out = []
+    for section in parser.sections():
+        out.append(f"[{section}]")
+        out += [f"{k} = {v}" for k, v in parser.items(section)]
+        out.append("")
+    system.write_file(bp.rclone_conf, "\n".join(out), mode=0o600)
+
+
+def add_pcloud_remote(bp: BackupPaths, system, name: str, token: str, hostname: str) -> None:
+    add_remote(bp, system, name, {"type": "pcloud", "hostname": hostname, "token": token})
+
+
+def token_remote_options(rclone_type: str, token: str, hostname: str | None = None) -> dict:
+    """Abschnitt für einen Dienst mit Anmeldung per `rclone authorize`."""
+    options = {"type": rclone_type, **TOKEN_PROVIDERS.get(rclone_type, {})}
+    if rclone_type == "pcloud":
+        options["hostname"] = hostname or PCLOUD_HOSTS["eu"]
+    options["token"] = token
+    return options
+
+
+def parse_remote_block(text: str) -> tuple:
+    """Eingefügter Abschnitt einer rclone.conf -> (name, {option: wert}).
+
+    Erwartet genau einen Abschnitt wie ihn `rclone config show <name>` ausgibt.
+    Wirft ValueError.
+    """
+    parser = configparser.ConfigParser(interpolation=None)
+    parser.optionxform = str  # Groß-/Kleinschreibung der Optionen erhalten
+    try:
+        parser.read_string(text.strip() + "\n")
+    except configparser.Error as exc:
+        raise ValueError("Das ist kein gültiger Abschnitt einer rclone.conf.") from exc
+    sections = parser.sections()
+    if len(sections) != 1:
+        raise ValueError("Bitte genau EINE Verbindung einfügen (beginnt mit [name]).")
+    name = sections[0]
+    options = dict(parser.items(name))
+    if not options.get("type"):
+        raise ValueError(f"In [{name}] fehlt die Zeile 'type = ...'.")
+    if any("\n" in v for v in options.values()):
+        raise ValueError("Werte dürfen nicht über mehrere Zeilen gehen.")
+    return name, options
+
+
+def obscure(system, secret: str) -> str:
+    """Passwort für die rclone.conf verschleiern (über stdin, nie als Argument)."""
+    proc = system.run_input(["rclone", "obscure", "-"], secret)
+    value = (proc.stdout or "").strip()
+    if proc.returncode != 0 or not value:
+        raise RuntimeError((proc.stderr or "").strip() or "rclone obscure fehlgeschlagen")
+    return value
 
 
 def check_remote(bp: BackupPaths, system, remote: str) -> tuple:
@@ -450,7 +559,7 @@ def run_job(cfg: Config, job: BackupJob, bp: BackupPaths, system, now=None,
 
     if not system.which("restic"):
         return finish(False, "restic ist nicht installiert (sudo apt install restic).")
-    if job.kind == "pcloud" and not system.which("rclone"):
+    if is_cloud(job) and not system.which("rclone"):
         return finish(False, "rclone ist nicht installiert (sudo apt install rclone).")
     if not os.path.exists(bp.key_file(job.name)):
         return finish(False, f"Schlüsseldatei fehlt: {bp.key_file(job.name)}")

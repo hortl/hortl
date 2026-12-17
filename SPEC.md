@@ -23,6 +23,7 @@ Shares, Benutzer, Gruppen und Zugriffsrechte anlegen, ändern und löschen.
 und Protokoll der Anmeldungen.
 
 **Seit v1.2:** automatische, verschlüsselte Datensicherung auf USB-Platte und nach pCloud (siehe 3.8).
+**Seit v2.0:** Cloud-Sicherung zu jedem rclone-Dienst (Job-Art `cloud`; Jobs `pcloud` aus 1.x werden beim Laden übernommen).
 
 **Später (v2+):** Papierkorb pro Share, CLI-Modus für die übrigen Funktionen, Time-Machine-Shares,
 Benachrichtigung bei fehlgeschlagener Sicherung (E-Mail/ntfy), weitere Sicherungsziele.
@@ -170,7 +171,7 @@ Die systemd-Timer der Datensicherung werden danach angeglichen.
 | Ziel | Repository | Hinweise |
 |---|---|---|
 | USB-Platte | `<mountpunkt>/filebox-backup` | Auswahl aus eingehängten Platten; UUID wird gemerkt. Läuft nur, wenn genau diese Platte eingehängt ist; **nie auf die SD-Karte**. Optional `/etc/fstab`-Eintrag mit `nofail`. |
-| pCloud | `rclone:<remote>:<ordner>` | Anmeldung über `rclone authorize "pcloud"` am PC, Token wird eingefügt (JSON oder Base64-Block, Region EU/US). rclone-Zugang in `/etc/filebox/rclone.conf` (0600). |
+| Cloud | `rclone:<remote>:<ordner>` | Jeder rclone-Dienst. Geführt: Google Drive/Dropbox/pCloud (Token von `rclone authorize "<typ>"` am PC, JSON oder Base64; pCloud mit Region), WebDAV/Nextcloud und SFTP (Formular, Passwort per `rclone obscure -` über stdin). Alle anderen: Abschnitt aus `rclone config show` einfügen oder `rclone config` interaktiv. Verbindungen in `/etc/filebox/rclone.conf` (0600). |
 
 - **Verschlüsselung:** restic verschlüsselt jedes Repository (AES-256). Schlüssel: zufällig erzeugt,
   `/etc/filebox/backup/<job>.key` (0600). Er wird nach dem Einrichten angezeigt und kann jederzeit unter
@@ -184,7 +185,7 @@ Die systemd-Timer der Datensicherung werden danach angeglichen.
 - **Ablauf eines Laufs:** Prüfungen (Programme, Schlüssel, richtige USB-Platte) → `restic backup` →
   `restic forget` nach Aufbewahrung (Standard 7 Tage / 4 Wochen / 12 Monate), sonntags mit `--prune` →
   am 1. des Monats `restic check`. Ergebnis in `/var/lib/filebox/backup-<job>.json`, Ausgabe im Journal.
-- **Upload-Limit** für pCloud (`--limit-upload`, KB/s).
+- **Upload-Limit** für Cloud-Sicherungen (`--limit-upload`, KB/s).
 - **Status/Log/Jetzt sichern** im Menü; fehlgeschlagene Sicherungen werden im Hauptmenü angezeigt.
 - **Wiederherstellen:** Stand → Share → optional Unterordner/Datei. Ziel ist immer ein neuer Ordner
   `Wiederhergestellt_<datum>` im selben Share (nichts wird überschrieben); Rechte werden gesetzt.

@@ -116,7 +116,7 @@ class App:
             ("4 Global", "Servername, Netzwerk, Sicherheit, Protokoll", settings.global_menu),
             ("5 Windows", "Pi im Explorer unter 'Netzwerk' anzeigen", settings.wsdd_menu),
             ("6 Status", "Dienste, Verbindungen, Anmeldungen, Reparatur", status.menu),
-            ("7 Backup", "Datensicherung (USB, pCloud), frühere Stände", backup.menu),
+            ("7 Backup", "Datensicherung (USB, Cloud), frühere Stände", backup.menu),
             ("8 Datenträger", "Platten einbinden, Speicherplatz, Belegung", disks.menu),
         ]
         actions = {tag: func for tag, _, func in entries}

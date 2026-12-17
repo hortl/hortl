@@ -1,3 +1,3 @@
 """filebox – Samba im Stil von raspi-config konfigurieren."""
 
-__version__ = "1.6.0"
+__version__ = "2.0.0"

@@ -52,6 +52,11 @@ class FakeSystem:
         resp = self.responses.get(key, done())
         return resp(cmd) if callable(resp) else resp
 
+    def run_input(self, cmd, text):
+        self.calls.append(list(cmd))
+        self.stdin = text
+        return done(0, "OBSCURED\n")
+
     def fs_uuid(self, path):
         return self.uuid
 
@@ -83,7 +88,7 @@ class TempCase(unittest.TestCase):
         os.makedirs(self.share_dir)
         self.cfg = Config(shares=[Share("daten", self.share_dir), Share("fotos", "/srv/fotos")])
         self.usb = BackupJob("usb", "usb", "/mnt/backup/filebox-backup", disk_uuid="U1")
-        self.cloud = BackupJob("pcloud", "pcloud", "Backups/pi", remote="pc", upload_limit=500)
+        self.cloud = BackupJob("pcloud", "cloud", "Backups/pi", remote="pc", upload_limit=500)
         self.cfg.backup_jobs = [self.usb, self.cloud]
 
     def tearDown(self):
@@ -176,6 +181,55 @@ class RemoteTest(TempCase):
             content = fh.read()
         self.assertIn("[gdrive]", content)
         self.assertIn("hostname = eapi.pcloud.com", content)
+
+
+class CloudRemoteTest(TempCase):
+    def test_migrates_pcloud_jobs_from_1x(self):
+        data = Config(backup_jobs=[BackupJob("alt", "usb", "/mnt/b")]).to_dict()
+        data["backup_jobs"].append({"name": "pc", "kind": "pcloud", "location": "B", "remote": "pc"})
+        cfg = Config.from_dict(data)
+        self.assertEqual(cfg.find_job("pc").kind, "cloud")
+        self.assertTrue(bk.is_cloud(cfg.find_job("pc")))
+        self.assertFalse(bk.is_cloud(cfg.find_job("alt")))
+
+    def test_remotes_and_labels(self):
+        sys_ = FakeSystem()
+        bk.add_remote(self.bp, sys_, "gdrive", bk.token_remote_options("drive", TokenTest.TOKEN))
+        bk.add_remote(self.bp, sys_, "box", {"type": "sftp", "host": "h", "user": "u", "pass": "x"})
+        self.assertEqual(bk.remotes(self.bp), [("gdrive", "drive"), ("box", "sftp")])
+        job = BackupJob("g", "cloud", "Backups/pi", remote="gdrive")
+        self.assertEqual(bk.job_label(job, self.bp), "Google Drive")
+        self.assertEqual(bk.job_label(self.usb, self.bp), "USB-Platte")
+        self.assertEqual(bk.repository(job), "rclone:gdrive:Backups/pi")
+        self.assertEqual(bk.provider_name("unbekannt"), "unbekannt")
+        with open(self.bp.rclone_conf) as fh:
+            content = fh.read()
+        self.assertIn("scope = drive", content)
+        with self.assertRaises(ValueError):
+            bk.add_remote(self.bp, sys_, "gdrive", {"type": "drive"})
+        bk.remove_remote(self.bp, sys_, "gdrive")
+        self.assertEqual(bk.remotes(self.bp), [("box", "sftp")])
+
+    def test_token_options(self):
+        self.assertEqual(bk.token_remote_options("pcloud", "T", None)["hostname"],
+                         bk.PCLOUD_HOSTS["eu"])
+        self.assertEqual(bk.token_remote_options("dropbox", "T"), {"type": "dropbox", "token": "T"})
+
+    def test_parse_remote_block(self):
+        name, opts = bk.parse_remote_block(
+            "[onedrive]\ntype = onedrive\ntoken = {\"a\":1}\ndrive_id = ABC\ndrive_type = personal\n")
+        self.assertEqual(name, "onedrive")
+        self.assertEqual(opts["drive_type"], "personal")
+        self.assertEqual(opts["token"], '{"a":1}')
+        for bad in ("type = s3", "[a]\nfoo = 1", "[a]\ntype = s3\n[b]\ntype = b2", "[a"):
+            with self.assertRaises(ValueError, msg=bad):
+                bk.parse_remote_block(bad)
+
+    def test_obscure_uses_stdin(self):
+        sys_ = FakeSystem()
+        self.assertEqual(bk.obscure(sys_, "geheim"), "OBSCURED")
+        self.assertEqual(sys_.calls[-1], ["rclone", "obscure", "-"])
+        self.assertEqual(sys_.stdin, "geheim")
 
 
 class SyncUnitsTest(TempCase):
@@ -369,6 +423,61 @@ class MenuFlowTest(TempCase):
         self.assertIn(["enable_service", bk.timer_name("usb")], sys_.calls)
         self.assertTrue(any("WICHTIG" in m and bk.read_key(job, self.bp) in m for m in ui.messages))
         self.assertEqual(Config.load(paths.config_json).find_job("usb").time, "02:30")
+
+
+    def _app(self, answers, sys_=None):
+        sys_ = sys_ or FakeSystem({"restic cat": done(1, "", "no repository")})
+        paths = Paths(config_json=os.path.join(self.tmp.name, "c.json"),
+                      smb_conf=os.path.join(self.tmp.name, "smb.conf"),
+                      backup_dir=os.path.join(self.tmp.name, "bk"))
+        self.cfg.backup_jobs = []
+        sys_.hostname = lambda: "pi"
+        return App(ScriptedUI(answers), sys_, paths, self.cfg, self.bp), sys_
+
+    def test_create_google_drive_job(self):
+        app, sys_ = self._app([
+            ("radio", "cloud"), ("input", "cloud"),
+            ("menu", "drive"),                                   # Dienst
+            ("input", "gdrive"),                                 # Name der Verbindung
+            ("paste", "kaputt"),                                 # ungültig ...
+            ("paste", f"--->\n{TokenTest.TOKEN}\n<---End paste"),  # ... dann gültig
+            ("input", "Backups/pi"),
+            ("radio", "alle"), ("yesno", True), ("input", "04:00"), ("yesno", False),
+        ])
+        databackup.create(app)
+        job = app.cfg.find_job("cloud")
+        self.assertEqual((job.kind, job.remote, job.location), ("cloud", "gdrive", "Backups/pi"))
+        self.assertEqual(bk.remotes(self.bp), [("gdrive", "drive")])
+        self.assertIn(["rclone", "--config", self.bp.rclone_conf, "lsd", "gdrive:"], sys_.calls)
+        self.assertIn(["restic", "init"], sys_.calls)
+
+    def test_webdav_password_is_obscured(self):
+        app, sys_ = self._app([
+            ("menu", "webdav"), ("radio", "nextcloud"),
+            ("input", "https://cloud.example.de/remote.php/dav/files/anna/"),
+            ("input", "anna"), ("password", "app-passwort"), ("input", "nextcloud"),
+        ])
+        self.assertEqual(databackup.add_remote(app), "nextcloud")
+        with open(self.bp.rclone_conf) as fh:
+            content = fh.read()
+        self.assertIn("pass = OBSCURED", content)
+        self.assertNotIn("app-passwort", content)
+        self.assertIn("vendor = nextcloud", content)
+
+    def test_paste_remote_from_pc(self):
+        block = "[od]\ntype = onedrive\ntoken = {}\ndrive_id = X\ndrive_type = personal"
+        app, sys_ = self._app([("menu", "onedrive"), ("menu", "PC"), ("paste", block)])
+        self.assertEqual(databackup.add_remote(app), "od")
+        self.assertEqual(bk.remotes(self.bp), [("od", "onedrive")])
+
+    def test_remote_in_use_is_not_removed(self):
+        sys_ = FakeSystem()
+        bk.add_remote(self.bp, sys_, "gdrive", {"type": "drive", "token": "{}"})
+        app, sys_ = self._app([("menu", "gdrive"), ("menu", "Entfernen"), ("menu", None)], sys_)
+        app.cfg.backup_jobs = [BackupJob("g", "cloud", "B", remote="gdrive")]
+        databackup.remotes_menu(app)
+        self.assertEqual(bk.remotes(self.bp), [("gdrive", "drive")])
+        self.assertTrue(any("noch von diesen Sicherungen" in m for m in app.ui.messages))
 
 
 if __name__ == "__main__":

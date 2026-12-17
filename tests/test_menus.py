@@ -24,6 +24,7 @@ class ScriptedUI:
     def menu(self, text, items, **kw): return self._next("menu")
     def inputbox(self, text, init="", title=None): return self._next("input")
     def passwordbox(self, text, title=None): return self._next("password")
+    def paste(self, text, title=None): return self._next("paste")
     def yesno(self, text, **kw): return self._next("yesno")
     def checklist(self, text, items, title=None): return self._next("checklist")
     def radiolist(self, text, items, title=None): return self._next("radio")

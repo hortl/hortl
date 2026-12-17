@@ -82,6 +82,20 @@ class System:
         """Befehl ausführen, Ergebnis zurückgeben (kein Abbruch bei Fehlern)."""
         return self._run(cmd, env=env, check=False, mutating=mutating)
 
+    def run_input(self, cmd, text: str) -> subprocess.CompletedProcess:
+        """Lesender Befehl, der Daten (z. B. ein Passwort) über stdin bekommt."""
+        return self._run(cmd, input=text + "\n", check=False, mutating=False)
+
+    def run_interactive(self, cmd, env=None) -> int:
+        """Befehl direkt im Terminal ausführen (Ein-/Ausgabe beim Benutzer)."""
+        if self.dry_run:
+            self.log.append(shlex.join(cmd))
+            return 0
+        try:
+            return subprocess.call(cmd, env={**os.environ, **env} if env else None)
+        except FileNotFoundError as exc:
+            raise CommandError(cmd, 127, f"Programm nicht gefunden: {cmd[0]}") from exc
+
     @staticmethod
     def which(name: str):
         return shutil.which(name)

@@ -23,7 +23,7 @@ Ein Update ist derselbe Befehl. Optionen:
 | Aufruf | Wirkung |
 |---|---|
 | `... \| sudo sh -s -- --yes` | ohne Rückfragen, fehlende Pakete werden installiert |
-| `... \| sudo FILEBOX_REF=v1.6.0 sh` | bestimmte Version (Tag oder Branch) |
+| `... \| sudo FILEBOX_REF=v2.0.0 sh` | bestimmte Version (Tag oder Branch) |
 | `FILEBOX_REPO=name/filebox` | anderes GitHub-Repository (Fork) |
 | `FILEBOX_URL=https://.../filebox.tar.gz` | Archiv von einer eigenen Adresse |
 
@@ -98,9 +98,15 @@ Automatische, **verschlüsselte** Sicherung der Shares mit [restic](https://rest
 
 - **USB-Platte**: Platte einhängen (z. B. unter `/mnt/backup`), dann `+` → *USB-Platte*.
   Die Sicherung läuft nur, wenn genau diese Platte eingehängt ist.
-- **pCloud**: `+` → *pCloud*. Einmalig am Windows-PC
-  [rclone](https://rclone.org/downloads/) entpacken und `.\rclone.exe authorize "pcloud"`
-  ausführen, den ausgegebenen Block in filebox einfügen.
+- **Cloud** (seit 2.0 jeder Dienst, den [rclone](https://rclone.org) kennt): `+` → *Cloud-Speicher*.
+  - Google Drive, Dropbox, pCloud: am Windows-PC [rclone](https://rclone.org/downloads/) entpacken,
+    `.\rclone.exe authorize "drive"` (bzw. `dropbox`, `pcloud`) ausführen, Block in filebox einfügen.
+  - Nextcloud/ownCloud/WebDAV und SFTP (NAS, Hetzner Storage Box): Adresse, Benutzer, Passwort.
+  - OneDrive und alle weiteren (S3, Backblaze B2, MEGA, Box, …): am PC mit `rclone config` einrichten
+    und die Ausgabe von `rclone config show <name>` einfügen – oder den rclone-Assistenten auf dem
+    Pi starten.
+  - Verbindungen testen/entfernen: *Datensicherung → Verbindungen*. Passwörter werden mit
+    `rclone obscure` (über stdin) verschleiert gespeichert.
 
 Die Sicherung läuft täglich zur gewählten Uhrzeit (wird nachgeholt, wenn der Pi aus war),
 alte Stände werden nach der Aufbewahrungsregel entfernt (Standard: 7 Tage, 4 Wochen, 12 Monate).
@@ -142,7 +148,7 @@ Linux-Konto in die Gruppe `smbdata` aufgenommen wird. Für Docker-Container zeig
 | `/etc/samba/filebox.local.conf` | eigene Zusatzoptionen für `[global]` (optional, wird eingebunden) |
 | `/var/backups/filebox/` | Sicherungen der Konfiguration (letzte 10) + `smb.conf.original` |
 | `/etc/filebox/backup/<job>.key` | Schlüssel der Datensicherung – **zusätzlich extern aufbewahren!** |
-| `/etc/filebox/rclone.conf` | pCloud-Zugang (rclone) |
+| `/etc/filebox/rclone.conf` | Cloud-Verbindungen (rclone) |
 | `/var/lib/filebox/backup-<job>.json` | Ergebnis des letzten Sicherungslaufs |
 | `/etc/fstab.filebox.bak` | Stand der fstab vor der letzten Änderung durch Menü 8 |
 
