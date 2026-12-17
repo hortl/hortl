@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!-- Vorlage für das Vorschaubild (1200x630), gerendert von tools/make_images.py.
+     ?lang=en zeigt die englischen Texte. -->
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1200px;height:630px;overflow:hidden}
+body{font-family:"Segoe UI",system-ui,sans-serif;background:linear-gradient(135deg,#0f766e,#0b4f49);color:#fff;position:relative}
+.left{position:absolute;left:64px;top:70px;width:540px}
+.logo{display:flex;align-items:center;gap:22px}
+.logo img{width:96px;height:96px}
+h1{font-size:104px;margin:0;letter-spacing:1px;font-weight:700}
+p{font-size:34px;line-height:1.3;color:#e6f4f2;margin:34px 0 0}
+.cmd{margin-top:40px;font-family:Consolas,monospace;font-size:19px;white-space:nowrap;background:rgba(0,0,0,.35);border-radius:10px;padding:16px 20px;display:inline-block}
+.url{position:absolute;left:64px;bottom:50px;font-size:30px;font-weight:600;color:#ffc439}
+.shot{position:absolute;right:-70px;top:95px;width:620px;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.45);transform:rotate(-2deg)}
+</style></head><body>
+<div class="left">
+  <div class="logo"><img src="../../docs/img/favicon.svg" alt=""><h1>hortl</h1></div>
+  <p id="t">Samba-Fileserver für Raspberry Pi und Debian – eingerichtet über einfache Menüs.</p>
+  <div class="cmd">curl -fsSL https://hortl.de/install | sudo sh</div>
+</div>
+<div class="url">hortl.de</div>
+<img class="shot" id="s" src="../../docs/img/hortl-hauptmenue.svg" alt="">
+<script>
+if (location.search.indexOf("lang=en") >= 0) {
+  document.getElementById("t").textContent = "Samba file server for Raspberry Pi and Debian – set up through simple menus.";
+  document.getElementById("s").src = "../../docs/img/hortl-main-menu.svg";
+}
+</script>
+</body></html>

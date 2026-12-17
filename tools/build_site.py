@@ -37,19 +37,37 @@ PAGE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{description}">
+<link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="de" href="https://hortl.de/">
 <link rel="alternate" hreflang="en" href="https://hortl.de/en/">
+<link rel="alternate" hreflang="x-default" href="https://hortl.de/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="hortl">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{description}">
+<meta property="og:url" content="{url}">
+<meta property="og:locale" content="{og_locale}">
+<meta property="og:image" content="https://hortl.de/img/{og_image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{og_alt}">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 body{{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fff}}
 .site-bar{{max-width:860px;margin:0 auto;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-size:.95em}}
-.site-bar a{{color:#0f766e;text-decoration:none;font-weight:600}}
+.site-bar a{{color:#0f766e;text-decoration:none;font-weight:600;display:flex;align-items:center;gap:8px}}
+.site-bar img{{width:22px;height:22px}}
 .site-main{{padding:0 16px}}
 .site-foot{{max-width:860px;margin:3em auto 0;padding:18px 16px 30px;border-top:1px solid #dfe3e8;color:#5b6472;font-size:.9em;display:flex;flex-wrap:wrap;gap:6px 18px}}
 .site-foot a{{color:#5b6472}}
 </style>
 </head>
 <body>
-<header class="site-bar"><a href="{home}">hortl</a><a href="{other_href}" hreflang="{other_lang}">{other_label}</a></header>
+<header class="site-bar"><a href="{home}"><img src="/img/favicon.svg" alt="">hortl</a><a href="{other_href}" hreflang="{other_lang}">{other_label}</a></header>
 <main class="site-main">
 {body}
 </main>
@@ -73,6 +91,8 @@ LANGS = {
                description="Samba-Freigaben, Benutzer, Platten und verschlüsselte Backups "
                            "über Menüs einrichten. Freie Software für Debian, Ubuntu und "
                            "Raspberry Pi OS.",
+               url="https://hortl.de/", og_locale="de_DE", og_image="og-hortl-de.png",
+               og_alt="hortl: Hauptmenü im Terminal und Installationsbefehl",
                other_href="/en/", other_lang="en", other_label="English",
                license_id="lizenz", license_label="Lizenz &amp; Haftungsausschluss",
                source_label="Quellcode", privacy_label="Datenschutz",
@@ -82,6 +102,8 @@ LANGS = {
                description="Set up Samba shares, users, disks and encrypted backups "
                            "through menus. Free software for Debian, Ubuntu and "
                            "Raspberry Pi OS.",
+               url="https://hortl.de/en/", og_locale="en_US", og_image="og-hortl-en.png",
+               og_alt="hortl: main menu in the terminal and install command",
                other_href="/", other_lang="de", other_label="Deutsch",
                license_id="license", license_label="License &amp; disclaimer",
                source_label="Source code", privacy_label="Privacy (German)",
@@ -152,7 +174,18 @@ def main() -> int:
           "<Files \"install\">\n  ForceType text/plain\n</Files>\n"
           "AddType text/plain .sh\n"
           "AddType image/svg+xml .svg\n"
+          "AddType image/x-icon .ico\n"
           "Options -Indexes\n")
+    write("robots.txt", "User-agent: *\nAllow: /\nSitemap: https://hortl.de/sitemap.xml\n")
+    write("sitemap.xml",
+          '<?xml version="1.0" encoding="UTF-8"?>\n'
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+          'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+          + "".join(f'  <url><loc>{u}</loc>'
+                    '<xhtml:link rel="alternate" hreflang="de" href="https://hortl.de/"/>'
+                    '<xhtml:link rel="alternate" hreflang="en" href="https://hortl.de/en/"/>'
+                    '</url>\n' for u in ("https://hortl.de/", "https://hortl.de/en/"))
+          + "</urlset>\n")
     for folder, _dirs, files in os.walk(OUT):
         for name in sorted(files):
             path = os.path.join(folder, name)

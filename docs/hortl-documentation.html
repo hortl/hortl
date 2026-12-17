@@ -53,6 +53,14 @@
 .hortl .hortl-shot figcaption{color:#5b6472;font-size:.9em;margin-top:.5em}
 .hortl a.hortl-paypal{display:inline-block;background:#0070ba;color:#fff;padding:.55em 1.3em;border-radius:999px;font-weight:600;text-decoration:none}
 .hortl a.hortl-paypal:hover{background:#005ea6}
+.hortl .hortl-why{background:#f3f8f7;border:1px solid #d5e8e5;border-radius:12px;padding:20px 22px;margin:0 0 1.8em}
+.hortl .hortl-why h3{margin:0 0 .4em}
+.hortl .hortl-why>p{margin:0 0 1em}
+.hortl .hortl-why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hortl .hortl-why-grid div{background:#fff;border:1px solid #dfe3e8;border-radius:10px;padding:12px 14px;font-size:.93em}
+.hortl .hortl-why-grid div.hortl-us{border:2px solid #0f766e}
+.hortl .hortl-why-grid strong{display:block;margin-bottom:.3em}
+@media (max-width:640px){.hortl .hortl-why-grid{grid-template-columns:1fr}}
 .hortl .hortl-hero-support{margin:1em 0 0;padding-top:.9em;border-top:1px solid rgba(255,255,255,.2);color:#e6f4f2;display:flex;flex-wrap:wrap;align-items:center;gap:.6em 1em}
 .hortl .hortl-hero-support a.hortl-paypal{background:#ffc439;color:#003087}
 .hortl .hortl-hero-support a.hortl-paypal:hover{background:#f2b600}
@@ -73,6 +81,16 @@
 <img src="https://hortl.de/img/hortl-main-menu.svg" alt="The hortl main menu in the terminal" width="883" height="600" loading="lazy">
 <figcaption>This is what hortl looks like: the main menu in the terminal, operated with arrow keys and Enter (shown in a dry run with sample data).</figcaption>
 </figure>
+
+<div class="hortl-why" id="hortl-why">
+<h3>Why hortl?</h3>
+<p>You want to share a few folders on your home network and back them up safely – without installing a whole NAS system and without maintaining <code>smb.conf</code> by hand.</p>
+<div class="hortl-why-grid">
+<div><strong>NAS systems</strong>OpenMediaVault, CasaOS: complete platforms with a web server, plugins or Docker. Powerful, but a lot of machinery to maintain for “a few shares”.</div>
+<div><strong>Admin web UIs</strong>Webmin, Cockpit: manage the whole system in the browser. Setting up Samba there is still manual work with options and permissions.</div>
+<div class="hortl-us"><strong>hortl</strong>Does one thing: Samba, users, disks and backups. Menus like <code>raspi-config</code>, no web server, no open admin port, no Docker. Runs on your existing system and leaves everything else alone.</div>
+</div>
+</div>
 
 <ul class="hortl-features">
 <li><strong>Shares through menus</strong>Share folders with Windows, macOS and Linux, permissions per user or group – the server appears in Explorer under “Network”.</li>
