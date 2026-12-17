@@ -8,7 +8,7 @@ home on a Raspberry Pi: create, change and delete shares, users, groups and perm
 mount disks and set up encrypted backups. The `smb.conf` is generated automatically,
 checked, backed up and Samba is reloaded.
 
-Command on the server: `sudo hortl`. Website: <https://hortl.de>.
+Command on the server: `sudo hortl`. Website: <https://hortl.de> · Contact: support@hortl.de
 Languages: English and German (more can be added, see *Translating*).
 
 Former names: `smb-config` (up to 1.4.0) and `filebox` (up to 2.0.1). `install.sh` detects such
@@ -177,6 +177,11 @@ sudo /opt/hortl/uninstall.sh
 ```
 
 Samba keeps running with the last generated `smb.conf`; users, shares and backups are kept.
+
+## Contributing
+
+Bug reports, ideas and pull requests are welcome: <https://github.com/hortl/hortl/issues>.
+Contact: support@hortl.de
 
 ## License and disclaimer
 

@@ -60,7 +60,7 @@
 <h1>hortl</h1>
 <p>The lean file server for Debian – and a perfect fit for the Raspberry Pi. Shares, users, permissions, disks and encrypted backups – set up through clear menus in the style of <code>raspi-config</code>, without ever editing <code>smb.conf</code> by hand.</p>
 <pre><code>curl -fsSL https://hortl.de/install | sudo sh</code></pre>
-<small>Version 2.2 · One command on the server – then start <code>sudo hortl</code>. · English &amp; Deutsch · Free software (GPL-3.0) · <a href="https://hortl.de" style="color:#fff">hortl.de</a></small>
+<small>Version 2.2 · One command on the server – then start <code>sudo hortl</code>. · English &amp; Deutsch · Free software (GPL-3.0) · <a href="https://hortl.de" style="color:#fff">hortl.de</a> · <a href="https://github.com/hortl/hortl" style="color:#fff">GitHub</a></small>
 </div>
 
 <figure class="hortl-shot">
@@ -139,6 +139,14 @@ sudo sh get.sh</code></pre>
 curl -fsSL https://hortl.de/download/hortl-latest.tar.gz | tar -xz --strip-components=1
 sudo ./install.sh</code></pre>
 <p>All versions are available under <code>https://hortl.de/download/</code> as <code>hortl-v&lt;version&gt;.tar.gz</code>.</p>
+
+<h3>Source code on GitHub</h3>
+<p>The complete source code with all versions is on <a href="https://github.com/hortl/hortl" target="_blank" rel="noopener">github.com/hortl/hortl</a>. If you want to contribute:</p>
+<pre><code>sudo apt install -y git
+git clone https://github.com/hortl/hortl.git
+cd hortl
+sudo ./install.sh</code></pre>
+<p>An update is then <code>git pull</code> followed by <code>sudo ./install.sh</code>. Please report bugs and wishes as an <a href="https://github.com/hortl/hortl/issues" target="_blank" rel="noopener">issue on GitHub</a> or by e-mail to <a href="mailto:support@hortl.de">support@hortl.de</a>.</p>
 
 <h3>Check the installation</h3>
 <pre><code>hortl --version
@@ -462,6 +470,6 @@ Sign in in the browser and allow access. Copy the block printed between <code>--
 <li>Keep the keys of your backups separate from the server.</li>
 </ul>
 </div>
-<p>This notice must be accepted at the first start and can be read at any time under <span class="hortl-menu">0 About hortl</span>. The full license text is in the file <code>LICENSE</code> of the project.</p>
+<p>This notice must be accepted at the first start and can be read at any time under <span class="hortl-menu">0 About hortl</span>. The full license text is in the file <a href="https://github.com/hortl/hortl/blob/main/LICENSE" target="_blank" rel="noopener"><code>LICENSE</code></a> of the project.</p>
 
 </div>

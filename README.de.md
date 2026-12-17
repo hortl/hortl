@@ -7,7 +7,7 @@ läuft auf jedem Server mit `apt`, besonders gut auf dem Raspberry Pi: Shares, B
 Gruppen und Zugriffsrechte über Menüs anlegen, ändern und löschen. Die `smb.conf`
 wird automatisch erzeugt, geprüft, gesichert und Samba neu geladen.
 
-Befehl auf dem Server: `sudo hortl`. Website: <https://hortl.de>. Details zum Aufbau: [SPEC.md](SPEC.md)
+Befehl auf dem Server: `sudo hortl`. Website: <https://hortl.de> · Kontakt: support@hortl.de. Details zum Aufbau: [SPEC.md](SPEC.md)
 
 Frühere Namen: `smb-config` (bis 1.4.0) und `filebox` (bis 2.0.1). `install.sh` erkennt eine
 solche Installation und zieht Einstellungen, Schlüssel, Sicherungs-Timer und fstab-Einträge nach
@@ -196,6 +196,11 @@ sudo /opt/hortl/uninstall.sh
 
 Samba läuft mit der zuletzt erzeugten `smb.conf` weiter; Benutzer, Shares und
 Sicherungen bleiben erhalten.
+
+## Mitmachen
+
+Fehlerberichte, Ideen und Pull Requests sind willkommen: <https://github.com/hortl/hortl/issues>.
+Kontakt: support@hortl.de
 
 ## Lizenz und Haftungsausschluss
 

@@ -56,6 +56,7 @@ body{{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 <footer class="site-foot">
 <span>hortl {version} · GPL-3.0-or-later</span>
 <a href="{home}#hortl-{license_id}">{license_label}</a>
+<a href="https://github.com/hortl/hortl">GitHub</a>
 <a href="/download/hortl-latest.tar.gz">{source_label}</a>
 <a href="/impressum.html">Impressum</a>
 <a href="/datenschutz.html">{privacy_label}</a>

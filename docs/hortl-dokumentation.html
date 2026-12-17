@@ -61,7 +61,7 @@
 <h1>hortl</h1>
 <p>Der schlanke Fileserver für Debian – und perfekt für den Raspberry Pi. Freigaben, Benutzer, Rechte, Platten und verschlüsselte Backups – eingerichtet über übersichtliche Menüs im Stil von <code>raspi-config</code>, ganz ohne Handarbeit an der <code>smb.conf</code>.</p>
 <pre><code>curl -fsSL https://hortl.de/install | sudo sh</code></pre>
-<small>Version 2.2 · Ein Befehl auf dem Server – danach <code>sudo hortl</code> starten. · Deutsch &amp; English · Freie Software (GPL-3.0) · <a href="https://hortl.de" style="color:#fff">hortl.de</a></small>
+<small>Version 2.2 · Ein Befehl auf dem Server – danach <code>sudo hortl</code> starten. · Deutsch &amp; English · Freie Software (GPL-3.0) · <a href="https://hortl.de" style="color:#fff">hortl.de</a> · <a href="https://github.com/hortl/hortl" style="color:#fff">GitHub</a></small>
 </div>
 
 <figure class="hortl-shot">
@@ -140,6 +140,14 @@ sudo sh get.sh</code></pre>
 curl -fsSL https://hortl.de/download/hortl-latest.tar.gz | tar -xz --strip-components=1
 sudo ./install.sh</code></pre>
 <p>Alle Versionen liegen unter <code>https://hortl.de/download/</code> als <code>hortl-v&lt;version&gt;.tar.gz</code>.</p>
+
+<h3>Quellcode auf GitHub</h3>
+<p>Der vollständige Quellcode mit allen Versionen liegt auf <a href="https://github.com/hortl/hortl" target="_blank" rel="noopener">github.com/hortl/hortl</a>. Wer mitentwickeln möchte:</p>
+<pre><code>sudo apt install -y git
+git clone https://github.com/hortl/hortl.git
+cd hortl
+sudo ./install.sh</code></pre>
+<p>Ein Update ist dann <code>git pull</code> gefolgt von <code>sudo ./install.sh</code>. Fehler und Wünsche gerne als <a href="https://github.com/hortl/hortl/issues" target="_blank" rel="noopener">Issue auf GitHub</a> oder per E-Mail an <a href="mailto:support@hortl.de">support@hortl.de</a>.</p>
 
 <h3>Installation prüfen</h3>
 <pre><code>hortl --version
@@ -462,6 +470,6 @@ Im Browser anmelden und den Zugriff erlauben. Den ausgegebenen Block zwischen <c
 <li>Bewahre die Schlüssel der Sicherungen getrennt vom Server auf.</li>
 </ul>
 </div>
-<p>Beim ersten Start muss dieser Hinweis bestätigt werden; nachlesen lässt er sich jederzeit unter <span class="hortl-menu">0 Über hortl</span>. Den vollständigen Lizenztext enthält die Datei <code>LICENSE</code> im Projekt.</p>
+<p>Beim ersten Start muss dieser Hinweis bestätigt werden; nachlesen lässt er sich jederzeit unter <span class="hortl-menu">0 Über hortl</span>. Den vollständigen Lizenztext enthält die Datei <a href="https://github.com/hortl/hortl/blob/main/LICENSE" target="_blank" rel="noopener"><code>LICENSE</code></a> im Projekt.</p>
 
 </div>
