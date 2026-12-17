@@ -1,8 +1,8 @@
 import unittest
 
-from smb_config.model import ALL_USERS, READ, WRITE, Config, Share
-from smb_config.render import render, render_share
-from smb_config.importer import parse_smbconf
+from filebox.model import ALL_USERS, READ, WRITE, Config, Share
+from filebox.render import render, render_share
+from filebox.importer import parse_smbconf
 
 
 def opts(lines):

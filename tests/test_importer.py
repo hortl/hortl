@@ -1,8 +1,8 @@
 import unittest
 
-from smb_config.importer import import_config, norm_principal, parse_smbconf, split_list
-from smb_config.model import ALL_USERS, READ, WRITE
-from smb_config.render import render
+from filebox.importer import import_config, norm_principal, parse_smbconf, split_list
+from filebox.model import ALL_USERS, READ, WRITE
+from filebox.render import render
 
 SAMPLE = """
 # Kommentar

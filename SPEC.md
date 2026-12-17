@@ -83,7 +83,7 @@ Benachrichtigung bei fehlgeschlagener Sicherung (E-Mail/ntfy), weitere Sicherung
 
 ### 3.0 Hilfe (ab v1.3)
 Jedes Menü zeigt im Kopf eine kurze Erklärung seiner Hauptfunktion. Jede Menüebene hat als letzten
-Eintrag `? Hilfe`; er öffnet einen scrollbaren Text (aus `smb_config/help.py`) mit allen Funktionen
+Eintrag `? Hilfe`; er öffnet einen scrollbaren Text (aus `filebox/help.py`) mit allen Funktionen
 des Menüs und ihrer Arbeitsweise und kehrt danach ins selbe Menü zurück. `?` ist in Namen von
 Shares, Benutzern, Gruppen, Sicherungen und Optionen nicht erlaubt und kann daher nicht
 kollidieren. Texte, die an whiptail gehen, werden entschärft: Die Zeichenfolge `\n` (z. B. in
@@ -313,7 +313,7 @@ filebox/
 ├── README.md
 ├── install.sh              # kopiert nach /opt/filebox, Link /usr/local/sbin/filebox
 ├── uninstall.sh
-├── smb_config/
+├── filebox/
 │   ├── __main__.py         # Einstieg, Root-/Abhängigkeitsprüfung
 │   ├── model.py            # Dataclasses Share/User/Group/Config + JSON laden/speichern
 │   ├── render.py           # Config → smb.conf-Text (rein, ohne Seiteneffekte)

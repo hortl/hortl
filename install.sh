@@ -121,9 +121,9 @@ if [ -d /etc/smb-config ] && [ ! -d /etc/filebox ]; then
 fi
 
 # --- Programm --------------------------------------------------------------
-rm -rf "$PREFIX/smb_config"
+rm -rf "$PREFIX/smb_config" "$PREFIX/filebox"   # smb_config = Programmordner bis 2.0.0
 mkdir -p "$PREFIX"
-cp -r "$SRC/smb_config" "$PREFIX/"
+cp -r "$SRC/filebox" "$PREFIX/"
 cp "$SRC/uninstall.sh" "$PREFIX/uninstall.sh"
 find "$PREFIX" -name "__pycache__" -type d -exec rm -rf {} +
 chmod -R u=rwX,go=rX "$PREFIX"
@@ -131,7 +131,7 @@ chmod 755 "$PREFIX/uninstall.sh"
 
 cat > "$BIN" <<EOF
 #!/bin/sh
-PYTHONPATH=$PREFIX exec python3 -m smb_config "\$@"
+PYTHONPATH=$PREFIX exec python3 -m filebox "\$@"
 EOF
 chmod 755 "$BIN"
 
@@ -142,7 +142,7 @@ if [ "$migrated" -eq 1 ]; then
 fi
 
 echo
-PYTHONPATH=$PREFIX python3 -m smb_config.banner || true
+PYTHONPATH=$PREFIX python3 -m filebox.banner || true
 echo
 echo "filebox ist installiert. Starten mit:"
 echo "    sudo filebox"

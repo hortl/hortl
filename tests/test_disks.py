@@ -5,12 +5,12 @@ import subprocess
 import tempfile
 import unittest
 
-from smb_config import disks as dk
-from smb_config.app import App
-from smb_config.apply import Paths
-from smb_config.menus import disks as dmenu
-from smb_config.menus import services
-from smb_config.model import BackupJob, Config, Share, User
+from filebox import disks as dk
+from filebox.app import App
+from filebox.apply import Paths
+from filebox.menus import disks as dmenu
+from filebox.menus import services
+from filebox.model import BackupJob, Config, Share, User
 from test_menus import RecordingSystem, ScriptedUI
 
 LSBLK = json.dumps({"blockdevices": [

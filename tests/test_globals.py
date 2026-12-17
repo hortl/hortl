@@ -3,17 +3,17 @@ import os
 import tempfile
 import unittest
 
-from smb_config import validate as v
-from smb_config.apply import Paths
-from smb_config.app import App
-from smb_config.banner import BANNER, banner, subtitle
-from smb_config.importer import import_config, parse_smbconf
-from smb_config.menus import settings
-from smb_config.menus.common import edit_options
-from smb_config.model import Config, Share
-from smb_config.net import home_networks, interface_names
-from smb_config.render import MACOS_OPTIONS, render
-from smb_config.system import _shorten_auth
+from filebox import validate as v
+from filebox.apply import Paths
+from filebox.app import App
+from filebox.banner import BANNER, banner, subtitle
+from filebox.importer import import_config, parse_smbconf
+from filebox.menus import settings
+from filebox.menus.common import edit_options
+from filebox.model import Config, Share
+from filebox.net import home_networks, interface_names
+from filebox.render import MACOS_OPTIONS, render
+from filebox.system import _shorten_auth
 
 from test_menus import RecordingSystem, ScriptedUI
 

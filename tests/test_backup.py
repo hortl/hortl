@@ -12,12 +12,12 @@ from datetime import datetime
 from types import SimpleNamespace
 from unittest import mock
 
-from smb_config import backup as bk
-from smb_config.__main__ import backup_cli
-from smb_config.app import App
-from smb_config.apply import Paths
-from smb_config.menus import databackup
-from smb_config.model import BackupJob, Config, Share
+from filebox import backup as bk
+from filebox.__main__ import backup_cli
+from filebox.app import App
+from filebox.apply import Paths
+from filebox.menus import databackup
+from filebox.model import BackupJob, Config, Share
 
 from test_menus import ScriptedUI
 

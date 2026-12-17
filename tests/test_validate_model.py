@@ -2,8 +2,8 @@ import os
 import tempfile
 import unittest
 
-from smb_config import validate as v
-from smb_config.model import READ, WRITE, Config, Group, Share, User
+from filebox import validate as v
+from filebox.model import READ, WRITE, Config, Group, Share, User
 
 
 class ValidateTest(unittest.TestCase):

@@ -2,12 +2,12 @@
 import pathlib
 import unittest
 
-from smb_config import help as HELP
-from smb_config.ui import HELP_TAG, UI, safe_text
+from filebox import help as HELP
+from filebox.ui import HELP_TAG, UI, safe_text
 
 TEXTS = {name: value for name, value in vars(HELP).items()
          if name.isupper() and isinstance(value, str)}
-SOURCE = pathlib.Path(__file__).resolve().parent.parent / "smb_config"
+SOURCE = pathlib.Path(__file__).resolve().parent.parent / "filebox"
 
 
 class HelpTextTest(unittest.TestCase):

@@ -40,7 +40,7 @@ fi
 mkdir "$TMP/src"
 tar -xzf "$TMP/filebox.tar.gz" -C "$TMP/src" --strip-components=1 --no-same-owner \
     || fail "Archiv konnte nicht entpackt werden."
-[ -f "$TMP/src/install.sh" ] && [ -d "$TMP/src/smb_config" ] \
+[ -f "$TMP/src/install.sh" ] && [ -d "$TMP/src/filebox" ] \
     || fail "Das Archiv enthält kein filebox."
 
 say "Installiere ..."

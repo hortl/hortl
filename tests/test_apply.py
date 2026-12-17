@@ -2,8 +2,8 @@ import os
 import tempfile
 import unittest
 
-from smb_config.apply import ApplyError, Paths, apply, list_snapshots, save_original
-from smb_config.model import READ, Config, Share, User
+from filebox.apply import ApplyError, Paths, apply, list_snapshots, save_original
+from filebox.model import READ, Config, Share, User
 
 
 class FakeSystem:
