@@ -97,7 +97,7 @@ class Globals:
     extra: dict = field(default_factory=dict)
 
 
-BACKUP_KINDS = ("usb", "cloud", "pcloud")  # "pcloud" = filebox 1.x
+BACKUP_KINDS = ("usb", "cloud", "pcloud")  # "pcloud" = Version 1.x
 
 
 @dataclass
@@ -109,7 +109,7 @@ class BackupJob:
     remote: str = ""                # cloud: Name der rclone-Verbindung
     disk_uuid: str = ""             # usb: UUID des Dateisystems (richtige Platte?)
     shares: list = field(default_factory=list)   # leer = alle Shares (auch künftige)
-    include_config: bool = True     # filebox-/Samba-Konfiguration mitsichern
+    include_config: bool = True     # kistl-/Samba-Konfiguration mitsichern
     time: str = "03:00"             # tägliche Startzeit
     enabled: bool = True
     keep_daily: int = 7
@@ -119,7 +119,7 @@ class BackupJob:
 
 
 def _migrate_job(job: "BackupJob") -> "BackupJob":
-    """filebox 1.x kannte nur "pcloud"; ab 2.0 heißt jede rclone-Sicherung "cloud"."""
+    """Version 1.x kannte nur "pcloud"; ab 2.0 heißt jede rclone-Sicherung "cloud"."""
     if job.kind == "pcloud":
         job.kind = "cloud"
     return job

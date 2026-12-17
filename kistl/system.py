@@ -111,7 +111,7 @@ class System:
             return
         directory = os.path.dirname(path) or "."
         os.makedirs(directory, mode=0o700, exist_ok=True)
-        tmp = path + ".filebox.tmp"
+        tmp = path + ".kistl.tmp"
         fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, mode)
         with os.fdopen(fd, "w", encoding="utf-8") as fh:
             fh.write(content)
@@ -168,12 +168,12 @@ class System:
         """Dauerhaftes Einhängen; nofail verhindert Startprobleme ohne Platte."""
         line = (f"UUID={uuid}  {target}  {fstype}  "
                 "defaults,nofail,x-systemd.device-timeout=10s  0  2\n")
-        self._run(["cp", "-a", "/etc/fstab", "/etc/fstab.filebox.bak"])
+        self._run(["cp", "-a", "/etc/fstab", "/etc/fstab.kistl.bak"])
         if self.dry_run:
             self.log.append(f"# /etc/fstab ergänzen: {line.strip()}")
             return
         with open("/etc/fstab", "a", encoding="utf-8") as fh:
-            fh.write(f"# filebox: Sicherungsplatte\n{line}")
+            fh.write(f"# kistl: Sicherungsplatte\n{line}")
         self._run(["systemctl", "daemon-reload"])
 
     # ---- Datenträger (Menü 8) ----------------------------------------------
@@ -191,8 +191,8 @@ class System:
             return ""
 
     def write_fstab(self, text: str) -> None:
-        """Alte Datei nach /etc/fstab.filebox.bak sichern, neue atomar schreiben."""
-        self._run(["cp", "-a", "/etc/fstab", "/etc/fstab.filebox.bak"])
+        """Alte Datei nach /etc/fstab.kistl.bak sichern, neue atomar schreiben."""
+        self._run(["cp", "-a", "/etc/fstab", "/etc/fstab.kistl.bak"])
         self.write_file("/etc/fstab", text, 0o644)
         self._run(["systemctl", "daemon-reload"])
 

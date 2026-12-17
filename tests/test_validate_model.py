@@ -2,8 +2,8 @@ import os
 import tempfile
 import unittest
 
-from filebox import validate as v
-from filebox.model import READ, WRITE, Config, Group, Share, User
+from kistl import validate as v
+from kistl.model import READ, WRITE, Config, Group, Share, User
 
 
 class ValidateTest(unittest.TestCase):

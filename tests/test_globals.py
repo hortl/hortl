@@ -3,17 +3,17 @@ import os
 import tempfile
 import unittest
 
-from filebox import validate as v
-from filebox.apply import Paths
-from filebox.app import App
-from filebox.banner import BANNER, banner, subtitle
-from filebox.importer import import_config, parse_smbconf
-from filebox.menus import settings
-from filebox.menus.common import edit_options
-from filebox.model import Config, Share
-from filebox.net import home_networks, interface_names
-from filebox.render import MACOS_OPTIONS, render
-from filebox.system import _shorten_auth
+from kistl import validate as v
+from kistl.apply import Paths
+from kistl.app import App
+from kistl.banner import BANNER, banner, subtitle
+from kistl.importer import import_config, parse_smbconf
+from kistl.menus import settings
+from kistl.menus.common import edit_options
+from kistl.model import Config, Share
+from kistl.net import home_networks, interface_names
+from kistl.render import MACOS_OPTIONS, render
+from kistl.system import _shorten_auth
 
 from test_menus import RecordingSystem, ScriptedUI
 

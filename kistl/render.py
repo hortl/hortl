@@ -5,9 +5,9 @@ from .model import SMBDATA, WRITE, Config, Share
 
 HEADER = """\
 # ---------------------------------------------------------------------------
-# Verwaltet von filebox - manuelle Änderungen werden überschrieben!
-# Konfiguration ändern:  sudo filebox
-# Eigene Zusatzoptionen: /etc/samba/filebox.local.conf
+# Verwaltet von kistl - manuelle Änderungen werden überschrieben!
+# Konfiguration ändern:  sudo kistl
+# Eigene Zusatzoptionen: /etc/samba/kistl.local.conf
 # ---------------------------------------------------------------------------
 """
 
@@ -42,7 +42,7 @@ def _yes(flag: bool) -> str:
 
 
 def global_options(cfg: Config) -> list:
-    """Von filebox gesetzte [global]-Optionen (ohne eigene Zusätze)."""
+    """Von kistl gesetzte [global]-Optionen (ohne eigene Zusätze)."""
     g = cfg.globals
     has_guest = any(s.guest for s in cfg.shares)
     opts = [("workgroup", g.workgroup)]

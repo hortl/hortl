@@ -16,7 +16,7 @@ KNOWN = ("paperless", "www-data", "nextcloud", "jellyfin", "plex", "emby", "immi
 
 
 def accounts(app) -> list:
-    """[(name, von filebox eingetragen?)] aller Nicht-Samba-Mitglieder von smbdata."""
+    """[(name, von kistl eingetragen?)] aller Nicht-Samba-Mitglieder von smbdata."""
     samba = {u.name for u in app.cfg.users}
     members = set(app.system.group_members(SMBDATA) or []) - samba
     names = sorted(set(app.cfg.service_accounts) | members)

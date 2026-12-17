@@ -1,4 +1,4 @@
-# filebox – Spezifikation (v1)
+# kistl – Spezifikation (v1)
 
 Terminal-Tool im Stil von `raspi-config`, mit dem sich Samba auf einem Raspberry Pi
 (Raspberry Pi OS / Debian) ohne Handarbeit in der `smb.conf` konfigurieren lässt:
@@ -17,13 +17,15 @@ Shares, Benutzer, Gruppen und Zugriffsrechte anlegen, ändern und löschen.
 | Anwenden | **sofort** nach jeder gespeicherten Änderung (prüfen → schreiben → reload) |
 | Sicherheit | SMB1 aus, Mindestprotokoll SMB2 |
 | Extras v1 | Gast-/öffentlicher Share, Windows-Sichtbarkeit über wsdd |
-| Projektort | `D:\Claude\filebox`, Installation auf dem Pi per `install.sh` |
+| Projektort | `D:\Claude\kistl`, Installation auf dem Pi per `install.sh` |
 
 **Seit v1.1:** erweiterte globale Einstellungen (siehe 3.5), u. a. Beschränkung auf das Heimnetz
 und Protokoll der Anmeldungen.
 
 **Seit v1.2:** automatische, verschlüsselte Datensicherung auf USB-Platte und nach pCloud (siehe 3.8).
 **Seit v2.0:** Cloud-Sicherung zu jedem rclone-Dienst (Job-Art `cloud`; Jobs `pcloud` aus 1.x werden beim Laden übernommen).
+**Seit v2.1:** Name `kistl` (vorher `filebox`, davor `smb-config`). `install.sh` zieht ältere
+Installationen um; die restic-Markierung der Stände bleibt `filebox`.
 
 **Später (v2+):** Papierkorb pro Share, CLI-Modus für die übrigen Funktionen, Time-Machine-Shares,
 Benachrichtigung bei fehlgeschlagener Sicherung (E-Mail/ntfy), weitere Sicherungsziele.
@@ -34,7 +36,7 @@ Benachrichtigung bei fehlgeschlagener Sicherung (E-Mail/ntfy), weitere Sicherung
 
 ```
 ┌──────────────┐   speichert   ┌──────────────────────────────┐
-│ whiptail-UI  │ ────────────▶ │ /etc/filebox/config.json  │  ← einzige Quelle der Wahrheit
+│ whiptail-UI  │ ────────────▶ │ /etc/kistl/config.json       │  ← einzige Quelle der Wahrheit
 └──────────────┘               └──────────────┬───────────────┘
                                               │ render
                                               ▼
@@ -44,20 +46,20 @@ Benachrichtigung bei fehlgeschlagener Sicherung (E-Mail/ntfy), weitere Sicherung
                      atomar nach /etc/samba/smb.conf ─▶ Ordnerrechte setzen ─▶ systemctl reload smbd
 ```
 
-- **Zustandsdatei** `/etc/filebox/config.json` (root, Modus 0600). Passwörter werden hier **nie** gespeichert.
+- **Zustandsdatei** `/etc/kistl/config.json` (root, Modus 0600). Passwörter werden hier **nie** gespeichert.
 - **Passwörter** liegen ausschließlich in Sambas eigener Datenbank (`passdb.tdb`) und werden über
   `smbpasswd -s -a` gesetzt (Eingabe per stdin, nie als Kommandozeilenargument).
 - **Eigene Zusätze**: Die erzeugte `smb.conf` bindet am Ende des `[global]`-Blocks
-  `/etc/samba/filebox.local.conf` ein (falls vorhanden). Dort sind manuelle Zusatzoptionen möglich,
+  `/etc/samba/kistl.local.conf` ein (falls vorhanden). Dort sind manuelle Zusatzoptionen möglich,
   ohne dass das Tool sie überschreibt.
-- **Kopfzeile** der erzeugten Datei: `# Verwaltet von filebox – manuelle Änderungen werden überschrieben`.
+- **Kopfzeile** der erzeugten Datei: `# Verwaltet von kistl – manuelle Änderungen werden überschrieben`.
 
 ### Anwenden (Apply-Pipeline)
 
 1. `config.json` → `smb.conf` rendern (reine Funktion, testbar).
 2. In temporäre Datei schreiben, mit `testparm -s <tmp>` prüfen.
    Bei einem Fehler wird nichts übernommen, die Meldung erscheint im Dialog, und `config.json` wird auf den letzten gültigen Stand zurückgesetzt.
-3. Alte `smb.conf` nach `/var/backups/filebox/smb.conf.<JJJJMMTT-HHMMSS>` sichern (die letzten 10 bleiben).
+3. Alte `smb.conf` nach `/var/backups/kistl/smb.conf.<JJJJMMTT-HHMMSS>` sichern (die letzten 10 bleiben).
 4. Atomar ersetzen (`os.replace`).
 5. Share-Ordner anlegen und Rechte setzen (siehe 4.3).
 6. `systemctl reload smbd` (bzw. `start`, falls der Dienst nicht läuft). `reload` statt `restart`,
@@ -68,7 +70,7 @@ Benachrichtigung bei fehlgeschlagener Sicherung (E-Mail/ntfy), weitere Sicherung
 ## 3. Menüstruktur
 
 ```
-┌──────────────── filebox ────────────────┐
+┌──────────────── kistl ────────────────┐
 │ 1 Shares       Anlegen / Ändern / Löschen   │
 │ 2 Benutzer     Anlegen / Passwort / Löschen │
 │ 3 Gruppen      Anlegen / Mitglieder / Löschen│
@@ -83,7 +85,7 @@ Benachrichtigung bei fehlgeschlagener Sicherung (E-Mail/ntfy), weitere Sicherung
 
 ### 3.0 Hilfe (ab v1.3)
 Jedes Menü zeigt im Kopf eine kurze Erklärung seiner Hauptfunktion. Jede Menüebene hat als letzten
-Eintrag `? Hilfe`; er öffnet einen scrollbaren Text (aus `filebox/help.py`) mit allen Funktionen
+Eintrag `? Hilfe`; er öffnet einen scrollbaren Text (aus `kistl/help.py`) mit allen Funktionen
 des Menüs und ihrer Arbeitsweise und kehrt danach ins selbe Menü zurück. `?` ist in Namen von
 Shares, Benutzern, Gruppen, Sicherungen und Optionen nicht erlaubt und kann daher nicht
 kollidieren. Texte, die an whiptail gehen, werden entschärft: Die Zeichenfolge `\n` (z. B. in
@@ -170,27 +172,27 @@ Die systemd-Timer der Datensicherung werden danach angeglichen.
 
 | Ziel | Repository | Hinweise |
 |---|---|---|
-| USB-Platte | `<mountpunkt>/filebox-backup` | Auswahl aus eingehängten Platten; UUID wird gemerkt. Läuft nur, wenn genau diese Platte eingehängt ist; **nie auf die SD-Karte**. Optional `/etc/fstab`-Eintrag mit `nofail`. |
-| Cloud | `rclone:<remote>:<ordner>` | Jeder rclone-Dienst. Geführt: Google Drive/Dropbox/pCloud (Token von `rclone authorize "<typ>"` am PC, JSON oder Base64; pCloud mit Region), WebDAV/Nextcloud und SFTP (Formular, Passwort per `rclone obscure -` über stdin). Alle anderen: Abschnitt aus `rclone config show` einfügen oder `rclone config` interaktiv. Verbindungen in `/etc/filebox/rclone.conf` (0600). |
+| USB-Platte | `<mountpunkt>/kistl-backup` | Auswahl aus eingehängten Platten; UUID wird gemerkt. Läuft nur, wenn genau diese Platte eingehängt ist; **nie auf die SD-Karte**. Optional `/etc/fstab`-Eintrag mit `nofail`. |
+| Cloud | `rclone:<remote>:<ordner>` | Jeder rclone-Dienst. Geführt: Google Drive/Dropbox/pCloud (Token von `rclone authorize "<typ>"` am PC, JSON oder Base64; pCloud mit Region), WebDAV/Nextcloud und SFTP (Formular, Passwort per `rclone obscure -` über stdin). Alle anderen: Abschnitt aus `rclone config show` einfügen oder `rclone config` interaktiv. Verbindungen in `/etc/kistl/rclone.conf` (0600). |
 
 - **Verschlüsselung:** restic verschlüsselt jedes Repository (AES-256). Schlüssel: zufällig erzeugt,
-  `/etc/filebox/backup/<job>.key` (0600). Er wird nach dem Einrichten angezeigt und kann jederzeit unter
+  `/etc/kistl/backup/<job>.key` (0600). Er wird nach dem Einrichten angezeigt und kann jederzeit unter
   *Schlüssel* angesehen werden. Ohne Schlüssel gibt es keine Wiederherstellung. Existiert am Ziel schon ein
   Repository, wird es mit passendem Schlüssel weiterverwendet (Abfrage des alten Schlüssels).
-- **Umfang:** alle Shares (auch künftige) oder Auswahl; optional die Konfiguration (`/etc/filebox`, `/etc/samba`,
+- **Umfang:** alle Shares (auch künftige) oder Auswahl; optional die Konfiguration (`/etc/kistl`, `/etc/samba`,
   `/var/lib/samba/private`). Ausgenommen: `.recycle`, `.DS_Store`, `Thumbs.db`, `._*`, Wiederherstellungs-Arbeitsordner.
-- **Zeitplan:** systemd-Timer `filebox-backup-<job>.timer` (täglich HH:MM, `Persistent=true`, also nachholen,
-  wenn der Pi aus war) startet `filebox-backup@<job>.service`, das `filebox backup run <job>` ausführt
+- **Zeitplan:** systemd-Timer `kistl-backup-<job>.timer` (täglich HH:MM, `Persistent=true`, also nachholen,
+  wenn der Pi aus war) startet `kistl-backup@<job>.service`, das `kistl backup run <job>` ausführt
   (niedrige CPU-/IO-Priorität).
 - **Ablauf eines Laufs:** Prüfungen (Programme, Schlüssel, richtige USB-Platte) → `restic backup` →
   `restic forget` nach Aufbewahrung (Standard 7 Tage / 4 Wochen / 12 Monate), sonntags mit `--prune` →
-  am 1. des Monats `restic check`. Ergebnis in `/var/lib/filebox/backup-<job>.json`, Ausgabe im Journal.
+  am 1. des Monats `restic check`. Ergebnis in `/var/lib/kistl/backup-<job>.json`, Ausgabe im Journal.
 - **Upload-Limit** für Cloud-Sicherungen (`--limit-upload`, KB/s).
 - **Status/Log/Jetzt sichern** im Menü; fehlgeschlagene Sicherungen werden im Hauptmenü angezeigt.
 - **Wiederherstellen:** Stand → Share → optional Unterordner/Datei. Ziel ist immer ein neuer Ordner
   `Wiederhergestellt_<datum>` im selben Share (nichts wird überschrieben); Rechte werden gesetzt.
 - **Löschen** einer Sicherung entfernt nur Job und Timer; Daten und Schlüssel bleiben erhalten.
-- **CLI:** `filebox backup run <job>`, `filebox backup status`.
+- **CLI:** `kistl backup run <job>`, `kistl backup status`.
 
 ### 3.9 Datenträger (ab v1.4)
 Erkennung über `lsblk -J -b`. Die Platte mit `/`, `/boot`, `/boot/firmware` oder Swap gilt als
@@ -200,7 +202,7 @@ Erkennung über `lsblk -J -b`. Die Platte mit `/`, `/boot`, `/boot/firmware` ode
 - **Einbinden:** nur Partitionen mit bekanntem Dateisystem (ext2-4, xfs, btrfs, exfat, vfat, ntfs),
   die nicht eingehängt sind. Ordner unter `/mnt/`, `/media/` oder `/srv/` (Vorschlag `/mnt/<label>`).
   Eintrag per UUID in `/etc/fstab` mit `defaults,nofail,x-systemd.device-timeout=10s`, vorher Kopie
-  nach `/etc/fstab.filebox.bak`, Kommentarzeile `# filebox: …`. Fremde Dateisysteme erhalten
+  nach `/etc/fstab.kistl.bak`, Kommentarzeile `# kistl: …`. Fremde Dateisysteme erhalten
   `uid=0,gid=<smbdata>,umask=0007` (vfat zusätzlich `quiet`); NTFS über `ntfs3`, sonst `ntfs-3g`
   (Installation wird angeboten). Schlägt `mount` fehl, wird die alte fstab zurückgeschrieben.
   Anschließend wird angeboten, einen Share als Unterordner anzulegen.
@@ -208,7 +210,7 @@ Erkennung über `lsblk -J -b`. Die Platte mit `/`, `/boot`, `/boot/firmware` ode
   Bestätigung durch Eintippen des Gerätenamens. `wipefs -a`, `sfdisk` (GPT, eine Partition),
   `mkfs.*`, danach Einbinden.
 - **Aushängen:** *Sicher entfernen* (`umount`, fstab bleibt) oder *dauerhaft* (zusätzlich fstab-Eintrag
-  entfernen). Einträge mit filebox-Kommentar, deren Platte fehlt, können entfernt werden. Bei
+  entfernen). Einträge mit kistl-Kommentar, deren Platte fehlt, können entfernt werden. Bei
   „busy“ wird angeboten, smbd kurz anzuhalten. Warnung, wenn Shares/Sicherungen betroffen sind.
 - **Belegung:** `du -sb` pro Share plus freier Platz.
 - **Warnung:** Ist ein Dateisystem mit Shares ≥ 90 % belegt, zeigen Hauptmenü und Menü 8
@@ -239,7 +241,7 @@ Erkennung über `lsblk -J -b`. Die Platte mit `/`, `/boot`, `/boot/firmware` ode
    log file = /var/log/samba/log.%m
    max log size = 1000
    logging = file
-   include = /etc/samba/filebox.local.conf   # nur falls Datei existiert
+   include = /etc/samba/kistl.local.conf   # nur falls Datei existiert
 ```
 
 ### 4.2 Shares
@@ -288,7 +290,7 @@ Samba kann nie mehr erlauben als Linux. Damit das Rechte-Modell **nur** in Samba
    - Shares (außer `[homes]`, `[printers]`, `[print$]`) übernimmt das Tool mit Pfad, Kommentar, `read only`, `guest ok`,
      `valid users`, `read list`, `write list`. Unbekannte Optionen bleiben als „Zusatzoptionen“ des Shares erhalten.
    - Samba-Benutzer (`pdbedit -L`) übernimmt das Tool als *vorhandene* Benutzer (werden nie per `userdel` gelöscht).
-   - Die Original-`smb.conf` wird unter `/var/backups/filebox/smb.conf.original` gesichert.
+   - Die Original-`smb.conf` wird unter `/var/backups/kistl/smb.conf.original` gesichert.
    - Eine Zusammenfassung erscheint („3 Shares, 2 Benutzer übernommen“), dann folgt eine Bestätigung vor dem ersten Schreiben.
 
 ---
@@ -308,12 +310,12 @@ Samba kann nie mehr erlauben als Linux. Damit das Rechte-Modell **nur** in Samba
 ## 7. Projektstruktur
 
 ```
-filebox/
+kistl/
 ├── SPEC.md
 ├── README.md
-├── install.sh              # kopiert nach /opt/filebox, Link /usr/local/sbin/filebox
+├── install.sh              # kopiert nach /opt/kistl, Link /usr/local/sbin/kistl
 ├── uninstall.sh
-├── filebox/
+├── kistl/
 │   ├── __main__.py         # Einstieg, Root-/Abhängigkeitsprüfung
 │   ├── model.py            # Dataclasses Share/User/Group/Config + JSON laden/speichern
 │   ├── render.py           # Config → smb.conf-Text (rein, ohne Seiteneffekte)

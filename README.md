@@ -1,20 +1,21 @@
-# filebox
+# kistl
 
 Samba auf dem Raspberry Pi im Stil von `raspi-config` einrichten: Shares, Benutzer,
 Gruppen und Zugriffsrechte über Menüs anlegen, ändern und löschen. Die `smb.conf`
 wird automatisch erzeugt, geprüft, gesichert und Samba neu geladen.
 
-Befehl auf dem Pi: `sudo filebox`. Details zum Aufbau: [SPEC.md](SPEC.md)
+Befehl auf dem Pi: `sudo kistl`. Details zum Aufbau: [SPEC.md](SPEC.md)
 
-Bis Version 1.4.0 hieß das Programm `smb-config`. `install.sh` erkennt eine solche Installation
-und zieht Einstellungen, Schlüssel und Sicherungs-Timer nach Rückfrage auf `filebox` um.
+Frühere Namen: `smb-config` (bis 1.4.0) und `filebox` (bis 2.0.1). `install.sh` erkennt eine
+solche Installation und zieht Einstellungen, Schlüssel, Sicherungs-Timer und fstab-Einträge nach
+Rückfrage auf `kistl` um.
 
 ## Installation
 
 **One-Click** (auf dem Pi, braucht nur `curl`):
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/GITHUB-NAME/filebox/main/get.sh | sudo sh
+curl -fsSL https://raw.githubusercontent.com/GITHUB-NAME/kistl/main/get.sh | sudo sh
 ```
 
 `get.sh` lädt den aktuellen Stand als Archiv, ruft `install.sh` auf und räumt danach auf.
@@ -23,22 +24,22 @@ Ein Update ist derselbe Befehl. Optionen:
 | Aufruf | Wirkung |
 |---|---|
 | `... \| sudo sh -s -- --yes` | ohne Rückfragen, fehlende Pakete werden installiert |
-| `... \| sudo FILEBOX_REF=v2.0.0 sh` | bestimmte Version (Tag oder Branch) |
-| `FILEBOX_REPO=name/filebox` | anderes GitHub-Repository (Fork) |
-| `FILEBOX_URL=https://.../filebox.tar.gz` | Archiv von einer eigenen Adresse |
+| `... \| sudo KISTL_REF=v2.1.0 sh` | bestimmte Version (Tag oder Branch) |
+| `KISTL_REPO=name/kistl` | anderes GitHub-Repository (Fork) |
+| `KISTL_URL=https://.../kistl.tar.gz` | Archiv von einer eigenen Adresse |
 
 **Mit git:**
 
 ```sh
-git clone https://github.com/GITHUB-NAME/filebox.git
-cd filebox
+git clone https://github.com/GITHUB-NAME/kistl.git
+cd kistl
 sudo ./install.sh          # --yes: ohne Rückfragen
 ```
 
 `install.sh` installiert bei Bedarf (nach Rückfrage) `samba`, `whiptail` und `wsdd`.
 
 Die vollständige Benutzer-Dokumentation (HTML, z. B. für WordPress) liegt in
-[docs/filebox-dokumentation.html](docs/filebox-dokumentation.html).
+[docs/kistl-dokumentation.html](docs/kistl-dokumentation.html).
 
 ### Entwicklung: Updates vom Windows-PC per Git über SSH
 
@@ -54,15 +55,15 @@ Danach bringt jedes Update den zuletzt **committeten** Stand auf den Pi und inst
 powershell -ExecutionPolicy Bypass -File .\deploy.ps1
 ```
 
-Auf dem Pi liegt das Repository in `~/filebox`; `git push` aktualisiert die Dateien dort
+Auf dem Pi liegt das Repository in `~/kistl`; `git push` aktualisiert die Dateien dort
 direkt (`receive.denyCurrentBranch updateInstead`).
 
 ## Benutzung
 
 ```sh
-sudo filebox            # normal
-filebox --dry-run       # Probelauf: ändert nichts, zeigt die Befehle am Ende an
-sudo filebox apply      # smb.conf und Sicherungs-Timer ohne Menü neu erzeugen
+sudo kistl            # normal
+kistl --dry-run       # Probelauf: ändert nichts, zeigt die Befehle am Ende an
+sudo kistl apply      # smb.conf und Sicherungs-Timer ohne Menü neu erzeugen
 ```
 
 Typischer Ablauf:
@@ -100,7 +101,7 @@ Automatische, **verschlüsselte** Sicherung der Shares mit [restic](https://rest
   Die Sicherung läuft nur, wenn genau diese Platte eingehängt ist.
 - **Cloud** (seit 2.0 jeder Dienst, den [rclone](https://rclone.org) kennt): `+` → *Cloud-Speicher*.
   - Google Drive, Dropbox, pCloud: am Windows-PC [rclone](https://rclone.org/downloads/) entpacken,
-    `.\rclone.exe authorize "drive"` (bzw. `dropbox`, `pcloud`) ausführen, Block in filebox einfügen.
+    `.\rclone.exe authorize "drive"` (bzw. `dropbox`, `pcloud`) ausführen, Block in kistl einfügen.
   - Nextcloud/ownCloud/WebDAV und SFTP (NAS, Hetzner Storage Box): Adresse, Benutzer, Passwort.
   - OneDrive und alle weiteren (S3, Backblaze B2, MEGA, Box, …): am PC mit `rclone config` einrichten
     und die Ausgabe von `rclone config show <name>` einfügen – oder den rclone-Assistenten auf dem
@@ -118,9 +119,9 @@ Wiederherstellen legt immer einen neuen Ordner `Wiederhergestellt_<datum>` im Sh
 Auf der Kommandozeile:
 
 ```sh
-sudo filebox backup status
-sudo filebox backup run usb
-journalctl -u filebox-backup@usb      # Log
+sudo kistl backup status
+sudo kistl backup run usb
+journalctl -u kistl-backup@usb      # Log
 ```
 
 ### Datenträger (Menü 8)
@@ -143,14 +144,14 @@ Linux-Konto in die Gruppe `smbdata` aufgenommen wird. Für Docker-Container zeig
 
 | Datei | Zweck |
 |---|---|
-| `/etc/filebox/config.json` | Konfiguration von filebox (Quelle der Wahrheit) |
+| `/etc/kistl/config.json` | Konfiguration von kistl (Quelle der Wahrheit) |
 | `/etc/samba/smb.conf` | wird erzeugt – nicht von Hand bearbeiten |
-| `/etc/samba/filebox.local.conf` | eigene Zusatzoptionen für `[global]` (optional, wird eingebunden) |
-| `/var/backups/filebox/` | Sicherungen der Konfiguration (letzte 10) + `smb.conf.original` |
-| `/etc/filebox/backup/<job>.key` | Schlüssel der Datensicherung – **zusätzlich extern aufbewahren!** |
-| `/etc/filebox/rclone.conf` | Cloud-Verbindungen (rclone) |
-| `/var/lib/filebox/backup-<job>.json` | Ergebnis des letzten Sicherungslaufs |
-| `/etc/fstab.filebox.bak` | Stand der fstab vor der letzten Änderung durch Menü 8 |
+| `/etc/samba/kistl.local.conf` | eigene Zusatzoptionen für `[global]` (optional, wird eingebunden) |
+| `/var/backups/kistl/` | Sicherungen der Konfiguration (letzte 10) + `smb.conf.original` |
+| `/etc/kistl/backup/<job>.key` | Schlüssel der Datensicherung – **zusätzlich extern aufbewahren!** |
+| `/etc/kistl/rclone.conf` | Cloud-Verbindungen (rclone) |
+| `/var/lib/kistl/backup-<job>.json` | Ergebnis des letzten Sicherungslaufs |
+| `/etc/fstab.kistl.bak` | Stand der fstab vor der letzten Änderung durch Menü 8 |
 
 ## Rechte-Modell
 
@@ -170,7 +171,7 @@ python -m unittest discover -s tests -v
 ## Deinstallation
 
 ```sh
-sudo /opt/filebox/uninstall.sh
+sudo /opt/kistl/uninstall.sh
 ```
 
 Samba läuft mit der zuletzt erzeugten `smb.conf` weiter; Benutzer, Shares und

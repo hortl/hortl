@@ -14,12 +14,12 @@ KEEP_SNAPSHOTS = 10
 
 @dataclass
 class Paths:
-    config_json: str = "/etc/filebox/config.json"
+    config_json: str = "/etc/kistl/config.json"
     smb_conf: str = "/etc/samba/smb.conf"            # Ziel der erzeugten Datei
     smb_conf_source: str = "/etc/samba/smb.conf"     # Quelle für den Import
-    local_include: str = "/etc/samba/filebox.local.conf"
-    backup_dir: str = "/var/backups/filebox"
-    lock_file: str = "/run/lock/filebox.lock"
+    local_include: str = "/etc/samba/kistl.local.conf"
+    backup_dir: str = "/var/backups/kistl"
+    lock_file: str = "/run/lock/kistl.lock"
 
     @classmethod
     def for_dry_run(cls, base: str) -> "Paths":
@@ -28,7 +28,7 @@ class Paths:
             config_json=os.path.join(base, "config.json"),
             smb_conf=os.path.join(base, "smb.conf"),
             backup_dir=os.path.join(base, "backups"),
-            lock_file=os.path.join(base, "filebox.lock"),
+            lock_file=os.path.join(base, "kistl.lock"),
         )
 
     @property
@@ -81,7 +81,7 @@ def apply(cfg: Config, paths: Paths, system, restart_nmbd: bool = False,
     text = render(cfg, include)
 
     os.makedirs(os.path.dirname(paths.smb_conf) or ".", exist_ok=True)
-    tmp = paths.smb_conf + ".filebox.new"
+    tmp = paths.smb_conf + ".kistl.new"
     with open(tmp, "w", encoding="utf-8") as fh:
         fh.write(text)
 
