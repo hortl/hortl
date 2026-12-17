@@ -29,6 +29,9 @@ done
 
 PREFIX=${HORTL_PREFIX:-/opt/hortl}
 BIN=${HORTL_BIN:-/usr/local/sbin/hortl}
+# /usr/local/sbin steht unter Debian nur im Suchpfad von root. Damit
+# "hortl --dry-run" auch ohne sudo funktioniert, zusätzlich ein Verweis hier:
+LINK=${HORTL_LINK:-/usr/local/bin/hortl}
 SRC=$(cd "$(dirname "$0")" && pwd)
 
 if [ "$(id -u)" -ne 0 ]; then
@@ -162,6 +165,10 @@ cat > "$BIN" <<EOF
 PYTHONPATH=$PREFIX exec python3 -m hortl "\$@"
 EOF
 chmod 755 "$BIN"
+if [ -n "$LINK" ] && [ "$LINK" != "$BIN" ]; then
+    mkdir -p "$(dirname "$LINK")"
+    ln -sf "$BIN" "$LINK"
+fi
 
 if [ "$migrated" -eq 1 ]; then
     echo

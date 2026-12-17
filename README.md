@@ -28,7 +28,7 @@ An update is the same command. Options:
 | Call | Effect |
 |---|---|
 | `... \| sudo sh -s -- --yes` | no questions, missing packages are installed |
-| `... \| sudo HORTL_REF=v2.2.0 sh` | specific version (tag or branch) |
+| `... \| sudo HORTL_REF=v2.2.1 sh` | specific version (tag or branch) |
 | `HORTL_REPO=name/hortl` | different GitHub repository (fork) |
 | `HORTL_URL=https://.../hortl.tar.gz` | archive from your own address |
 

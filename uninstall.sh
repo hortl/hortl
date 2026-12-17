@@ -29,6 +29,7 @@ rm -f /etc/systemd/system/hortl-backup@.service
 systemctl daemon-reload || true
 
 rm -f /usr/local/sbin/hortl
+if [ -L /usr/local/bin/hortl ]; then rm -f /usr/local/bin/hortl; fi
 rm -rf /opt/hortl
 
 t "hortl wurde entfernt." "hortl has been removed."
