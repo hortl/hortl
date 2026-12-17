@@ -1,8 +1,8 @@
 import unittest
 
-from kistl.importer import import_config, norm_principal, parse_smbconf, split_list
-from kistl.model import ALL_USERS, READ, WRITE
-from kistl.render import render
+from filebox.importer import import_config, norm_principal, parse_smbconf, split_list
+from filebox.model import ALL_USERS, READ, WRITE
+from filebox.render import render
 
 SAMPLE = """
 # Kommentar

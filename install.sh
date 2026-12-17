@@ -1,12 +1,12 @@
 #!/bin/sh
-# Installiert kistl nach /opt/kistl und legt den Befehl
-# /usr/local/sbin/kistl an.
+# Installiert filebox nach /opt/filebox und legt den Befehl
+# /usr/local/sbin/filebox an.
 #   sudo ./install.sh          fragt vor jeder Paketinstallation nach
 #   sudo ./install.sh --yes    beantwortet alle Fragen mit "ja"
 # Auch per get.sh (One-Click) aufrufbar; Fragen kommen dann vom Terminal.
 set -e
 
-ASSUME_YES=${KISTL_YES:-0}
+ASSUME_YES=${FILEBOX_YES:-0}
 for arg in "$@"; do
     case "$arg" in
         -y|--yes) ASSUME_YES=1 ;;
@@ -17,8 +17,8 @@ for arg in "$@"; do
     esac
 done
 
-PREFIX=${KISTL_PREFIX:-/opt/kistl}
-BIN=${KISTL_BIN:-/usr/local/sbin/kistl}
+PREFIX=${FILEBOX_PREFIX:-/opt/filebox}
+BIN=${FILEBOX_BIN:-/usr/local/sbin/filebox}
 SRC=$(cd "$(dirname "$0")" && pwd)
 
 if [ "$(id -u)" -ne 0 ]; then
@@ -48,7 +48,7 @@ ask() {  # ask "Frage" -> 0 = ja (Standard), 1 = nein
 }
 
 if ! command -v apt-get >/dev/null 2>&1; then
-    echo "kistl braucht ein Debian-basiertes System (Raspberry Pi OS, Debian, Ubuntu)."
+    echo "filebox braucht ein Debian-basiertes System (Raspberry Pi OS, Debian, Ubuntu)."
     exit 1
 fi
 
@@ -67,7 +67,7 @@ if [ -n "$missing" ]; then
         apt-get update
         DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends $missing
     else
-        echo "Abgebrochen - kistl braucht diese Pakete."
+        echo "Abgebrochen - filebox braucht diese Pakete."
         exit 1
     fi
 fi
@@ -84,49 +84,46 @@ if ! installed wsdd2 && ! installed wsdd-server && ! installed wsdd; then
             fi
         done
     else
-        echo "Übersprungen - später über 'kistl' -> '5 Windows' möglich."
+        echo "Übersprungen - später über 'filebox' -> '5 Windows' möglich."
     fi
 fi
 
-# --- Umzug einer älteren Installation ----------------------------------------
-# Frühere Namen: "smb-config" (bis 1.4.0) und "filebox" (bis 2.0.1).
+# --- Umzug einer älteren Installation (Name bis 1.4.0: smb-config) ---------
 migrated=0
-for old in filebox smb-config; do
-    [ -d "/etc/$old" ] && [ ! -d /etc/kistl ] || continue
+if [ -d /etc/smb-config ] && [ ! -d /etc/filebox ]; then
     echo
-    echo "Gefunden: ältere Installation unter dem Namen '$old'."
-    echo "Einstellungen, Sicherungsschlüssel und frühere Stände ziehen nach /etc/kistl,"
-    echo "/var/backups/kistl und /var/lib/kistl um. Der Befehl heißt danach 'kistl'."
+    echo "Gefunden: ältere Installation unter dem Namen 'smb-config'."
+    echo "Einstellungen, Sicherungsschlüssel und frühere Stände ziehen nach /etc/filebox,"
+    echo "/var/backups/filebox und /var/lib/filebox um. Der Befehl heißt danach 'filebox'."
     if ! ask "Jetzt umziehen?"; then
         echo "Abgebrochen - nichts wurde verändert."
         exit 1
     fi
-    for timer in /etc/systemd/system/"$old"-backup-*.timer; do
+    for timer in /etc/systemd/system/smb-config-backup-*.timer; do
         [ -e "$timer" ] || continue
         systemctl disable --now "$(basename "$timer")" || true
         rm -f "$timer"
     done
-    rm -f "/etc/systemd/system/$old-backup@.service"
+    rm -f /etc/systemd/system/smb-config-backup@.service
     systemctl daemon-reload || true
-    mv "/etc/$old" /etc/kistl
-    if [ -d "/var/backups/$old" ]; then mv "/var/backups/$old" /var/backups/kistl; fi
-    if [ -d "/var/lib/$old" ]; then mv "/var/lib/$old" /var/lib/kistl; fi
-    if [ -f "/etc/samba/$old.local.conf" ]; then
-        mv "/etc/samba/$old.local.conf" /etc/samba/kistl.local.conf
+    mv /etc/smb-config /etc/filebox
+    [ -d /var/backups/smb-config ] && mv /var/backups/smb-config /var/backups/filebox
+    [ -d /var/lib/smb-config ] && mv /var/lib/smb-config /var/lib/filebox
+    [ -f /etc/samba/smb-config.local.conf ] && \
+        mv /etc/samba/smb-config.local.conf /etc/samba/filebox.local.conf
+    if grep -q '^# smb-config:' /etc/fstab 2>/dev/null; then
+        cp -a /etc/fstab /etc/fstab.filebox.bak
+        sed -i 's/^# smb-config:/# filebox:/' /etc/fstab
     fi
-    if grep -q "^# $old:" /etc/fstab 2>/dev/null; then
-        cp -a /etc/fstab /etc/fstab.kistl.bak
-        sed -i "s/^# $old:/# kistl:/" /etc/fstab
-    fi
-    rm -f "/usr/local/sbin/$old"
-    rm -rf "/opt/$old"
+    rm -f /usr/local/sbin/smb-config
+    rm -rf /opt/smb-config
     migrated=1
-done
+fi
 
 # --- Programm --------------------------------------------------------------
-rm -rf "$PREFIX/kistl"
+rm -rf "$PREFIX/smb_config" "$PREFIX/filebox"   # smb_config = Programmordner bis 2.0.0
 mkdir -p "$PREFIX"
-cp -r "$SRC/kistl" "$PREFIX/"
+cp -r "$SRC/filebox" "$PREFIX/"
 cp "$SRC/uninstall.sh" "$PREFIX/uninstall.sh"
 find "$PREFIX" -name "__pycache__" -type d -exec rm -rf {} +
 chmod -R u=rwX,go=rX "$PREFIX"
@@ -134,20 +131,20 @@ chmod 755 "$PREFIX/uninstall.sh"
 
 cat > "$BIN" <<EOF
 #!/bin/sh
-PYTHONPATH=$PREFIX exec python3 -m kistl "\$@"
+PYTHONPATH=$PREFIX exec python3 -m filebox "\$@"
 EOF
 chmod 755 "$BIN"
 
 if [ "$migrated" -eq 1 ]; then
     echo
     echo "Erzeuge smb.conf und Sicherungs-Timer unter dem neuen Namen ..."
-    "$BIN" apply || echo "Bitte 'sudo kistl' starten und die Meldung prüfen."
+    "$BIN" apply || echo "Bitte 'sudo filebox' starten und die Meldung prüfen."
 fi
 
 echo
-PYTHONPATH=$PREFIX python3 -m kistl.banner || true
+PYTHONPATH=$PREFIX python3 -m filebox.banner || true
 echo
-echo "kistl ist installiert. Starten mit:"
-echo "    sudo kistl"
+echo "filebox ist installiert. Starten mit:"
+echo "    sudo filebox"
 echo "Probelauf ohne Änderungen:"
-echo "    kistl --dry-run"
+echo "    filebox --dry-run"

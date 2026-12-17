@@ -149,7 +149,7 @@ def mount_volume(app, vol: dict) -> str | None:
                     "auch nach jedem Neustart. Fehlt die Platte einmal, startet\n"
                     "der Pi trotzdem normal (Option nofail).\n\n"
                     f"Neue Zeile in /etc/fstab:\n{line}\n\n"
-                    "(Sicherung der alten Datei: /etc/fstab.kistl.bak)",
+                    "(Sicherung der alten Datei: /etc/fstab.filebox.bak)",
                     title="Einbinden"):
         return None
 
@@ -186,7 +186,7 @@ def mount_menu(app) -> None:
         if on_system:
             ui.msgbox("Auf der Systemplatte gibt es eine Partition ohne Dateisystem:\n"
                       f"  {', '.join(on_system)}\n\n"
-                      "Die Systemplatte formatiert kistl aus Sicherheitsgründen nie selbst.\n"
+                      "Die Systemplatte formatiert filebox aus Sicherheitsgründen nie selbst.\n"
                       "Einmalig im Terminal (prüfe den Namen genau!):\n"
                       f"  sudo mkfs.ext4 -m 0 -L daten {on_system[0]}\n\n"
                       "Danach hier 'Einbinden' wählen.", title="Einbinden")
@@ -318,7 +318,7 @@ def unmount_menu(app) -> None:
     vols = [v for v in volumes(app) if dk.state(v) == "mounted"]
     fstab = system.read_fstab()
     mounted = {v["mountpoint"] for v in vols}
-    # Einträge aus kistl, deren Platte gerade fehlt
+    # Einträge aus filebox, deren Platte gerade fehlt
     orphans = []
     lines = fstab.splitlines()
     for i, line in enumerate(lines[1:], 1):

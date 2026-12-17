@@ -19,7 +19,7 @@ FORMAT_FS = {
     "exfat": ("Platte auch direkt am Windows/Mac lesbar", "mkfs.exfat", "exfatprogs"),
 }
 MOUNT_BASES = ("/mnt/", "/media/", "/srv/")
-FSTAB_MARK = "# kistl:"   # ältere Einträge ("# filebox:") zieht install.sh um
+FSTAB_MARK = "# filebox:"
 WARN_PERCENT = 90                               # ab hier "wenig Platz"
 LABEL_RE = re.compile(r"^[A-Za-z0-9_-]{1,11}$")  # passt für ext4 (16) und exFAT (11)
 
@@ -192,7 +192,7 @@ def fstab_add(text: str, line: str, note: str) -> str:
 
 
 def fstab_remove(text: str, target: str) -> tuple:
-    """Entfernt die Zeile(n) für `target` samt vorangehendem kistl-Kommentar.
+    """Entfernt die Zeile(n) für `target` samt vorangehendem filebox-Kommentar.
     Liefert (neuer Text, Anzahl entfernter Einträge)."""
     out, removed = [], 0
     for line in text.splitlines(keepends=True):

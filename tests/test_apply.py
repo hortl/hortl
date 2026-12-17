@@ -2,8 +2,8 @@ import os
 import tempfile
 import unittest
 
-from kistl.apply import ApplyError, Paths, apply, list_snapshots, save_original
-from kistl.model import READ, Config, Share, User
+from filebox.apply import ApplyError, Paths, apply, list_snapshots, save_original
+from filebox.model import READ, Config, Share, User
 
 
 class FakeSystem:

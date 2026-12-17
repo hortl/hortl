@@ -25,8 +25,6 @@ _FONT = {
     "i": [" _ ", "(_)", "| |", "| |", "|_|", "   "],
     "g": ["       ", "  __ _ ", " / _` |", "| (_| |", " \\__, |", " |___/ "],
     "x": ["      ", "__  __", "\\ \\/ /", " >  < ", "/_/\\_\\", "      "],
-    "k": [" _    ", "| | __", "| |/ /", "|   < ", "|_|\\_\\", "      "],
-    "t": [" _   ", "| |_ ", "| __|", "| |_ ", " \\__|", "     "],
 }
 
 
@@ -108,7 +106,7 @@ def big_text(text: str, gap: int = 2) -> list:
     return [row.rstrip() for row in rows if row.strip()]
 
 
-APP_NAME = "kistl"
+APP_NAME = "filebox"
 BANNER = big_text(APP_NAME)
 BANNER_WIDTH = max(len(line) for line in BANNER)
 

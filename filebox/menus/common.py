@@ -62,7 +62,7 @@ def edit_options(app, options: dict, title: str, managed_keys=()) -> dict | None
                 continue
             key, value = validate.parse_option_line(line)
             if key in managed_keys and not ui.yesno(
-                    f"'{key}' wird bereits von kistl gesetzt.\n\n"
+                    f"'{key}' wird bereits von filebox gesetzt.\n\n"
                     "Dein Wert überschreibt diese Einstellung. Trotzdem hinzufügen?",
                     default_no=True):
                 continue

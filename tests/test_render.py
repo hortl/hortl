@@ -1,8 +1,8 @@
 import unittest
 
-from kistl.model import ALL_USERS, READ, WRITE, Config, Share
-from kistl.render import render, render_share
-from kistl.importer import parse_smbconf
+from filebox.model import ALL_USERS, READ, WRITE, Config, Share
+from filebox.render import render, render_share
+from filebox.importer import parse_smbconf
 
 
 def opts(lines):
@@ -71,10 +71,10 @@ class RenderConfigTest(unittest.TestCase):
 
         cfg.shares.append(Share("a", "/srv/a", guest=True))
         cfg.globals.netbios_name = "NAS"
-        text = render(cfg, "/etc/samba/kistl.local.conf")
+        text = render(cfg, "/etc/samba/filebox.local.conf")
         self.assertIn("map to guest = Bad User", text)
         self.assertIn("netbios name = NAS", text)
-        self.assertIn("include = /etc/samba/kistl.local.conf", text)
+        self.assertIn("include = /etc/samba/filebox.local.conf", text)
 
     def test_shares_sorted_and_parseable(self):
         cfg = Config(shares=[Share("Zeta", "/srv/z", access={"a": READ}),
