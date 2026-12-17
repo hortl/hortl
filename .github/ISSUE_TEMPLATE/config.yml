@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question / Frage
+    url: https://github.com/hortl/hortl/discussions/categories/q-a
+    about: Ask questions about setup and usage in Discussions.
+  - name: Idea / Idee
+    url: https://github.com/hortl/hortl/discussions/categories/ideas
+    about: Discuss new ideas before opening a feature request.
+  - name: Security issue / Sicherheitslücke
+    url: https://github.com/hortl/hortl/security/advisories/new
+    about: Please report security problems privately.

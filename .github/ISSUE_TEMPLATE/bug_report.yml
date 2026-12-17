@@ -1,0 +1,48 @@
+name: Bug report / Fehlerbericht
+description: Something does not work as expected. (English or German)
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting! English or German is fine. / Danke für die Meldung! Deutsch oder Englisch.
+  - type: input
+    id: version
+    attributes:
+      label: hortl version
+      description: Output of `hortl --version`
+      placeholder: "2.2.1"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system / Betriebssystem
+      description: "`PRETTY_NAME` from `cat /etc/os-release`"
+      placeholder: Debian GNU/Linux 12 (bookworm)
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware
+      placeholder: Raspberry Pi 5, 8 GB, USB SSD
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / Was ist passiert?
+      description: Which menu, what did you do, what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Schritte zum Nachstellen
+      placeholder: |
+        1. Menu 1 Shares → Add
+        2. ...
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error output / Fehlerausgabe
+      description: Error messages, relevant parts of `/etc/samba/smb.conf` or `journalctl -u smbd`. Please remove passwords and private data.
+      render: text

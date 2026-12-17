@@ -180,8 +180,16 @@ Samba keeps running with the last generated `smb.conf`; users, shares and backup
 
 ## Contributing
 
-Bug reports, ideas and pull requests are welcome: <https://github.com/hortl/hortl/issues>.
-Contact: support@hortl.de
+hortl is a community project and every contribution helps:
+
+- **Questions, experiences, ideas:** [GitHub Discussions](https://github.com/hortl/hortl/discussions)
+- **Bug reports:** [Issues](https://github.com/hortl/hortl/issues/new/choose)
+- **Code, docs, translations:** see [CONTRIBUTING.md](CONTRIBUTING.md); a good start are issues labelled
+  [`good first issue`](https://github.com/hortl/hortl/labels/good%20first%20issue)
+- **Security issues:** please report privately, see [SECURITY.md](SECURITY.md)
+
+English and German are both welcome. Contact: support@hortl.de.
+If hortl is useful to you, a ⭐ on GitHub helps others find it.
 
 ## License and disclaimer
 

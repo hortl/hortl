@@ -199,8 +199,16 @@ Sicherungen bleiben erhalten.
 
 ## Mitmachen
 
-Fehlerberichte, Ideen und Pull Requests sind willkommen: <https://github.com/hortl/hortl/issues>.
-Kontakt: support@hortl.de
+hortl ist ein Gemeinschaftsprojekt, jeder Beitrag hilft:
+
+- **Fragen, Erfahrungen, Ideen:** [GitHub Discussions](https://github.com/hortl/hortl/discussions)
+- **Fehlerberichte:** [Issues](https://github.com/hortl/hortl/issues/new/choose)
+- **Code, Doku, Übersetzungen:** siehe [CONTRIBUTING.md](CONTRIBUTING.md); ein guter Einstieg sind
+  Issues mit dem Label [`good first issue`](https://github.com/hortl/hortl/labels/good%20first%20issue)
+- **Sicherheitslücken:** bitte vertraulich melden, siehe [SECURITY.md](SECURITY.md)
+
+Deutsch und Englisch sind gleichermaßen willkommen. Kontakt: support@hortl.de.
+Wenn dir hortl nützt, hilft ein ⭐ auf GitHub anderen, es zu finden.
 
 ## Lizenz und Haftungsausschluss
 
