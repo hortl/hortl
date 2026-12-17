@@ -180,12 +180,16 @@ def main():
         fail("backup after restoring the right key")
 
     step("Missing USB disk is refused")
-    subprocess.run(["umount", USB], check=False)
-    if os.path.ismount(USB):
-        print("(cannot unmount tmpfs in this container, skipping)")
-    else:
-        if hortl("backup", "run", "usb") == 0:
-            fail("backup must fail when the USB disk is not mounted")
+    # A location that is not on a mounted disk would end up on the SD card
+    cfg = Config.load(CONFIG)
+    cfg.find_job("usb").location = "/srv/no-usb-disk/hortl-backup"
+    cfg.save(CONFIG)
+    if hortl("backup", "run", "usb") == 0:
+        fail("backup must fail when the USB disk is not mounted")
+    if (bk.load_status(bp, "usb") or {}).get("ok"):
+        fail("status must report the failed backup")
+    if os.path.exists("/srv/no-usb-disk"):
+        fail("nothing may be written when the disk is missing")
 
     print("\nBACKUP/RESTORE CHECKS PASSED")
 
