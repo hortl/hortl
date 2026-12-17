@@ -17,7 +17,7 @@ Shares, Benutzer, Gruppen und Zugriffsrechte anlegen, ändern und löschen.
 | Anwenden | **sofort** nach jeder gespeicherten Änderung (prüfen → schreiben → reload) |
 | Sicherheit | SMB1 aus, Mindestprotokoll SMB2 |
 | Extras v1 | Gast-/öffentlicher Share, Windows-Sichtbarkeit über wsdd |
-| Projektort | `D:\Claude\smb-config`, Installation auf dem Pi per `install.sh` |
+| Projektort | `D:\Claude\filebox`, Installation auf dem Pi per `install.sh` |
 
 **Seit v1.1:** erweiterte globale Einstellungen (siehe 3.5), u. a. Beschränkung auf das Heimnetz
 und Protokoll der Anmeldungen.
