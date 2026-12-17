@@ -24,7 +24,7 @@ def safe_text(text: str) -> str:
 
 
 class UI:
-    def __init__(self, title: str = "filebox", backtitle: str = ""):
+    def __init__(self, title: str = "hortl", backtitle: str = ""):
         self.title = title
         self.backtitle = backtitle
 
@@ -138,7 +138,7 @@ class UI:
 
     def textbox(self, content, title=None):
         h, w, _ = self._size()
-        fd, path = tempfile.mkstemp(prefix="filebox-", suffix=".txt")
+        fd, path = tempfile.mkstemp(prefix="hortl-", suffix=".txt")
         try:
             with os.fdopen(fd, "w", encoding="utf-8") as fh:
                 fh.write(content if content.strip() else "(keine Ausgabe)")

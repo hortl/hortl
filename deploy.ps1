@@ -33,7 +33,7 @@ if (-not $SkipPush) {
         Write-Host "Sie werden NICHT uebertragen (git status zeigt sie)."
         if ((Read-Host "Trotzdem den letzten Commit uebertragen? [j/N]") -notmatch '^[jJyY]') { exit 1 }
     }
-    $version = (Select-String -Path filebox\__init__.py -Pattern '__version__ = "(.+)"').Matches[0].Groups[1].Value
+    $version = (Select-String -Path hortl\__init__.py -Pattern '__version__ = "(.+)"').Matches[0].Groups[1].Value
     Write-Host "Uebertrage Version $version ($(& $git log -1 --format='%h %s')) nach $target ..." -ForegroundColor Cyan
     & $git push pi main --tags
     if ($LASTEXITCODE -ne 0) {

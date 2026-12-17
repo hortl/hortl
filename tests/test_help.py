@@ -2,12 +2,12 @@
 import pathlib
 import unittest
 
-from filebox import help as HELP
-from filebox.ui import HELP_TAG, UI, safe_text
+from hortl import help as HELP
+from hortl.ui import HELP_TAG, UI, safe_text
 
 TEXTS = {name: value for name, value in vars(HELP).items()
          if name.isupper() and isinstance(value, str)}
-SOURCE = pathlib.Path(__file__).resolve().parent.parent / "filebox"
+SOURCE = pathlib.Path(__file__).resolve().parent.parent / "hortl"
 
 
 class HelpTextTest(unittest.TestCase):

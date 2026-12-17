@@ -6,9 +6,9 @@
               SFTP, S3, Backblaze B2, ...).
 
 restic verschlüsselt jedes Repository (AES-256); der Schlüssel liegt nur auf
-dem Pi (/etc/filebox/backup/<job>.key) und muss zusätzlich sicher
+dem Pi (/etc/hortl/backup/<job>.key) und muss zusätzlich sicher
 aufbewahrt werden. Gestartet wird die Sicherung über systemd-Timer, die
-`filebox backup run <job>` aufrufen.
+`hortl backup run <job>` aufrufen.
 """
 from __future__ import annotations
 
@@ -39,14 +39,16 @@ PROVIDERS = {
     "opendrive": "OpenDrive", "putio": "put.io", "sharefile": "ShareFile",
     "sugarsync": "SugarSync", "internetarchive": "Internet Archive",
 }
-# Dienste, deren Anmeldung über "rclone authorize" am PC läuft und die filebox
+# Dienste, deren Anmeldung über "rclone authorize" am PC läuft und die hortl
 # selbst eintragen kann (Token einfügen). Wert: zusätzliche Einträge im Abschnitt.
 TOKEN_PROVIDERS = {"drive": {"scope": "drive"}, "dropbox": {}, "pcloud": {}}
+# restic-Markierung aller Stände. Bleibt "filebox" (früherer Name), damit neue und
+# ältere Stände gemeinsam nach der Aufbewahrungsregel ausgedünnt werden.
 TAG = "filebox"
-EXCLUDES = (".recycle", ".DS_Store", "Thumbs.db", "._*", ".filebox-restore-*")
-CONFIG_SOURCES = ("/etc/filebox", "/etc/samba", "/var/lib/samba/private")
+EXCLUDES = (".recycle", ".DS_Store", "Thumbs.db", "._*", ".hortl-restore-*", ".filebox-restore-*")
+CONFIG_SOURCES = ("/etc/hortl", "/etc/samba", "/var/lib/samba/private")
 PCLOUD_HOSTS = {"eu": "eapi.pcloud.com", "us": "api.pcloud.com"}
-SERVICE_TEMPLATE = "filebox-backup@.service"
+SERVICE_TEMPLATE = "hortl-backup@.service"
 TIME_RE = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
 
 # restic-Rückgabewerte
@@ -55,11 +57,11 @@ RC_OK, RC_PARTIAL = 0, 3
 
 @dataclass
 class BackupPaths:
-    key_dir: str = "/etc/filebox/backup"
-    state_dir: str = "/var/lib/filebox"
-    rclone_conf: str = "/etc/filebox/rclone.conf"
+    key_dir: str = "/etc/hortl/backup"
+    state_dir: str = "/var/lib/hortl"
+    rclone_conf: str = "/etc/hortl/rclone.conf"
     unit_dir: str = "/etc/systemd/system"
-    binary: str = "/usr/local/sbin/filebox"
+    binary: str = "/usr/local/sbin/hortl"
 
     @classmethod
     def for_dry_run(cls, base: str) -> "BackupPaths":
@@ -76,15 +78,15 @@ class BackupPaths:
 
 
 def timer_name(job: str) -> str:
-    return f"filebox-backup-{job}.timer"
+    return f"hortl-backup-{job}.timer"
 
 
 def service_name(job: str) -> str:
-    return f"filebox-backup@{job}.service"
+    return f"hortl-backup@{job}.service"
 
 
 def is_cloud(job: BackupJob) -> bool:
-    """Alles außer USB läuft über rclone ("pcloud" = Jobs aus filebox 1.x)."""
+    """Alles außer USB läuft über rclone ("pcloud" = Jobs aus Version 1.x)."""
     return job.kind != "usb"
 
 
@@ -202,9 +204,9 @@ def summary_text(summary: dict) -> str:
 # ---------------------------------------------------------------------------
 def service_unit(bp: BackupPaths) -> str:
     return f"""\
-# Erzeugt von filebox
+# Erzeugt von hortl
 [Unit]
-Description=filebox Datensicherung %i
+Description=hortl Datensicherung %i
 Wants=network-online.target
 After=network-online.target local-fs.target
 
@@ -218,9 +220,9 @@ IOSchedulingClass=idle
 
 def timer_unit(job: BackupJob) -> str:
     return f"""\
-# Erzeugt von filebox
+# Erzeugt von hortl
 [Unit]
-Description=filebox Datensicherung {job.name} täglich {job.time}
+Description=hortl Datensicherung {job.name} täglich {job.time}
 
 [Timer]
 OnCalendar=*-*-* {job.time}:00
@@ -242,7 +244,7 @@ def sync_units(cfg: Config, bp: BackupPaths, system) -> None:
     existing = []
     if os.path.isdir(bp.unit_dir):
         existing = [n for n in os.listdir(bp.unit_dir)
-                    if n.startswith("filebox-backup-") and n.endswith(".timer")]
+                    if n.startswith("hortl-backup-") and n.endswith(".timer")]
     for name in existing:
         if name not in wanted:
             system.disable_service(name)
@@ -323,7 +325,7 @@ def restore(job: BackupJob, bp: BackupPaths, system, snapshot_id: str, include: 
     Arbeitsordner im selben Share, danach wird das Ergebnis verschoben.
     Liefert (ok, Zielpfad oder Fehlermeldung).
     """
-    tmp = os.path.join(share_path, ".filebox-restore-" + secrets.token_hex(4))
+    tmp = os.path.join(share_path, ".hortl-restore-" + secrets.token_hex(4))
     proc = system.run(restore_cmd(snapshot_id, tmp, include), env=restic_env(job, bp))
     if proc.returncode != 0:
         system.run(["rm", "-rf", tmp])
@@ -393,7 +395,7 @@ def _read_rclone_conf(bp: BackupPaths) -> configparser.ConfigParser:
 
 
 def remotes(bp: BackupPaths) -> list:
-    """Alle Verbindungen aus der rclone.conf von filebox: [(name, typ), ...]."""
+    """Alle Verbindungen aus der rclone.conf von hortl: [(name, typ), ...]."""
     parser = _read_rclone_conf(bp)
     return [(name, parser.get(name, "type", fallback="")) for name in parser.sections()]
 

@@ -1,12 +1,12 @@
 #!/bin/sh
-# Installiert filebox nach /opt/filebox und legt den Befehl
-# /usr/local/sbin/filebox an.
+# Installiert hortl nach /opt/hortl und legt den Befehl
+# /usr/local/sbin/hortl an.
 #   sudo ./install.sh          fragt vor jeder Paketinstallation nach
 #   sudo ./install.sh --yes    beantwortet alle Fragen mit "ja"
 # Auch per get.sh (One-Click) aufrufbar; Fragen kommen dann vom Terminal.
 set -e
 
-ASSUME_YES=${FILEBOX_YES:-0}
+ASSUME_YES=${HORTL_YES:-0}
 for arg in "$@"; do
     case "$arg" in
         -y|--yes) ASSUME_YES=1 ;;
@@ -17,8 +17,8 @@ for arg in "$@"; do
     esac
 done
 
-PREFIX=${FILEBOX_PREFIX:-/opt/filebox}
-BIN=${FILEBOX_BIN:-/usr/local/sbin/filebox}
+PREFIX=${HORTL_PREFIX:-/opt/hortl}
+BIN=${HORTL_BIN:-/usr/local/sbin/hortl}
 SRC=$(cd "$(dirname "$0")" && pwd)
 
 if [ "$(id -u)" -ne 0 ]; then
@@ -48,7 +48,7 @@ ask() {  # ask "Frage" -> 0 = ja (Standard), 1 = nein
 }
 
 if ! command -v apt-get >/dev/null 2>&1; then
-    echo "filebox braucht ein Debian-basiertes System (Raspberry Pi OS, Debian, Ubuntu)."
+    echo "hortl braucht ein Debian-basiertes System (Raspberry Pi OS, Debian, Ubuntu)."
     exit 1
 fi
 
@@ -67,7 +67,7 @@ if [ -n "$missing" ]; then
         apt-get update
         DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends $missing
     else
-        echo "Abgebrochen - filebox braucht diese Pakete."
+        echo "Abgebrochen - hortl braucht diese Pakete."
         exit 1
     fi
 fi
@@ -84,46 +84,49 @@ if ! installed wsdd2 && ! installed wsdd-server && ! installed wsdd; then
             fi
         done
     else
-        echo "Übersprungen - später über 'filebox' -> '5 Windows' möglich."
+        echo "Übersprungen - später über 'hortl' -> '5 Windows' möglich."
     fi
 fi
 
-# --- Umzug einer älteren Installation (Name bis 1.4.0: smb-config) ---------
+# --- Umzug einer älteren Installation ----------------------------------------
+# Frühere Namen: "smb-config" (bis 1.4.0) und "filebox" (bis 2.0.1).
 migrated=0
-if [ -d /etc/smb-config ] && [ ! -d /etc/filebox ]; then
+for old in filebox smb-config; do
+    [ -d "/etc/$old" ] && [ ! -d /etc/hortl ] || continue
     echo
-    echo "Gefunden: ältere Installation unter dem Namen 'smb-config'."
-    echo "Einstellungen, Sicherungsschlüssel und frühere Stände ziehen nach /etc/filebox,"
-    echo "/var/backups/filebox und /var/lib/filebox um. Der Befehl heißt danach 'filebox'."
+    echo "Gefunden: ältere Installation unter dem Namen '$old'."
+    echo "Einstellungen, Sicherungsschlüssel und frühere Stände ziehen nach /etc/hortl,"
+    echo "/var/backups/hortl und /var/lib/hortl um. Der Befehl heißt danach 'hortl'."
     if ! ask "Jetzt umziehen?"; then
         echo "Abgebrochen - nichts wurde verändert."
         exit 1
     fi
-    for timer in /etc/systemd/system/smb-config-backup-*.timer; do
+    for timer in /etc/systemd/system/"$old"-backup-*.timer; do
         [ -e "$timer" ] || continue
         systemctl disable --now "$(basename "$timer")" || true
         rm -f "$timer"
     done
-    rm -f /etc/systemd/system/smb-config-backup@.service
+    rm -f "/etc/systemd/system/$old-backup@.service"
     systemctl daemon-reload || true
-    mv /etc/smb-config /etc/filebox
-    [ -d /var/backups/smb-config ] && mv /var/backups/smb-config /var/backups/filebox
-    [ -d /var/lib/smb-config ] && mv /var/lib/smb-config /var/lib/filebox
-    [ -f /etc/samba/smb-config.local.conf ] && \
-        mv /etc/samba/smb-config.local.conf /etc/samba/filebox.local.conf
-    if grep -q '^# smb-config:' /etc/fstab 2>/dev/null; then
-        cp -a /etc/fstab /etc/fstab.filebox.bak
-        sed -i 's/^# smb-config:/# filebox:/' /etc/fstab
+    mv "/etc/$old" /etc/hortl
+    if [ -d "/var/backups/$old" ]; then mv "/var/backups/$old" /var/backups/hortl; fi
+    if [ -d "/var/lib/$old" ]; then mv "/var/lib/$old" /var/lib/hortl; fi
+    if [ -f "/etc/samba/$old.local.conf" ]; then
+        mv "/etc/samba/$old.local.conf" /etc/samba/hortl.local.conf
     fi
-    rm -f /usr/local/sbin/smb-config
-    rm -rf /opt/smb-config
+    if grep -q "^# $old:" /etc/fstab 2>/dev/null; then
+        cp -a /etc/fstab /etc/fstab.hortl.bak
+        sed -i "s/^# $old:/# hortl:/" /etc/fstab
+    fi
+    rm -f "/usr/local/sbin/$old"
+    rm -rf "/opt/$old"
     migrated=1
-fi
+done
 
 # --- Programm --------------------------------------------------------------
-rm -rf "$PREFIX/smb_config" "$PREFIX/filebox"   # smb_config = Programmordner bis 2.0.0
+rm -rf "$PREFIX/hortl"
 mkdir -p "$PREFIX"
-cp -r "$SRC/filebox" "$PREFIX/"
+cp -r "$SRC/hortl" "$PREFIX/"
 cp "$SRC/uninstall.sh" "$PREFIX/uninstall.sh"
 find "$PREFIX" -name "__pycache__" -type d -exec rm -rf {} +
 chmod -R u=rwX,go=rX "$PREFIX"
@@ -131,20 +134,20 @@ chmod 755 "$PREFIX/uninstall.sh"
 
 cat > "$BIN" <<EOF
 #!/bin/sh
-PYTHONPATH=$PREFIX exec python3 -m filebox "\$@"
+PYTHONPATH=$PREFIX exec python3 -m hortl "\$@"
 EOF
 chmod 755 "$BIN"
 
 if [ "$migrated" -eq 1 ]; then
     echo
     echo "Erzeuge smb.conf und Sicherungs-Timer unter dem neuen Namen ..."
-    "$BIN" apply || echo "Bitte 'sudo filebox' starten und die Meldung prüfen."
+    "$BIN" apply || echo "Bitte 'sudo hortl' starten und die Meldung prüfen."
 fi
 
 echo
-PYTHONPATH=$PREFIX python3 -m filebox.banner || true
+PYTHONPATH=$PREFIX python3 -m hortl.banner || true
 echo
-echo "filebox ist installiert. Starten mit:"
-echo "    sudo filebox"
+echo "hortl ist installiert. Starten mit:"
+echo "    sudo hortl"
 echo "Probelauf ohne Änderungen:"
-echo "    filebox --dry-run"
+echo "    hortl --dry-run"

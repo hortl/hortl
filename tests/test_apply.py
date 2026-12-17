@@ -2,8 +2,8 @@ import os
 import tempfile
 import unittest
 
-from filebox.apply import ApplyError, Paths, apply, list_snapshots, save_original
-from filebox.model import READ, Config, Share, User
+from hortl.apply import ApplyError, Paths, apply, list_snapshots, save_original
+from hortl.model import READ, Config, Share, User
 
 
 class FakeSystem:

@@ -9,7 +9,7 @@ from .render import MACOS_OPTIONS, VETO_OPTIONS
 
 IGNORED_SECTIONS = {"global", "homes", "printers", "print$"}
 
-# Optionen, die filebox selbst setzt (werden beim Import verworfen).
+# Optionen, die hortl selbst setzt (werden beim Import verworfen).
 MANAGED_BY_TOOL = {
     "force group", "create mask", "create mode", "directory mask",
     "directory mode", "force create mode", "force directory mode",
@@ -133,7 +133,7 @@ def import_share(name: str, opts: dict) -> tuple:
     return share, dropped
 
 
-# [global]-Optionen, die filebox selbst setzt bzw. die (wie die Debian-Vorgaben
+# [global]-Optionen, die hortl selbst setzt bzw. die (wie die Debian-Vorgaben
 # für PAM/Passwort-Sync) bewusst nicht übernommen werden.
 GLOBAL_IGNORED = {
     "workgroup", "netbios name", "server string", "server role", "passdb backend",
@@ -199,7 +199,7 @@ def import_globals(opts: dict, g: Globals, report: list) -> None:
         v = take("server signing").strip().lower()
         g.signing = "mandatory" if v in ("mandatory", "required") else "default"
 
-    # Kompatibilität (nur wenn exakt der Block von filebox)
+    # Kompatibilität (nur wenn exakt der Block von hortl)
     if all(opts.get(k) == v for k, v in MACOS_OPTIONS.items()):
         g.macos = True
         consumed.update(MACOS_OPTIONS)
@@ -269,5 +269,5 @@ def import_config(
     if skipped:
         report.append("Nicht übernommen: " + ", ".join(f"[{s}]" for s in skipped))
     if dropped_any:
-        report.append("Ersetzt durch filebox-Standard: " + ", ".join(sorted(dropped_any)))
+        report.append("Ersetzt durch hortl-Standard: " + ", ".join(sorted(dropped_any)))
     return cfg, report + global_report

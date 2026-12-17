@@ -59,7 +59,7 @@ def create(app) -> None:
         return
     if app.system.group_exists(name):
         if not ui.yesno(f"Die Linux-Gruppe '{name}' existiert bereits.\n\n"
-                        "Diese Gruppe übernehmen? (Sie wird beim Löschen in filebox "
+                        "Diese Gruppe übernehmen? (Sie wird beim Löschen in hortl "
                         "nicht aus Linux entfernt.)"):
             return
         group = Group(name=name, managed=False,

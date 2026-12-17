@@ -1,8 +1,8 @@
 import unittest
 
-from filebox.importer import import_config, norm_principal, parse_smbconf, split_list
-from filebox.model import ALL_USERS, READ, WRITE
-from filebox.render import render
+from hortl.importer import import_config, norm_principal, parse_smbconf, split_list
+from hortl.model import ALL_USERS, READ, WRITE
+from hortl.render import render
 
 SAMPLE = """
 # Kommentar

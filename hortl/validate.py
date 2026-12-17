@@ -77,7 +77,7 @@ def group_name(name: str, cfg: Config) -> str | None:
         return ("Ungültiger Gruppenname. Erlaubt: Kleinbuchstaben, Ziffern, '_' und '-', "
                 "beginnend mit Buchstabe oder '_', höchstens 32 Zeichen.")
     if name == SMBDATA:
-        return f"'{SMBDATA}' ist für filebox reserviert."
+        return f"'{SMBDATA}' ist für hortl reserviert."
     if cfg.find_group(name):
         return f"Die Gruppe '{name}' ist bereits eingerichtet."
     return None

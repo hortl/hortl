@@ -3,10 +3,10 @@ import os
 import tempfile
 import unittest
 
-from filebox.app import App
-from filebox.apply import Paths
-from filebox.menus import groups, shares, users
-from filebox.model import WRITE, Config
+from hortl.app import App
+from hortl.apply import Paths
+from hortl.menus import groups, shares, users
+from hortl.model import WRITE, Config
 
 
 class ScriptedUI:
@@ -32,7 +32,7 @@ class ScriptedUI:
     def infobox(self, text, title=None): self.messages.append(text)
     def textbox(self, content, title=None): self.messages.append(content)
 
-    from filebox.ui import UI as _UI
+    from hortl.ui import UI as _UI
     ask_valid = _UI.ask_valid
     ask_password = _UI.ask_password
 
@@ -111,9 +111,9 @@ class MenuFlowTest(unittest.TestCase):
             self.assertIn("available = no", fh.read())
 
     def test_apply_cli_regenerates_conf(self):
-        from filebox.__main__ import apply_cli
-        from filebox.backup import BackupPaths
-        from filebox.model import Share
+        from hortl.__main__ import apply_cli
+        from hortl.backup import BackupPaths
+        from hortl.model import Share
         b = self.tmp.name
         bpaths = BackupPaths(key_dir=os.path.join(b, "keys"), state_dir=os.path.join(b, "state"),
                              rclone_conf=os.path.join(b, "r.conf"), unit_dir=os.path.join(b, "u"))

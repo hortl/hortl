@@ -179,7 +179,7 @@ def edit(app, name: str) -> None:
             if user.managed:
                 app.run_cmd(app.system.delete_user, name)
             else:
-                # Nur aus Gruppen austragen, die filebox selbst verwaltet.
+                # Nur aus Gruppen austragen, die hortl selbst verwaltet.
                 managed = [g for g in groups if app.cfg.find_group(g).managed]
                 for gname in managed + [SMBDATA]:
                     app.run_cmd(app.system.remove_from_group, name, gname)

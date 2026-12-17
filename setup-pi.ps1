@@ -1,5 +1,5 @@
 <#
-Einmalige Einrichtung: Updates von filebox per Git ueber SSH auf den Pi.
+Einmalige Einrichtung: Updates von hortl per Git ueber SSH auf den Pi.
 
 Aufruf (im Projektordner):
     .\setup-pi.ps1 -User <benutzername-auf-dem-pi>
@@ -8,14 +8,14 @@ Aufruf (im Projektordner):
 Was passiert:
   1. SSH-Schluessel auf diesem PC anlegen (falls noch keiner da ist)
   2. Schluessel auf den Pi uebertragen -> danach Anmeldung ohne Passwort
-  3. Auf dem Pi: git installieren (falls noetig), Repository ~/filebox anlegen
+  3. Auf dem Pi: git installieren (falls noetig), Repository ~/hortl anlegen
   4. Hier: Ziel "pi" eintragen und den aktuellen Stand uebertragen
 Danach genuegt fuer jedes Update:  .\deploy.ps1
 #>
 param(
     [Parameter(Mandatory = $true)][string]$User,
     [string]$PiHost = "raspberrypi.local",
-    [string]$Dir = "filebox"
+    [string]$Dir = "hortl"
 )
 # Fehler werden ueber $LASTEXITCODE geprueft ("Stop" wuerde in PowerShell 5.1
 # schon bei harmlosen Meldungen von ssh/git auf stderr abbrechen).
@@ -40,7 +40,7 @@ if (Test-Path $key) {
     Write-Host "Mit Passphrase ist der Schluessel geschuetzt, falls jemand den PC kopiert;"
     Write-Host "sie wird dann bei jeder Verbindung abgefragt."
     New-Item -ItemType Directory -Force "$env:USERPROFILE\.ssh" | Out-Null
-    ssh-keygen -t ed25519 -f $key -C "filebox@$env:COMPUTERNAME"
+    ssh-keygen -t ed25519 -f $key -C "hortl@$env:COMPUTERNAME"
     if ($LASTEXITCODE -ne 0) { Fail "ssh-keygen ist fehlgeschlagen." }
 }
 

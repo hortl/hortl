@@ -1,4 +1,4 @@
-"""Einstiegspunkt: sudo filebox [--dry-run]"""
+"""Einstiegspunkt: sudo hortl [--dry-run]"""
 from __future__ import annotations
 
 import argparse
@@ -59,11 +59,11 @@ def first_start(ui: UI, system: System, paths: Paths) -> Config | None:
 
 def backup_cli(args, paths: Paths | None = None, bpaths: BackupPaths | None = None,
                system: System | None = None) -> int:
-    """`filebox backup run <job>` (von systemd aufgerufen) und `backup status`."""
+    """`hortl backup run <job>` (von systemd aufgerufen) und `backup status`."""
     paths = paths or Paths()
     bpaths = bpaths or BackupPaths()
     if not os.path.exists(paths.config_json):
-        print(f"{APP_NAME} ist noch nicht eingerichtet (sudo filebox).", file=sys.stderr)
+        print(f"{APP_NAME} ist noch nicht eingerichtet (sudo hortl).", file=sys.stderr)
         return 1
     cfg = Config.load(paths.config_json)
 
@@ -95,15 +95,15 @@ def backup_cli(args, paths: Paths | None = None, bpaths: BackupPaths | None = No
 
 def apply_cli(paths: Paths | None = None, bpaths: BackupPaths | None = None,
               system: System | None = None) -> int:
-    """`filebox apply`: smb.conf und Sicherungs-Timer neu erzeugen, ohne Menü."""
+    """`hortl apply`: smb.conf und Sicherungs-Timer neu erzeugen, ohne Menü."""
     paths = paths or Paths()
     bpaths = bpaths or BackupPaths()
     if not os.path.exists(paths.config_json):
-        print(f"{APP_NAME} ist noch nicht eingerichtet (sudo filebox).", file=sys.stderr)
+        print(f"{APP_NAME} ist noch nicht eingerichtet (sudo hortl).", file=sys.stderr)
         return 1
     if system is None:
         if os.geteuid() != 0:
-            print("Bitte mit Root-Rechten starten:  sudo filebox apply", file=sys.stderr)
+            print("Bitte mit Root-Rechten starten:  sudo hortl apply", file=sys.stderr)
             return 1
         system = System()
     cfg = Config.load(paths.config_json)
@@ -121,7 +121,7 @@ def apply_cli(paths: Paths | None = None, bpaths: BackupPaths | None = None,
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
-        prog="filebox",
+        prog="hortl",
         description=f"{APP_NAME}: Samba-Shares, -Benutzer und -Rechte im Stil von "
                     "raspi-config verwalten.")
     parser.add_argument("--dry-run", action="store_true",
@@ -150,11 +150,11 @@ def main(argv=None) -> int:
         print("Samba ist nicht installiert: sudo apt install samba", file=sys.stderr)
         return 1
     if not args.dry_run and os.geteuid() != 0:
-        print("Bitte mit Root-Rechten starten:  sudo filebox", file=sys.stderr)
+        print("Bitte mit Root-Rechten starten:  sudo hortl", file=sys.stderr)
         return 1
 
     if args.dry_run:
-        base = os.path.join(tempfile.gettempdir(), f"filebox-dryrun-{os.getuid()}")
+        base = os.path.join(tempfile.gettempdir(), f"hortl-dryrun-{os.getuid()}")
         paths = Paths.for_dry_run(base)
         bpaths = BackupPaths.for_dry_run(base)
     else:

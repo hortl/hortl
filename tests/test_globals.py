@@ -3,17 +3,17 @@ import os
 import tempfile
 import unittest
 
-from filebox import validate as v
-from filebox.apply import Paths
-from filebox.app import App
-from filebox.banner import BANNER, banner, subtitle
-from filebox.importer import import_config, parse_smbconf
-from filebox.menus import settings
-from filebox.menus.common import edit_options
-from filebox.model import Config, Share
-from filebox.net import home_networks, interface_names
-from filebox.render import MACOS_OPTIONS, render
-from filebox.system import _shorten_auth
+from hortl import validate as v
+from hortl.apply import Paths
+from hortl.app import App
+from hortl.banner import BANNER, banner, subtitle
+from hortl.importer import import_config, parse_smbconf
+from hortl.menus import settings
+from hortl.menus.common import edit_options
+from hortl.model import Config, Share
+from hortl.net import home_networks, interface_names
+from hortl.render import MACOS_OPTIONS, render
+from hortl.system import _shorten_auth
 
 from test_menus import RecordingSystem, ScriptedUI
 

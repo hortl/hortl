@@ -4,14 +4,14 @@ Zeilen höchstens 72 Zeichen, damit whiptail nichts abschneidet.
 """
 
 MAIN = r"""
-FILEBOX
+HORTL
 
-filebox richtet Samba-Freigaben auf dem Raspberry Pi ein, sodass
+hortl richtet Samba-Freigaben auf dem Raspberry Pi ein, sodass
 Windows-Rechner sie im Datei-Explorer nutzen können.
-Gestartet wird es mit:  sudo filebox
+Gestartet wird es mit:  sudo hortl
 
-So arbeitet filebox
-  Alle Einstellungen liegen in /etc/filebox/config.json. Daraus
+So arbeitet hortl
+  Alle Einstellungen liegen in /etc/hortl/config.json. Daraus
   wird die Datei /etc/samba/smb.conf vollständig erzeugt. Nach jeder
   gespeicherten Änderung
     1. prüft testparm die neue Konfiguration,
@@ -43,10 +43,10 @@ Bedienung
   ESC          zurück             Bild auf/ab  blättern
 
 Wichtige Dateien
-  /etc/filebox/config.json        Einstellungen von filebox
+  /etc/hortl/config.json        Einstellungen von hortl
   /etc/samba/smb.conf             wird erzeugt, nicht ändern!
-  /etc/samba/filebox.local.conf   eigene Zusätze (optional)
-  /var/backups/filebox/           frühere Stände der Konfiguration
+  /etc/samba/hortl.local.conf   eigene Zusätze (optional)
+  /var/backups/hortl/           frühere Stände der Konfiguration
 """
 
 SHARES = r"""
@@ -64,11 +64,11 @@ Neuer Share - die Schritte
   1. Name       So heißt der Share unter Windows.
   2. Pfad       Ordner auf dem Pi, Vorschlag /srv/<name>.
                 Daten gehören besser auf eine USB-Platte/SSD als
-                auf die SD-Karte - filebox warnt in dem Fall.
+                auf die SD-Karte - hortl warnt in dem Fall.
   3. Typ        privat      = nur berechtigte Benutzer
                 öffentlich  = auch Gäste ohne Passwort
   4. Rechte     pro Benutzer/Gruppe: lesen oder lesen + schreiben
-  Fehlt der Ordner, legt filebox ihn an und setzt die Rechte.
+  Fehlt der Ordner, legt hortl ihn an und setzt die Rechte.
 
 Wie die Rechte funktionieren
   Alle Samba-Benutzer gehören zur Linux-Gruppe "smbdata". Share-
@@ -133,7 +133,7 @@ Mit Benutzername und Samba-Passwort melden sich Windows-Rechner an
 den Shares an. Das Samba-Passwort ist unabhängig vom Linux-Passwort.
 
 Arten von Benutzern
-  Samba-Benutzer  von filebox angelegt. Linux-Konto ohne Login
+  Samba-Benutzer  von hortl angelegt. Linux-Konto ohne Login
                   und ohne Home-Verzeichnis - nur für Shares.
   Linux-Benutzer  vorhandenes Konto (z. B. "pi"), das zusätzlich
                   für Samba freigeschaltet wurde.
@@ -164,7 +164,7 @@ Gruppen      Gruppenmitgliedschaften an-/abwählen. Rechte einer
 Sperren      Anmeldung vorübergehend verhindern, ohne etwas zu
              löschen. "Entsperren" erlaubt sie wieder.
 Löschen      Entfernt den Benutzer aus allen Rechten und Gruppen
-             und löscht den Samba-Zugang. Ein von filebox
+             und löscht den Samba-Zugang. Ein von hortl
              angelegtes Linux-Konto wird mitgelöscht, ein vorher
              vorhandenes (z. B. "pi") bleibt bestehen.
              Dateien auf den Shares bleiben immer erhalten.
@@ -197,7 +197,7 @@ Mitglieder   Benutzer an-/abwählen. Wirkt sofort auf alle Shares,
              auf denen die Gruppe Rechte hat.
 Löschen      Entfernt die Gruppe aus allen Share-Rechten. Mitglieder
              verlieren den Zugriff, den sie NUR über diese Gruppe
-             hatten. Eine von filebox angelegte Linux-Gruppe wird
+             hatten. Eine von hortl angelegte Linux-Gruppe wird
              gelöscht, eine übernommene ("Linux-Gruppe") bleibt.
 """
 
@@ -220,7 +220,7 @@ Empfehlung für ein Heimnetz mit aktuellen Windows-Rechnern
   Anmeldungen protokollieren.
 
 Einige Netzwerk-Änderungen starten Samba neu. Verbundene Rechner
-werden dabei kurz getrennt - filebox fragt vorher.
+werden dabei kurz getrennt - hortl fragt vorher.
 """
 
 GLOBAL_NAME = r"""
@@ -286,7 +286,7 @@ macOS-Optimierung
   Aktiviert das Samba-Modul "fruit": schnellere Ordneransichten im
   Finder, korrekte Mac-Metadaten und Ressourcen. Benötigt ein
   Dateisystem mit erweiterten Attributen (ext4, btrfs, xfs) - nicht
-  exFAT/NTFS. Fehlt das Modul, bietet filebox die Installation
+  exFAT/NTFS. Fehlt das Modul, bietet hortl die Installation
   von "samba-vfs-modules" an. Samba wird dafür neu gestartet.
 
 Systemdateien blockieren
@@ -319,7 +319,7 @@ Anzeigen
 OPTIONS = r"""
 EIGENE OPTIONEN
 
-Hier trägst du zusätzliche smb.conf-Zeilen ein, die filebox
+Hier trägst du zusätzliche smb.conf-Zeilen ein, die hortl
 nicht im Menü anbietet - im Format  option = wert
 
 Beispiele [global]
@@ -335,9 +335,9 @@ So funktioniert es
   >> Speichern     übernehmen (wird mit testparm geprüft)
   Abbrechen        alle Änderungen verwerfen
 
-Eigene Optionen stehen nach den Einstellungen von filebox und
+Eigene Optionen stehen nach den Einstellungen von hortl und
 haben daher Vorrang. Überschreibst du eine Einstellung, die
-filebox selbst setzt, fragt es vorher nach.
+hortl selbst setzt, fragt es vorher nach.
 Ungültige Optionen werden von testparm abgelehnt; dann bleibt
 alles beim Alten.
 """
@@ -353,7 +353,7 @@ Clients       Welche Rechner verbunden sind und welche Dateien
 Anmeldungen   Protokollierte Anmeldeversuche (muss unter
               4 Global -> Protokoll eingeschaltet sein).
 Prüfen        Prüft die aktive smb.conf mit testparm.
-Anzeigen      Zeigt die von filebox erzeugte smb.conf.
+Anzeigen      Zeigt die von hortl erzeugte smb.conf.
 Reparieren    Setzt Gruppe smbdata und Rechte aller Share-Ordner
               neu, optional für alle enthaltenen Dateien. Hilft,
               wenn Benutzer trotz Berechtigung "Zugriff verweigert"
@@ -371,7 +371,7 @@ Datensicherung
   Dateien zurückgeholt werden können.
 
 Konfiguration
-  Vor jeder Änderung sichert filebox seine Einstellungen (die
+  Vor jeder Änderung sichert hortl seine Einstellungen (die
   letzten 10 Stände). Hier holst du einen früheren Stand von
   Shares, Rechten, globalen Einstellungen und Sicherungsjobs
   zurück. Benutzerkonten und Passwörter ändern sich dabei nicht.
@@ -388,20 +388,20 @@ Beim Wiederherstellen wird der aktuelle Stand vorher ebenfalls
 gesichert - der Schritt lässt sich also rückgängig machen.
 
 Nicht enthalten sind Benutzerkonten und Passwörter sowie die
-Dateien in den Shares. Die Originaldatei von vor filebox liegt
-in /var/backups/filebox/smb.conf.original.
+Dateien in den Shares. Die Originaldatei von vor hortl liegt
+in /var/backups/hortl/smb.conf.original.
 """
 
 DATABACKUP = r"""
 DATENSICHERUNG
 
-filebox sichert die Shares mit "restic". Jede Sicherung ist
+hortl sichert die Shares mit "restic". Jede Sicherung ist
 verschlüsselt (AES-256) und enthält mehrere Stände (Versionen):
 Wird eine Datei gelöscht oder z. B. von einem Trojaner
 verschlüsselt, bleibt der frühere Stand erhalten.
 
 Ziele
-  USB-Platte  Ordner filebox-backup auf einer eingehängten
+  USB-Platte  Ordner hortl-backup auf einer eingehängten
               Platte. Gesichert wird nur, wenn genau diese Platte
               eingehängt ist - nie auf die SD-Karte.
   Cloud       Über rclone zu jedem Dienst, den rclone kennt:
@@ -428,8 +428,8 @@ Automatik
   (Passwort-Manager, Ausdruck). Anzeigen: Sicherung -> Schlüssel.
 
 Kommandozeile
-  sudo filebox backup status
-  sudo filebox backup run <name>
+  sudo hortl backup status
+  sudo hortl backup run <name>
 """
 
 JOB_EDIT = r"""
@@ -441,7 +441,7 @@ Status            Ziel, Umfang, Zeitplan, nächster und letzter Lauf
                   mit Ergebnis (neue/geänderte Dateien, Größe).
 Wiederherstellen  Dateien aus einem früheren Stand zurückholen.
 Shares            Alle Shares (auch künftige) oder eine Auswahl;
-                  optional die Konfiguration von Samba/filebox.
+                  optional die Konfiguration von Samba/hortl.
 Zeitplan          Tägliche Startzeit (HH:MM).
 Aufbewahrung      Wie viele Stände bleiben, z. B. 7 4 12 = je einer
                   der letzten 7 Tage, 4 Wochen und 12 Monate.
@@ -478,8 +478,8 @@ USB-PLATTE AUSWÄHLEN
 Angezeigt werden alle eingehängten Datenträger außer der
 SD-Karte, mit Gerät, Dateisystem und freiem Platz.
 
-Die Sicherung landet im Ordner filebox-backup auf der Platte.
-filebox merkt sich die Kennung (UUID) der Platte und sichert
+Die Sicherung landet im Ordner hortl-backup auf der Platte.
+hortl merkt sich die Kennung (UUID) der Platte und sichert
 nur, wenn genau diese Platte eingehängt ist.
 
 Platte fehlt in der Liste?
@@ -489,7 +489,7 @@ Platte fehlt in der Liste?
   ("lsblk" zeigt die Gerätenamen.)
 
 Damit die Platte nach einem Neustart wieder da ist, bietet
-filebox einen Eintrag in /etc/fstab an (mit "nofail", der Pi
+hortl einen Eintrag in /etc/fstab an (mit "nofail", der Pi
 startet dann auch ohne Platte).
 """
 
@@ -498,7 +498,7 @@ CLOUD-VERBINDUNGEN
 
 Eine Verbindung ist der Zugang von rclone zu deinem Cloud-Konto.
 Sie wird einmal eingerichtet und kann von mehreren Sicherungen
-genutzt werden. Gespeichert in /etc/filebox/rclone.conf (nur für
+genutzt werden. Gespeichert in /etc/hortl/rclone.conf (nur für
 root lesbar). Die Daten selbst verschlüsselt restic schon auf dem
 Pi - der Dienst sieht nur unlesbare Dateien.
 
@@ -534,7 +534,7 @@ DIENSTKONTEN
 
 Programme auf dem Pi (Paperless, Nextcloud, Jellyfin, Syncthing,
 ...) laufen unter einem eigenen Linux-Konto. Damit sie Dateien der
-Shares lesen und schreiben können, nimmt filebox dieses Konto in
+Shares lesen und schreiben können, nimmt hortl dieses Konto in
 die Gruppe "smbdata" auf - der gehören alle Share-Ordner.
 
 Wichtig zu wissen
@@ -542,7 +542,7 @@ Wichtig zu wissen
     Die Rechte pro Share gelten nur für die Anmeldung über das
     Netzwerk, nicht für Programme auf dem Pi.
   - Die Gruppe wirkt erst nach einem Neustart des Programms.
-    Gibt es einen gleichnamigen systemd-Dienst, bietet filebox
+    Gibt es einen gleichnamigen systemd-Dienst, bietet hortl
     den Neustart an.
   - Das Programm sollte mit umask 002 arbeiten, damit seine neuen
     Dateien für die Gruppe schreibbar sind. Sonst können Windows-
@@ -552,7 +552,7 @@ Wichtig zu wissen
 Einträge
   <name>   Konto mit Zugriff. Auswählen = Zugriff entziehen.
            "(von Hand eingetragen)": wurde außerhalb von
-           filebox zu smbdata hinzugefügt.
+           hortl zu smbdata hinzugefügt.
   +        Konto auswählen; bekannte Dienste stehen oben.
            Unter "=" kann ein Name eingetippt werden.
   Docker   Container haben kein Konto auf dem Pi. Sie bekommen
@@ -591,7 +591,7 @@ Sicherheit
   Aushängen. Eine zusätzliche Datenpartition auf der Boot-SSD
   (z. B. /dev/nvme0n1p3) kann aber eingebunden werden. Vor jeder
   Änderung an /etc/fstab wird die alte Datei als
-  /etc/fstab.filebox.bak gesichert.
+  /etc/fstab.hortl.bak gesichert.
 """
 
 DISK_MOUNT = r"""
@@ -604,7 +604,7 @@ zuerst "Vorbereiten".
 
 Ablauf
   1. Ordner wählen, z. B. /mnt/daten (unter /mnt, /media, /srv).
-  2. filebox trägt die Platte über ihre UUID in /etc/fstab ein.
+  2. hortl trägt die Platte über ihre UUID in /etc/fstab ein.
      Die UUID ändert sich nicht, auch wenn die Platte an einem
      anderen USB-Anschluss steckt.
   3. Die Platte wird sofort eingehängt. Klappt das nicht, wird
@@ -639,9 +639,9 @@ Ablauf
               angeschlossen werden soll.
   3. Namen vergeben (z. B. daten).
   4. Zur Bestätigung den Gerätenamen eintippen (z. B. sda).
-  5. filebox löscht alte Partitionen, legt eine neue Partition
+  5. hortl löscht alte Partitionen, legt eine neue Partition
      über die ganze Platte an und formatiert sie.
-  6. Danach bietet filebox das Einbinden an.
+  6. Danach bietet hortl das Einbinden an.
 
 Bei ext4 wird kein Platz für root reserviert (-m 0) - auf einer
 reinen Datenplatte steht so der ganze Platz zur Verfügung.
@@ -665,7 +665,7 @@ Dauerhaft
 
 Liegen Shares oder Sicherungen auf der Platte, wird gewarnt: Die
 Shares sind dann nicht erreichbar, die Sicherungen schlagen fehl.
-Ist die Platte noch in Benutzung (offene Dateien), kann filebox
+Ist die Platte noch in Benutzung (offene Dateien), kann hortl
 Samba kurz anhalten - verbundene Rechner werden dabei getrennt.
 
 Die Daten auf der Platte bleiben in jedem Fall unverändert.
