@@ -1,5 +1,7 @@
 # hortl
 
+[![CI](https://github.com/hortl/hortl/actions/workflows/ci.yml/badge.svg)](https://github.com/hortl/hortl/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/hortl/hortl)](https://github.com/hortl/hortl/releases) [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
+
 🇩🇪 [Deutsche Version](README.de.md)
 
 A lean Samba file server for Debian (Debian, Ubuntu, Raspberry Pi OS), configured through
