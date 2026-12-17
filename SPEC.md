@@ -26,6 +26,11 @@ und Protokoll der Anmeldungen.
 **Seit v2.0:** Cloud-Sicherung zu jedem rclone-Dienst (Job-Art `cloud`; Jobs `pcloud` aus 1.x werden beim Laden übernommen).
 **Seit v2.1:** Name `hortl` (vorher `filebox`, davor `smb-config`). `install.sh` zieht ältere
 Installationen um; die restic-Markierung der Stände bleibt `filebox`.
+**Seit v2.2:** Oberfläche zweisprachig (Deutsch/Englisch): Originaltexte deutsch als `_("...")`,
+Übersetzungen in `hortl/locale/<sprache>.po`, Hilfetexte in `help_<sprache>.py`; Sprache in
+`config.json` (`language`, Altbestand = `de`), Wechsel startet hortl neu (`os.execv`).
+Lizenz GPL-3.0-or-later; Haftungsausschluss muss beim ersten Start bestätigt werden
+(`accepted_terms`, Version in `about.TERMS_VERSION`).
 
 **Später (v2+):** Papierkorb pro Share, CLI-Modus für die übrigen Funktionen, Time-Machine-Shares,
 Benachrichtigung bei fehlgeschlagener Sicherung (E-Mail/ntfy), weitere Sicherungsziele.
@@ -312,7 +317,9 @@ Samba kann nie mehr erlauben als Linux. Damit das Rechte-Modell **nur** in Samba
 ```
 hortl/
 ├── SPEC.md
-├── README.md
+├── README.md               # Englisch; README.de.md Deutsch
+├── LICENSE                 # GPL-3.0
+├── tools/i18n.py           # Übersetzungen prüfen/aktualisieren
 ├── install.sh              # kopiert nach /opt/hortl, Link /usr/local/sbin/hortl
 ├── uninstall.sh
 ├── hortl/
@@ -324,6 +331,10 @@ hortl/
 │   ├── system.py           # useradd, smbpasswd, testparm, systemctl, chmod … (einzige Stelle mit subprocess)
 │   ├── apply.py            # Apply-Pipeline inkl. Backup/Rollback
 │   ├── ui.py               # whiptail-Wrapper (menu, inputbox, passwordbox, checklist, yesno, msgbox)
+│   ├── i18n.py             # Sprachwahl und _() (liest locale/*.po)
+│   ├── about.py            # Lizenz, Haftungsausschluss, Info-Seite
+│   ├── help.py, help_en.py # Hilfetexte der Menüs
+│   ├── locale/en.po        # englische Übersetzung
 │   └── menus/              # shares.py, users.py, groups.py, globals.py, wsdd.py, status.py, backup.py
 └── tests/                  # pytest: render, model, importer, validate (laufen auch unter Windows)
 ```

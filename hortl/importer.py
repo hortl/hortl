@@ -1,5 +1,8 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Import einer bestehenden smb.conf beim ersten Start (SPEC Abschnitt 5)."""
 from __future__ import annotations
+
+from .i18n import _
 
 import shlex
 from typing import Callable
@@ -188,7 +191,7 @@ def import_globals(opts: dict, g: Globals, report: list) -> None:
         if key in opts:
             if opts[key].strip().upper() not in ("SMB2_02", "SMB2_10", "SMB2", "SMB3",
                                                  "SMB3_00", "SMB3_02", "SMB3_11"):
-                report.append(f"Mindestprotokoll '{opts[key]}' ersetzt durch SMB2 (SMB1 bleibt aus)")
+                report.append(_("Mindestprotokoll '{opts}' ersetzt durch SMB2 (SMB1 bleibt aus)").format(opts=opts[key]))
             g.min_protocol = _min_protocol(take(key))
     for key in ("server smb encrypt", "smb encrypt"):
         if key in opts:
@@ -218,7 +221,7 @@ def import_globals(opts: dict, g: Globals, report: list) -> None:
              if k not in consumed and k not in GLOBAL_IGNORED and not k.startswith("idmap config")}
     g.extra = extra
     if extra:
-        report.append("Weitere globale Optionen übernommen: " + ", ".join(extra))
+        report.append(_("Weitere globale Optionen übernommen: ") + ", ".join(extra))
 
 
 def import_config(
@@ -262,12 +265,12 @@ def import_config(
                     members = group_members(gname) or []
                     cfg.groups.append(Group(name=gname, managed=False, members=list(members)))
 
-    report.append(f"{len(cfg.shares)} Share(s) übernommen")
-    report.append(f"{len(cfg.users)} Samba-Benutzer übernommen")
+    report.append(_("{n_shares} Share(s) übernommen").format(n_shares=len(cfg.shares)))
+    report.append(_("{n_users} Samba-Benutzer übernommen").format(n_users=len(cfg.users)))
     if cfg.groups:
-        report.append(f"{len(cfg.groups)} Gruppe(n) übernommen")
+        report.append(_("{n_groups} Gruppe(n) übernommen").format(n_groups=len(cfg.groups)))
     if skipped:
-        report.append("Nicht übernommen: " + ", ".join(f"[{s}]" for s in skipped))
+        report.append(_("Nicht übernommen: ") + ", ".join(f"[{s}]" for s in skipped))
     if dropped_any:
-        report.append("Ersetzt durch hortl-Standard: " + ", ".join(sorted(dropped_any)))
+        report.append(_("Ersetzt durch hortl-Standard: ") + ", ".join(sorted(dropped_any)))
     return cfg, report + global_report

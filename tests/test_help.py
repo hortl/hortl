@@ -1,4 +1,6 @@
 """Tests für die Hilfetexte und den Hilfe-Eintrag in Menüs."""
+import os
+os.environ["HORTL_LANG"] = "de"  # Tests prüfen die deutschen Originaltexte
 import pathlib
 import unittest
 

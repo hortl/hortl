@@ -4,6 +4,8 @@
   (Custom HTML) einfügen. Alle Stile sind auf .hortl begrenzt und verändern das
   Theme nicht. Kein JavaScript nötig.
   Vor dem Veröffentlichen "GITHUB-NAME" durch den eigenen GitHub-Namen ersetzen.
+  Englische Fassung: hortl-documentation.html
+  SPDX-License-Identifier: GPL-3.0-or-later
 -->
 <style>
 .hortl{--hortl-accent:#0f766e;--hortl-accent-soft:#e6f4f2;--hortl-ink:#1f2937;--hortl-muted:#5b6472;--hortl-line:#dfe3e8;--hortl-code-bg:#0f172a;--hortl-code-ink:#e2e8f0;--hortl-warn:#b45309;--hortl-warn-soft:#fdf3e2;--hortl-danger:#b91c1c;--hortl-danger-soft:#fdecec;color:var(--hortl-ink);line-height:1.65;max-width:860px;margin:0 auto}
@@ -57,7 +59,7 @@
 <h1>hortl</h1>
 <p>Der schlanke Fileserver für Debian – und perfekt für den Raspberry Pi. Freigaben, Benutzer, Rechte, Platten und verschlüsselte Backups – eingerichtet über übersichtliche Menüs im Stil von <code>raspi-config</code>, ganz ohne Handarbeit an der <code>smb.conf</code>.</p>
 <pre><code>curl -fsSL https://raw.githubusercontent.com/GITHUB-NAME/hortl/main/get.sh | sudo sh</code></pre>
-<small>Version 2.1 · Ein Befehl auf dem Server – danach <code>sudo hortl</code> starten. · <a href="https://hortl.de" style="color:#fff">hortl.de</a></small>
+<small>Version 2.2 · Ein Befehl auf dem Server – danach <code>sudo hortl</code> starten. · Deutsch &amp; English · Freie Software (GPL-3.0) · <a href="https://hortl.de" style="color:#fff">hortl.de</a></small>
 </div>
 
 <ul class="hortl-features">
@@ -86,6 +88,7 @@
 <li><a href="#hortl-dateien">Wichtige Dateien</a></li>
 <li><a href="#hortl-update">Update und Deinstallation</a></li>
 <li><a href="#hortl-faq">Fehlerbehebung &amp; FAQ</a></li>
+<li><a href="#hortl-lizenz">Lizenz und Haftungsausschluss</a></li>
 </ol>
 </nav>
 
@@ -116,7 +119,7 @@
 <p>Ganz ohne Rückfragen (z. B. für automatisierte Einrichtungen):</p>
 <pre><code>curl -fsSL https://raw.githubusercontent.com/GITHUB-NAME/hortl/main/get.sh | sudo sh -s -- --yes</code></pre>
 <p>Eine bestimmte Version statt des neuesten Stands:</p>
-<pre><code>curl -fsSL https://raw.githubusercontent.com/GITHUB-NAME/hortl/main/get.sh | sudo HORTL_REF=v2.1.0 sh</code></pre>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/GITHUB-NAME/hortl/main/get.sh | sudo HORTL_REF=v2.2.0 sh</code></pre>
 <div class="hortl-note">
 <p><strong>Erst lesen, dann ausführen?</strong> Gute Gewohnheit bei Skripten aus dem Internet. So geht es in zwei Schritten:</p>
 <pre><code>curl -fsSLO https://raw.githubusercontent.com/GITHUB-NAME/hortl/main/get.sh
@@ -137,6 +140,7 @@ sudo ./install.sh</code></pre>
 hortl --dry-run     <span class="hortl-c"># Probelauf: zeigt alles, ändert nichts</span></code></pre>
 
 <div class="hortl-note">
+<p><strong>Erster Start:</strong> hortl fragt nach der Sprache (Deutsch oder English) und zeigt einmal den <a href="#hortl-lizenz">Haftungsausschluss</a>, der bestätigt werden muss.</p>
 <p><strong>Samba war schon eingerichtet?</strong> Beim ersten Start übernimmt hortl die vorhandenen Freigaben aus der bestehenden <code>/etc/samba/smb.conf</code>. Die Originaldatei wird unter <code>/var/backups/hortl/smb.conf.original</code> aufbewahrt.</p>
 </div>
 
@@ -221,6 +225,12 @@ hortl --dry-run     <span class="hortl-c"># Probelauf: zeigt alles, ändert nich
 
 <h3><span class="hortl-menu">8</span> Datenträger</h3>
 <p>Platten einbinden, vorbereiten, aushängen und Speicherplatz – siehe nächster Abschnitt.</p>
+
+<h3><span class="hortl-menu">9</span> Sprache</h3>
+<p>Wechselt die Sprache der Oberfläche zwischen Deutsch und English. hortl startet danach kurz neu; die Einstellungen bleiben unverändert.</p>
+
+<h3><span class="hortl-menu">0</span> Über hortl</h3>
+<p>Version, Lizenz und Haftungsausschluss sowie die Adresse der Website.</p>
 
 <h2 id="hortl-datentraeger">6. Datenträger</h2>
 <table>
@@ -429,5 +439,23 @@ Im Browser anmelden und den Zugriff erlauben. Den ausgegebenen Block zwischen <c
 <summary>Ist hortl ein NAS-Betriebssystem wie OpenMediaVault?</summary>
 <p>Nein – und das ist Absicht. hortl installiert kein eigenes System und keine Weboberfläche, sondern richtet nur Samba sauber auf deinem vorhandenen Debian-System ein. Alles bleibt Standard-Linux: Entfernt man hortl, läuft Samba einfach weiter.</p>
 </details>
+
+<details>
+<summary>Gibt es hortl auch in anderen Sprachen?</summary>
+<p>hortl spricht Deutsch und Englisch (<span class="hortl-menu">9 Sprache</span>). Weitere Sprachen lassen sich ohne Programmierkenntnisse ergänzen: Die Texte liegen im verbreiteten gettext-Format (<code>.po</code>), das sich z. B. mit Poedit bearbeiten lässt. Beiträge sind willkommen.</p>
+</details>
+
+<h2 id="hortl-lizenz">15. Lizenz und Haftungsausschluss</h2>
+<p>hortl ist freie Software unter der <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GNU General Public License, Version 3 oder neuer</a> (GPL-3.0-or-later). Du darfst hortl kostenlos nutzen – privat wie beruflich –, verändern und weitergeben. Veränderte Fassungen müssen unter derselben Lizenz offenbleiben.</p>
+<div class="hortl-danger">
+<p><strong>Haftungsausschluss:</strong> hortl wird <strong>ohne jede Gewährleistung</strong> bereitgestellt, auch ohne die Gewährleistung der Marktreife oder der Eignung für einen bestimmten Zweck. Die Nutzung erfolgt auf eigene Verantwortung.</p>
+<p>hortl ändert Systemdateien (<code>smb.conf</code>, <code>/etc/fstab</code>, Benutzerkonten), formatiert auf Wunsch Datenträger und richtet Datensicherungen ein. Fehler – in hortl, im System oder bei der Bedienung – können zu Datenverlust führen. Deshalb:</p>
+<ul>
+<li>Sichere deine Daten, bevor du Platten einbindest oder formatierst.</li>
+<li>Prüfe regelmäßig, ob sich deine Sicherungen wiederherstellen lassen.</li>
+<li>Bewahre die Schlüssel der Sicherungen getrennt vom Server auf.</li>
+</ul>
+</div>
+<p>Beim ersten Start muss dieser Hinweis bestätigt werden; nachlesen lässt er sich jederzeit unter <span class="hortl-menu">0 Über hortl</span>. Den vollständigen Lizenztext enthält die Datei <code>LICENSE</code> im Projekt.</p>
 
 </div>

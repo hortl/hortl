@@ -1,3 +1,5 @@
+import os
+os.environ["HORTL_LANG"] = "de"  # Tests prüfen die deutschen Originaltexte
 import unittest
 
 from hortl.model import ALL_USERS, READ, WRITE, Config, Share

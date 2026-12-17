@@ -1,9 +1,12 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Dünner Wrapper um whiptail (wie raspi-config).
 
 whiptail zeichnet auf das Terminal und gibt die Auswahl auf stderr aus.
 Rückgabe None bedeutet: Abbrechen/Zurück/ESC.
 """
 from __future__ import annotations
+
+from .i18n import _
 
 import os
 import shutil
@@ -58,7 +61,7 @@ class UI:
         return proc.returncode, proc.stderr
 
     # ---- Dialoge ------------------------------------------------------
-    def menu(self, text, items, default=None, ok="Auswählen", cancel="Zurück", title=None,
+    def menu(self, text, items, default=None, ok=_("Auswählen"), cancel=_("Zurück"), title=None,
              help=None):
         """items: [(tag, beschreibung)] -> tag | None
 
@@ -67,7 +70,7 @@ class UI:
         """
         items = list(items)
         if help:
-            items.append((HELP_TAG, "Hilfe - Erklärung dieses Menüs"))
+            items.append((HELP_TAG, _("Hilfe - Erklärung dieses Menüs")))
         text_width = max(len(line) for line in text.split("\n"))
         while True:
             h, w, lh = self._size(text.count("\n"), text_width)
@@ -81,7 +84,7 @@ class UI:
             if rc != 0:
                 return None
             if help and out == HELP_TAG:
-                self.textbox(help.strip("\n"), title="Hilfe - " + (title or self.title))
+                self.textbox(help.strip("\n"), title=_("Hilfe - ") + (title or self.title))
                 default = HELP_TAG
                 continue
             return out
@@ -89,22 +92,22 @@ class UI:
     def inputbox(self, text, init="", title=None):
         # Höhe wächst mit dem Text: Rahmen + Eingabefeld + Buttons brauchen ~9 Zeilen
         h, w = self._box_size(text, buttons=9)
-        rc, out = self._run(["--ok-button", "OK", "--cancel-button", "Abbrechen",
+        rc, out = self._run(["--ok-button", "OK", "--cancel-button", _("Abbrechen"),
                              "--inputbox", text, h, w, init], title)
         return out.strip() if rc == 0 else None
 
     def passwordbox(self, text, title=None):
         h, w = self._box_size(text, buttons=9)
-        rc, out = self._run(["--ok-button", "OK", "--cancel-button", "Abbrechen",
+        rc, out = self._run(["--ok-button", "OK", "--cancel-button", _("Abbrechen"),
                              "--passwordbox", text, h, w], title)
         return out if rc == 0 else None
 
-    def yesno(self, text, yes="Ja", no="Nein", default_no=False, title=None) -> bool:
+    def yesno(self, text, yes=_("Ja"), no=_("Nein"), default_no=False, title=None) -> bool:
         h, w = self._box_size(text)
         args = ["--yes-button", yes, "--no-button", no]
         if default_no:
             args.append("--defaultno")
-        rc, _ = self._run(args + ["--yesno", text, h, w], title)
+        rc, _x = self._run(args + ["--yesno", text, h, w], title)
         return rc == 0
 
     def msgbox(self, text, title=None):
@@ -119,7 +122,7 @@ class UI:
     def checklist(self, text, items, title=None):
         """items: [(tag, beschreibung, an)] -> [tags] | None"""
         h, w, lh = self._size(text.count("\n"))
-        args = ["--ok-button", "OK", "--cancel-button", "Abbrechen",
+        args = ["--ok-button", "OK", "--cancel-button", _("Abbrechen"),
                 "--separate-output", "--checklist", text, h, w, lh]
         for tag, desc, on in items:
             args += [tag, desc, "ON" if on else "OFF"]
@@ -129,7 +132,7 @@ class UI:
     def radiolist(self, text, items, title=None):
         """items: [(tag, beschreibung, an)] -> tag | None"""
         h, w, lh = self._size(text.count("\n"))
-        args = ["--ok-button", "OK", "--cancel-button", "Abbrechen",
+        args = ["--ok-button", "OK", "--cancel-button", _("Abbrechen"),
                 "--radiolist", text, h, w, lh]
         for tag, desc, on in items:
             args += [tag, desc, "ON" if on else "OFF"]
@@ -137,11 +140,11 @@ class UI:
         return out if rc == 0 and out else None
 
     def textbox(self, content, title=None):
-        h, w, _ = self._size()
+        h, w, _x = self._size()
         fd, path = tempfile.mkstemp(prefix="hortl-", suffix=".txt")
         try:
             with os.fdopen(fd, "w", encoding="utf-8") as fh:
-                fh.write(content if content.strip() else "(keine Ausgabe)")
+                fh.write(content if content.strip() else _("(keine Ausgabe)"))
             self._run(["--ok-button", "OK", "--scrolltext", "--textbox", path, h, w], title)
         finally:
             os.remove(path)
@@ -156,8 +159,8 @@ class UI:
         if title:
             print(f"== {title} ==\n")
         print(text)
-        print("\nEinfügen, danach Enter auf einer leeren Zeile "
-              "(nichts eingeben + Enter = abbrechen):\n")
+        print(_("\nEinfügen, danach Enter auf einer leeren Zeile "
+              "(nichts eingeben + Enter = abbrechen):\n"))
         lines = []
         while True:
             try:
@@ -181,17 +184,18 @@ class UI:
             error = validator(value)
             if error is None:
                 return value
-            self.msgbox(error, title="Ungültige Eingabe")
+            self.msgbox(error, title=_("Ungültige Eingabe"))
 
     def ask_password(self, who: str, validator):
         while True:
-            first = self.passwordbox(f"Samba-Passwort für '{who}':\n(mind. 8 Zeichen)")
+            first = self.passwordbox(_("Samba-Passwort für '{who}':\n"
+                                       "(mind. 8 Zeichen)").format(who=who))
             if first is None:
                 return None
-            second = self.passwordbox(f"Samba-Passwort für '{who}' wiederholen:")
+            second = self.passwordbox(_("Samba-Passwort für '{who}' wiederholen:").format(who=who))
             if second is None:
                 return None
             error = validator(first, second)
             if error is None:
                 return first
-            self.msgbox(error, title="Passwort")
+            self.msgbox(error, title=_("Passwort"))

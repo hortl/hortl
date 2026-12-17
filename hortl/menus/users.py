@@ -1,5 +1,8 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Menü 2: Benutzer."""
 from __future__ import annotations
+
+from ..i18n import _
 
 from .. import help as HELP
 from .. import validate
@@ -11,8 +14,8 @@ SERVICES = "D"
 
 
 def _label(user: User) -> str:
-    kind = "Samba-Benutzer" if user.managed else "Linux-Benutzer"
-    state = "" if user.enabled else "  [gesperrt]"
+    kind = _("Samba-Benutzer") if user.managed else _("Linux-Benutzer")
+    state = "" if user.enabled else _("  [gesperrt]")
     return kind + state
 
 
@@ -20,12 +23,12 @@ def menu(app) -> None:
     last = None
     while True:
         items = [(u.name, _label(u)) for u in sorted(app.cfg.users, key=lambda u: u.name)]
-        items += [(NEW, "Neuen Benutzer anlegen"),
-                  (ENABLE_LINUX, "Vorhandenen Linux-Benutzer für Samba freischalten"),
-                  (SERVICES, "Dienstkonten: Programmen (z. B. Paperless) Dateizugriff geben")]
-        choice = app.ui.menu("Benutzer melden sich unter Windows mit Name und Samba-Passwort\n"
-                             "an. Benutzer wählen = bearbeiten.",
-                             items, default=last, title="Benutzer", help=HELP.USERS)
+        items += [(NEW, _("Neuen Benutzer anlegen")),
+                  (ENABLE_LINUX, _("Vorhandenen Linux-Benutzer für Samba freischalten")),
+                  (SERVICES, _("Dienstkonten: Programmen (z. B. Paperless) Dateizugriff geben"))]
+        choice = app.ui.menu(_("Benutzer melden sich unter Windows mit Name und Samba-Passwort\n"
+                             "an. Benutzer wählen = bearbeiten."),
+                             items, default=last, title=_("Benutzer"), help=HELP.USERS)
         if choice is None:
             return
         last = choice
@@ -44,10 +47,10 @@ def _ask_groups(app, user: str, current: list) -> list | None:
     if not app.cfg.groups:
         return []
     return app.ui.checklist(
-        f"Gruppen für '{user}' (Leertaste = an/aus):",
-        [(g.name, f"{len(g.members)} Mitglied(er)", g.name in current)
+        _("Gruppen für '{user}' (Leertaste = an/aus):").format(user=user),
+        [(g.name, _("{n} Mitglied(er)").format(n=len(g.members)), g.name in current)
          for g in sorted(app.cfg.groups, key=lambda g: g.name)],
-        title="Gruppen")
+        title=_("Gruppen"))
 
 
 def _set_groups(app, user: str, wanted: list) -> None:
@@ -61,23 +64,25 @@ def _set_groups(app, user: str, wanted: list) -> None:
 
 
 def _hint_rights(app, name: str) -> None:
-    app.ui.msgbox(f"Benutzer '{name}' ist eingerichtet.\n\n"
-                  "Zugriff auf Shares vergibst du unter\n"
-                  "  1 Shares -> <Share> -> Rechte\n"
-                  "(direkt oder über eine Gruppe).\n\n"
-                  "Unter Windows meldet sich der Benutzer mit diesem Namen und "
-                  "dem Samba-Passwort an.")
+    app.ui.msgbox(_("Benutzer '{name}' ist eingerichtet.\n"
+                    "\n"
+                    "Zugriff auf Shares vergibst du unter\n"
+                    "  1 Shares -> <Share> -> Rechte\n"
+                    "(direkt oder über eine Gruppe).\n"
+                    "\n"
+                    "Unter Windows meldet sich der Benutzer mit diesem Namen und dem Samba-Passwort an.").format(name=name))
 
 
 def create(app) -> None:
     ui = app.ui
-    name = ui.ask_valid("Benutzername (Kleinbuchstaben, z. B. anna):",
-                        lambda n: validate.user_name(n, app.cfg), title="Neuer Benutzer")
+    name = ui.ask_valid(_("Benutzername (Kleinbuchstaben, z. B. anna):"),
+                        lambda n: validate.user_name(n, app.cfg), title=_("Neuer Benutzer"))
     if name is None:
         return
     if app.system.user_exists(name):
-        if ui.yesno(f"Ein Linux-Benutzer '{name}' existiert bereits.\n\n"
-                    "Diesen Benutzer für Samba freischalten?"):
+        if ui.yesno(_("Ein Linux-Benutzer '{name}' existiert bereits.\n"
+                      "\n"
+                      "Diesen Benutzer für Samba freischalten?").format(name=name)):
             enable_linux_user(app, name)
         return
     password = ui.ask_password(name, validate.password)
@@ -105,12 +110,12 @@ def enable_linux_user(app, name: str | None = None) -> None:
     if name is None:
         candidates = [u for u in app.system.linux_users() if not app.cfg.find_user(u)]
         if not candidates:
-            ui.msgbox("Es gibt keine weiteren Linux-Benutzer (UID ab 1000), die "
-                      "freigeschaltet werden könnten.")
+            ui.msgbox(_("Es gibt keine weiteren Linux-Benutzer (UID ab 1000), die "
+                      "freigeschaltet werden könnten."))
             return
-        name = ui.menu("Welchen Linux-Benutzer für Samba freischalten?\n"
-                       "Er erhält zusätzlich ein Samba-Passwort.",
-                       [(u, "Linux-Benutzer") for u in candidates], title="Freischalten",
+        name = ui.menu(_("Welchen Linux-Benutzer für Samba freischalten?\n"
+                       "Er erhält zusätzlich ein Samba-Passwort."),
+                       [(u, _("Linux-Benutzer")) for u in candidates], title=_("Freischalten"),
                        help=HELP.USERS)
         if name is None:
             return
@@ -135,44 +140,46 @@ def edit(app, name: str) -> None:
             return
         groups = app.cfg.groups_of(name)
         items = [
-            ("Passwort", "Samba-Passwort ändern"),
-            ("Gruppen", ", ".join(groups) or "(keine)"),
-            ("Sperren" if user.enabled else "Entsperren",
-             "Anmeldung vorübergehend verhindern" if user.enabled else "Anmeldung wieder erlauben"),
-            ("Löschen", "Benutzer entfernen (Dateien bleiben erhalten)"),
+            (_("Passwort"), _("Samba-Passwort ändern")),
+            (_("Gruppen"), ", ".join(groups) or _("(keine)")),
+            (_("Sperren") if user.enabled else _("Entsperren"),
+             _("Anmeldung vorübergehend verhindern") if user.enabled else _("Anmeldung wieder erlauben")),
+            (_("Löschen"), _("Benutzer entfernen (Dateien bleiben erhalten)")),
         ]
-        choice = ui.menu(f"Benutzer '{name}' ({_label(user)})\n"
-                         "Passwort, Gruppen und Sperre verwalten.", items, default=last,
-                         title="Benutzer bearbeiten", help=HELP.USER_EDIT)
+        choice = ui.menu(_("Benutzer '{name}' ({label})\n"
+                           "Passwort, Gruppen und Sperre verwalten.").format(name=name, label=_label(user)), items, default=last,
+                         title=_("Benutzer bearbeiten"), help=HELP.USER_EDIT)
         if choice is None:
             return
         last = choice
 
-        if choice == "Passwort":
+        if choice == _("Passwort"):
             password = ui.ask_password(name, validate.password)
             if password is not None and app.run_cmd(app.system.set_samba_password, name, password):
-                ui.msgbox("Passwort geändert.")
-        elif choice == "Gruppen":
+                ui.msgbox(_("Passwort geändert."))
+        elif choice == _("Gruppen"):
             wanted = _ask_groups(app, name, groups)
             if wanted is None:
                 continue
             if not app.cfg.groups:
-                ui.msgbox("Es gibt noch keine Gruppen (Menü 3).")
+                ui.msgbox(_("Es gibt noch keine Gruppen (Menü 3)."))
                 continue
             _set_groups(app, name, wanted)
             app.commit()
-        elif choice in ("Sperren", "Entsperren"):
-            enable = choice == "Entsperren"
+        elif choice in (_("Sperren"), _("Entsperren")):
+            enable = choice == _("Entsperren")
             if app.run_cmd(app.system.samba_enable, name, enable):
                 user.enabled = enable
                 app.commit()
-        elif choice == "Löschen":
-            text = f"Benutzer '{name}' wirklich löschen?\n\nEr verliert alle Share-Rechte. "
+        elif choice == _("Löschen"):
+            text = _("Benutzer '{name}' wirklich löschen?\n"
+                     "\n"
+                     "Er verliert alle Share-Rechte. ").format(name=name)
             if user.managed:
-                text += "Das Linux-Konto wird ebenfalls entfernt. "
+                text += _("Das Linux-Konto wird ebenfalls entfernt. ")
             else:
-                text += "Das Linux-Konto bleibt bestehen, nur der Samba-Zugang wird entfernt. "
-            text += "Dateien auf den Shares bleiben erhalten."
+                text += _("Das Linux-Konto bleibt bestehen, nur der Samba-Zugang wird entfernt. ")
+            text += _("Dateien auf den Shares bleiben erhalten.")
             if not ui.yesno(text, default_no=True):
                 continue
             app.run_cmd(app.system.samba_delete, name)

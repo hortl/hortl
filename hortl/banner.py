@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Textgrafik-Titel (Figlet-Stil "standard", ohne externe Abhängigkeit)."""
 from __future__ import annotations
 

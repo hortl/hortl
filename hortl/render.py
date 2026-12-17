@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Erzeugt den Text der smb.conf aus der Konfiguration (ohne Seiteneffekte)."""
 from __future__ import annotations
 

@@ -1,0 +1,3749 @@
+# hortl - en
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+#: hortl/__main__.py:153
+msgid "Probelauf: nichts am System ändern, Befehle nur anzeigen"
+msgstr "Dry run: change nothing on the system, only show the commands"
+
+#: hortl/__main__.py:156
+msgid "BEFEHL"
+msgstr "COMMAND"
+
+#: hortl/__main__.py:157
+msgid "Datensicherung (für systemd/Skripte)"
+msgstr "Backup (for systemd/scripts)"
+
+#: hortl/__main__.py:158
+msgid "AKTION"
+msgstr "ACTION"
+
+#: hortl/__main__.py:160
+msgid "eine Sicherung jetzt ausführen"
+msgstr "run a backup now"
+
+#: hortl/__main__.py:161
+msgid "Name der Sicherung"
+msgstr "Name of the backup"
+
+#: hortl/__main__.py:162
+msgid "Status aller Sicherungen anzeigen"
+msgstr "Show the status of all backups"
+
+#: hortl/__main__.py:163
+msgid "smb.conf und Sicherungs-Timer aus der Konfiguration neu erzeugen (z. B. nach einem Update)"
+msgstr "Regenerate smb.conf and backup timers from the configuration (e.g. after an update)"
+
+#: hortl/__main__.py:173
+msgid "whiptail fehlt: sudo apt install whiptail"
+msgstr "whiptail is missing: sudo apt install whiptail"
+
+#: hortl/__main__.py:176
+msgid "Samba ist nicht installiert: sudo apt install samba"
+msgstr "Samba is not installed: sudo apt install samba"
+
+#: hortl/__main__.py:179
+msgid "Bitte mit Root-Rechten starten:  sudo hortl"
+msgstr "Please run as root:  sudo hortl"
+
+#: hortl/__main__.py:225
+msgid "Probelauf beendet. Es wurde nichts am System geändert.\n"
+msgstr "Dry run finished. Nothing on the system was changed.\n"
+
+#: hortl/__main__.py:72
+msgid ""
+"\n"
+"\n"
+"Das Original wird gesichert unter\n"
+"  {original_backup}\n"
+"\n"
+"Jetzt übernehmen und die smb.conf neu erzeugen?"
+msgstr ""
+"\n"
+"\n"
+"The original is saved as\n"
+"  {original_backup}\n"
+"\n"
+"Take it over now and generate a new smb.conf?"
+
+#: hortl/__main__.py:78
+msgid "Übernehmen"
+msgstr "Take over"
+
+#: hortl/__main__.py:78 hortl/about.py:52 hortl/app.py:160
+msgid "Beenden"
+msgstr "Quit"
+
+#: hortl/__main__.py:78
+msgid "Erster Start"
+msgstr "First start"
+
+#: hortl/__main__.py:98
+msgid "Keine Sicherungen eingerichtet."
+msgstr "No backups set up."
+
+#: hortl/__main__.py:101 hortl/menus/databackup.py:95
+msgid "noch nie gelaufen"
+msgstr "never run"
+
+#: hortl/__main__.py:103
+msgid "pausiert"
+msgstr "paused"
+
+#: hortl/__main__.py:115
+msgid "Bitte mit Root-Rechten starten."
+msgstr "Please run as root."
+
+#: hortl/__main__.py:132
+msgid "Bitte mit Root-Rechten starten:  sudo hortl apply"
+msgstr "Please run as root:  sudo hortl apply"
+
+#: hortl/__main__.py:143
+msgid "Hinweise von testparm:\n"
+msgstr "Notes from testparm:\n"
+
+#: hortl/__main__.py:144
+msgid "smb.conf neu erzeugt, {n_backup_jobs} Sicherung(en) eingerichtet."
+msgstr "smb.conf regenerated, {n_backup_jobs} backup(s) set up."
+
+#: hortl/__main__.py:228
+msgid ""
+"\n"
+"Diese Befehle wären ausgeführt worden:"
+msgstr ""
+"\n"
+"These commands would have been run:"
+
+#: hortl/__main__.py:92 hortl/__main__.py:128
+msgid "{APP_NAME} ist noch nicht eingerichtet (sudo hortl)."
+msgstr "{APP_NAME} is not set up yet (sudo hortl)."
+
+#: hortl/__main__.py:111
+msgid "Keine Sicherung namens '{job}'."
+msgstr "No backup named '{job}'."
+
+#: hortl/__main__.py:151
+msgid "{APP_NAME}: Samba-Shares, -Benutzer und -Rechte im Stil von raspi-config verwalten."
+msgstr "{APP_NAME}: manage Samba shares, users and permissions in the style of raspi-config."
+
+#: hortl/__main__.py:191
+msgid "  [PROBELAUF - keine Änderungen am System]"
+msgstr "  [DRY RUN - no changes to the system]"
+
+#: hortl/__main__.py:226
+msgid "Erzeugte smb.conf: {path}"
+msgstr "Generated smb.conf: {path}"
+
+#: hortl/__main__.py:34
+msgid "{APP_NAME} läuft bereits in einem anderen Terminal."
+msgstr "{APP_NAME} is already running in another terminal."
+
+#: hortl/__main__.py:65
+msgid ""
+"Willkommen bei {APP_NAME}!\n"
+"\n"
+"{APP_NAME} übernimmt ab jetzt die Verwaltung der smb.conf.\n"
+"Die bestehende Konfiguration wurde eingelesen:\n"
+"\n"
+"  - "
+msgstr ""
+"Welcome to {APP_NAME}!\n"
+"\n"
+"From now on {APP_NAME} manages the smb.conf.\n"
+"The existing configuration has been read:\n"
+"\n"
+"  - "
+
+#: hortl/__main__.py:103 hortl/menus/databackup.py:100
+msgid "täglich {time}"
+msgstr "daily {time}"
+
+#: hortl/__main__.py:140
+msgid "Fehler: {exc}"
+msgstr "Error: {exc}"
+
+#: hortl/__main__.py:102 hortl/menus/databackup.py:654
+msgid "FEHLER"
+msgstr "ERROR"
+
+#: hortl/about.py:15
+msgid ""
+"hortl ist freie Software unter der GNU General Public License,\n"
+"Version 3 oder neuer (GPL-3.0-or-later).\n"
+"\n"
+"Die Software wird OHNE JEDE GEWÄHRLEISTUNG bereitgestellt, auch ohne\n"
+"die Gewährleistung der Marktreife oder der Eignung für einen\n"
+"bestimmten Zweck. Die Nutzung erfolgt auf eigene Verantwortung.\n"
+"\n"
+"hortl ändert Systemdateien (smb.conf, /etc/fstab, Benutzerkonten),\n"
+"formatiert auf Wunsch Datenträger und richtet Datensicherungen ein.\n"
+"Fehler - in hortl, im System oder bei der Bedienung - können zu\n"
+"Datenverlust führen. Deshalb:\n"
+"\n"
+" - Sichere deine Daten, bevor du Platten einbindest oder formatierst.\n"
+" - Prüfe regelmäßig, ob sich deine Sicherungen wiederherstellen lassen.\n"
+" - Bewahre die Schlüssel der Sicherungen getrennt vom Server auf."
+msgstr ""
+"hortl is free software under the GNU General Public License,\n"
+"version 3 or later (GPL-3.0-or-later).\n"
+"\n"
+"The software is provided WITHOUT ANY WARRANTY, without even the\n"
+"implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR\n"
+"PURPOSE. You use it at your own risk.\n"
+"\n"
+"hortl changes system files (smb.conf, /etc/fstab, user accounts),\n"
+"formats disks on request and sets up backups. Errors - in hortl,\n"
+"in the system or in operation - can lead to data loss. Therefore:\n"
+"\n"
+" - Back up your data before you mount or format disks.\n"
+" - Check regularly that your backups can be restored.\n"
+" - Keep the keys of your backups separate from the server."
+
+#: hortl/about.py:36
+msgid ""
+"Mit 'Akzeptieren' bestätigst du, dass du diese Bedingungen\n"
+"gelesen hast und hortl auf eigene Verantwortung nutzt."
+msgstr ""
+"By choosing 'Accept' you confirm that you have read these terms\n"
+"and use hortl at your own risk."
+
+#: hortl/about.py:46
+msgid ""
+"Den vollständigen Lizenztext findest du in der Datei LICENSE\n"
+"des Projekts und unter https://www.gnu.org/licenses/gpl-3.0.html"
+msgstr ""
+"The full license text is in the file LICENSE of the project\n"
+"and at https://www.gnu.org/licenses/gpl-3.0.html"
+
+#: hortl/about.py:52
+msgid "Akzeptieren"
+msgstr "Accept"
+
+#: hortl/about.py:53 hortl/about.py:35
+msgid "Haftungsausschluss"
+msgstr "Disclaimer"
+
+#: hortl/about.py:44
+msgid "Lizenz: {license}  (Copyright © die hortl-Autoren)"
+msgstr "License: {license}  (Copyright © the hortl authors)"
+
+#: hortl/about.py:42
+msgid "Samba-Fileserver für Debian im Stil von raspi-config"
+msgstr "Samba file server for Debian in the style of raspi-config"
+
+#: hortl/app.py:126
+msgid ""
+"\n"
+"Bereich wählen - Erklärungen unter '? Hilfe'"
+msgstr ""
+"\n"
+"Choose an area - explanations under '? Help'"
+
+#: hortl/app.py:117
+msgid "  [PROBELAUF]"
+msgstr "  [DRY RUN]"
+
+#: hortl/app.py:112
+msgid "Über hortl"
+msgstr "About hortl"
+
+#: hortl/app.py:118
+msgid "{n_shares} Share(s) · {n_users} Benutzer · {n_groups} Gruppe(n){mode}"
+msgstr "{n_shares} share(s) · {n_users} user(s) · {n_groups} group(s){mode}"
+
+#: hortl/app.py:121
+msgid ""
+"\n"
+"(!) Datensicherung fehlgeschlagen: "
+msgstr ""
+"\n"
+"(!) Backup failed: "
+
+#: hortl/app.py:141
+msgid "Freigegebene Ordner und ihre Zugriffsrechte"
+msgstr "Shared folders and their access rights"
+
+#: hortl/app.py:142
+msgid "2 Benutzer"
+msgstr "2 Users"
+
+#: hortl/app.py:142
+msgid "Konten für die Anmeldung unter Windows"
+msgstr "Accounts for signing in from Windows"
+
+#: hortl/app.py:143
+msgid "3 Gruppen"
+msgstr "3 Groups"
+
+#: hortl/app.py:143
+msgid "Benutzer zusammenfassen für gemeinsame Rechte"
+msgstr "Combine users for shared permissions"
+
+#: hortl/app.py:144
+msgid "Servername, Netzwerk, Sicherheit, Protokoll"
+msgstr "Server name, network, security, logging"
+
+#: hortl/app.py:145
+msgid "Pi im Explorer unter 'Netzwerk' anzeigen"
+msgstr "Show the server under 'Network' in Explorer"
+
+#: hortl/app.py:146
+msgid "6 Status"
+msgstr "6 Status"
+
+#: hortl/app.py:146
+msgid "Dienste, Verbindungen, Anmeldungen, Reparatur"
+msgstr "Services, connections, sign-ins, repair"
+
+#: hortl/app.py:147
+msgid "Datensicherung (USB, Cloud), frühere Stände"
+msgstr "Backup (USB, cloud), earlier versions"
+
+#: hortl/app.py:148
+msgid "8 Datenträger"
+msgstr "8 Disks"
+
+#: hortl/app.py:148
+msgid "Platten einbinden, Speicherplatz, Belegung"
+msgstr "Mount disks, free space, usage"
+
+#: hortl/app.py:149
+msgid "9 Sprache"
+msgstr "9 Language"
+
+#: hortl/app.py:151
+msgid "0 Über hortl"
+msgstr "0 About hortl"
+
+#: hortl/app.py:151
+msgid "Version, Lizenz, Haftungsausschluss, hortl.de"
+msgstr "Version, license, disclaimer, hortl.de"
+
+#: hortl/app.py:79
+msgid ""
+"Übernommen. Hinweise von testparm:\n"
+"\n"
+msgstr ""
+"Applied. Notes from testparm:\n"
+"\n"
+
+#: hortl/app.py:79
+msgid "Hinweis"
+msgstr "Note"
+
+#: hortl/app.py:160 hortl/ui.py:64
+msgid "Auswählen"
+msgstr "Select"
+
+#: hortl/app.py:41 hortl/app.py:53 hortl/app.py:70
+msgid "Fehler"
+msgstr "Error"
+
+#: hortl/app.py:38
+msgid ""
+"Speichern der Sicherungseinstellungen fehlgeschlagen:\n"
+"\n"
+"{exc}"
+msgstr ""
+"Saving the backup settings failed:\n"
+"\n"
+"{exc}"
+
+#: hortl/app.py:51
+msgid ""
+"Speichern fehlgeschlagen:\n"
+"\n"
+"{exc}"
+msgstr ""
+"Saving failed:\n"
+"\n"
+"{exc}"
+
+#: hortl/app.py:68
+msgid ""
+"Die Änderung wurde NICHT übernommen, weil Samba die neue Konfiguration ablehnt:\n"
+"\n"
+"{exc}"
+msgstr ""
+"The change was NOT applied because Samba rejects the new configuration:\n"
+"\n"
+"{exc}"
+
+#: hortl/app.py:74
+msgid ""
+"Die Konfiguration wurde geschrieben, aber ein Systembefehl ist fehlgeschlagen:\n"
+"\n"
+"{exc}"
+msgstr ""
+"The configuration was written, but a system command failed:\n"
+"\n"
+"{exc}"
+
+#: hortl/app.py:92
+msgid ""
+"Befehl fehlgeschlagen:\n"
+"\n"
+"{exc}"
+msgstr ""
+"Command failed:\n"
+"\n"
+"{exc}"
+
+#: hortl/apply.py:94
+msgid "testparm hat die Konfiguration abgelehnt."
+msgstr "testparm rejected the configuration."
+
+#: hortl/backup.py:30 hortl/menus/databackup.py:234 hortl/menus/databackup.py:228
+msgid "USB-Platte"
+msgstr "USB disk"
+
+#: hortl/backup.py:599
+msgid "Sicherung abgeschlossen."
+msgstr "Backup finished."
+
+#: hortl/backup.py:199
+msgid "{get} neue, {get2} geänderte Dateien, +{human_bytes} (gesamt {get3} Dateien, {human_bytes2})"
+msgstr "{get} new, {get2} changed files, +{human_bytes} (total {get3} files, {human_bytes2})"
+
+#: hortl/backup.py:361
+msgid "Kein Token eingegeben."
+msgstr "No token entered."
+
+#: hortl/backup.py:410
+msgid "Der Verbindung fehlt der Eintrag 'type'."
+msgstr "The connection lacks the entry 'type'."
+
+#: hortl/backup.py:461
+msgid "Bitte genau EINE Verbindung einfügen (beginnt mit [name])."
+msgstr "Please paste exactly ONE connection (starting with [name])."
+
+#: hortl/backup.py:467
+msgid "Werte dürfen nicht über mehrere Zeilen gehen."
+msgstr "Values must not span several lines."
+
+#: hortl/backup.py:561
+msgid "restic ist nicht installiert (sudo apt install restic)."
+msgstr "restic is not installed (sudo apt install restic)."
+
+#: hortl/backup.py:563
+msgid "rclone ist nicht installiert (sudo apt install rclone)."
+msgstr "rclone is not installed (sudo apt install rclone)."
+
+#: hortl/backup.py:576
+msgid "Es gibt nichts zu sichern (keine vorhandenen Ordner)."
+msgstr "There is nothing to back up (no existing folders)."
+
+#: hortl/backup.py:586
+msgid "Einige Dateien konnten nicht gelesen werden (siehe Log)."
+msgstr "Some files could not be read (see log)."
+
+#: hortl/backup.py:303
+msgid "restic snapshots fehlgeschlagen"
+msgstr "restic snapshots failed"
+
+#: hortl/backup.py:332
+msgid "restic restore fehlgeschlagen"
+msgstr "restic restore failed"
+
+#: hortl/backup.py:341
+msgid "Verschieben fehlgeschlagen"
+msgstr "Moving failed"
+
+#: hortl/backup.py:371
+msgid "Der Token ist kein gültiges JSON."
+msgstr "The token is not valid JSON."
+
+#: hortl/backup.py:383
+msgid "Im Token fehlt 'access_token'."
+msgstr "The token lacks 'access_token'."
+
+#: hortl/backup.py:458
+msgid "Das ist kein gültiger Abschnitt einer rclone.conf."
+msgstr "This is not a valid section of an rclone.conf."
+
+#: hortl/backup.py:476
+msgid "rclone obscure fehlgeschlagen"
+msgstr "rclone obscure failed"
+
+#: hortl/backup.py:502
+msgid "Die USB-Platte ist nicht eingehängt ({location} läge auf der SD-Karte). Sicherung abgebrochen."
+msgstr "The USB disk is not mounted ({location} would be on the system disk). Backup cancelled."
+
+#: hortl/backup.py:574
+msgid "Warnung: "
+msgstr "Warning: "
+
+#: hortl/backup.py:579
+msgid "Sichere {n_sources} Ordner nach {repository} ..."
+msgstr "Backing up {n_sources} folder(s) to {repository} ..."
+
+#: hortl/backup.py:583
+msgid "restic backup fehlgeschlagen:\n"
+msgstr "restic backup failed:\n"
+
+#: hortl/backup.py:591
+msgid "Aufräumen alter Stände fehlgeschlagen: "
+msgstr "Removing old snapshots failed: "
+
+#: hortl/backup.py:336
+msgid "'{include}' ist in diesem Stand nicht enthalten."
+msgstr "'{include}' is not contained in this snapshot."
+
+#: hortl/backup.py:367
+msgid "Der Token ist weder JSON noch gültiges Base64."
+msgstr "The token is neither JSON nor valid Base64."
+
+#: hortl/backup.py:412
+msgid "Eine Verbindung '{name}' existiert bereits."
+msgstr "A connection '{name}' already exists."
+
+#: hortl/backup.py:465
+msgid "In [{name}] fehlt die Zeile 'type = ...'."
+msgstr "The line 'type = ...' is missing in [{name}]."
+
+#: hortl/backup.py:506
+msgid "Unter {root} ist eine andere Platte eingehängt (UUID {uuid}, erwartet {disk_uuid}). Sicherung abgebrochen."
+msgstr "Another disk is mounted at {root} (UUID {uuid}, expected {disk_uuid}). Backup cancelled."
+
+#: hortl/backup.py:557
+msgid "FEHLER: "
+msgstr "ERROR: "
+
+#: hortl/backup.py:565
+msgid "Schlüsseldatei fehlt: {key_file}"
+msgstr "Key file missing: {key_file}"
+
+#: hortl/backup.py:596
+msgid "Prüfung des Repositorys (restic check) meldet Fehler:\n"
+msgstr "Repository check (restic check) reports errors:\n"
+
+#: hortl/backup.py:137
+msgid "Share '{name}' existiert nicht mehr und wird übersprungen."
+msgstr "Share '{name}' no longer exists and is skipped."
+
+#: hortl/backup.py:381
+msgid "Der enthaltene Token ist kein gültiges JSON."
+msgstr "The contained token is not valid JSON."
+
+#: hortl/disks.py:97
+msgid "System (Betriebssystem) - wird nicht angefasst"
+msgstr "System (operating system) - left untouched"
+
+#: hortl/disks.py:99
+msgid "bereit zum Einbinden"
+msgstr "ready to mount"
+
+#: hortl/disks.py:100
+msgid "unbekanntes Dateisystem"
+msgstr "unknown file system"
+
+#: hortl/disks.py:101
+msgid "leer - muss vorbereitet werden"
+msgstr "empty - needs to be prepared"
+
+#: hortl/disks.py:102
+msgid "Platte mit Partitionen"
+msgstr "disk with partitions"
+
+#: hortl/disks.py:21
+msgid "empfohlen - volle Linux-Rechte, robust"
+msgstr "recommended - full Linux permissions, robust"
+
+#: hortl/disks.py:22
+msgid "Platte auch direkt am Windows/Mac lesbar"
+msgstr "disk also readable directly on Windows/Mac"
+
+#: hortl/disks.py:142
+msgid "Bitte einen absoluten Pfad angeben, z. B. /mnt/daten."
+msgstr "Please enter an absolute path, e.g. /mnt/data."
+
+#: hortl/disks.py:144
+msgid "Der Ordner muss unter /mnt/, /media/ oder /srv/ liegen, z. B. /mnt/daten."
+msgstr "The folder must be under /mnt/, /media/ or /srv/, e.g. /mnt/data."
+
+#: hortl/disks.py:146
+msgid "Bitte nur Buchstaben, Ziffern, '-', '_' und '.' verwenden (keine Leerzeichen)."
+msgstr "Please use only letters, digits, '-', '_' and '.' (no spaces)."
+
+#: hortl/disks.py:232
+msgid "{human_size} frei von {human_size2} ({percent_used} % belegt)"
+msgstr "{human_size} free of {human_size2} ({percent_used} % used)"
+
+#: hortl/disks.py:148
+msgid "{path} wird bereits für einen anderen Datenträger verwendet."
+msgstr "{path} is already used for another disk."
+
+#: hortl/importer.py:224
+msgid "Weitere globale Optionen übernommen: "
+msgstr "Further global options taken over: "
+
+#: hortl/importer.py:268
+msgid "{n_shares} Share(s) übernommen"
+msgstr "{n_shares} share(s) taken over"
+
+#: hortl/importer.py:269
+msgid "{n_users} Samba-Benutzer übernommen"
+msgstr "{n_users} Samba user(s) taken over"
+
+#: hortl/importer.py:273
+msgid "Nicht übernommen: "
+msgstr "Not taken over: "
+
+#: hortl/importer.py:275
+msgid "Ersetzt durch hortl-Standard: "
+msgstr "Replaced by hortl default: "
+
+#: hortl/importer.py:271
+msgid "{n_groups} Gruppe(n) übernommen"
+msgstr "{n_groups} group(s) taken over"
+
+#: hortl/importer.py:194
+msgid "Mindestprotokoll '{opts}' ersetzt durch SMB2 (SMB1 bleibt aus)"
+msgstr "Minimum protocol '{opts}' replaced by SMB2 (SMB1 stays off)"
+
+#: hortl/system.py:49
+msgid "{replace:<16} {group:<16} von {addr}"
+msgstr "{replace:<16} {group:<16} from {addr}"
+
+#: hortl/system.py:57
+msgid ""
+"{join} (Rückgabewert {returncode})\n"
+"{output}"
+msgstr ""
+"{join} (exit code {returncode})\n"
+"{output}"
+
+#: hortl/system.py:114
+msgid "# Datei schreiben: {path} (Modus {mode:o})"
+msgstr "# Write file: {path} (mode {mode:o})"
+
+#: hortl/system.py:127
+msgid "# Datei löschen: {path}"
+msgstr "# Delete file: {path}"
+
+#: hortl/system.py:177
+msgid "# /etc/fstab ergänzen: {strip}"
+msgstr "# Add to /etc/fstab: {strip}"
+
+#: hortl/system.py:77 hortl/system.py:101
+msgid "Programm nicht gefunden: {cmd}"
+msgstr "Program not found: {cmd}"
+
+#: hortl/system.py:242
+msgid "Dateisystem {fstype} nicht unterstützt"
+msgstr "File system {fstype} not supported"
+
+#: hortl/ui.py:64 hortl/menus/disks.py:264
+msgid "Zurück"
+msgstr "Back"
+
+#: hortl/ui.py:105
+msgid "Ja"
+msgstr "Yes"
+
+#: hortl/ui.py:105
+msgid "Nein"
+msgstr "No"
+
+#: hortl/ui.py:125 hortl/ui.py:135 hortl/ui.py:95
+msgid "Abbrechen"
+msgstr "Cancel"
+
+#: hortl/ui.py:162
+msgid ""
+"\n"
+"Einfügen, danach Enter auf einer leeren Zeile (nichts eingeben + Enter = abbrechen):\n"
+msgstr ""
+"\n"
+"Paste, then press Enter on an empty line (Enter without input = cancel):\n"
+
+#: hortl/ui.py:73
+msgid "Hilfe - Erklärung dieses Menüs"
+msgstr "Help - explanation of this menu"
+
+#: hortl/ui.py:187
+msgid "Ungültige Eingabe"
+msgstr "Invalid input"
+
+#: hortl/ui.py:201 hortl/menus/users.py:156 hortl/menus/users.py:143
+msgid "Passwort"
+msgstr "Password"
+
+#: hortl/ui.py:147
+msgid "(keine Ausgabe)"
+msgstr "(no output)"
+
+#: hortl/ui.py:191
+msgid ""
+"Samba-Passwort für '{who}':\n"
+"(mind. 8 Zeichen)"
+msgstr ""
+"Samba password for '{who}':\n"
+"(at least 8 characters)"
+
+#: hortl/ui.py:195
+msgid "Samba-Passwort für '{who}' wiederholen:"
+msgstr "Repeat the Samba password for '{who}':"
+
+#: hortl/ui.py:87
+msgid "Hilfe - "
+msgstr "Help - "
+
+#: hortl/validate.py:28
+msgid "Bitte einen Namen eingeben."
+msgstr "Please enter a name."
+
+#: hortl/validate.py:30
+msgid "Der Name darf nicht mit Leerzeichen beginnen oder enden."
+msgstr "The name must not begin or end with spaces."
+
+#: hortl/validate.py:32
+msgid "Der Name darf höchstens 80 Zeichen lang sein."
+msgstr "The name may be at most 80 characters long."
+
+#: hortl/validate.py:34
+msgid "Der Name darf nicht mit '-' beginnen."
+msgstr "The name must not begin with '-'."
+
+#: hortl/validate.py:41
+msgid "Der Name enthält nicht druckbare Zeichen."
+msgstr "The name contains non-printable characters."
+
+#: hortl/validate.py:56
+msgid "Bitte einen Pfad eingeben."
+msgstr "Please enter a path."
+
+#: hortl/validate.py:58
+msgid "Der Pfad muss absolut sein (mit / beginnen)."
+msgstr "The path must be absolute (start with /)."
+
+#: hortl/validate.py:60
+msgid "Das Wurzelverzeichnis kann nicht freigegeben werden."
+msgstr "The root directory cannot be shared."
+
+#: hortl/validate.py:65
+msgid "Der Pfad enthält nicht druckbare Zeichen."
+msgstr "The path contains non-printable characters."
+
+#: hortl/validate.py:71
+msgid "Ungültiger Benutzername. Erlaubt: Kleinbuchstaben, Ziffern, '_' und '-', beginnend mit Buchstabe oder '_', höchstens 32 Zeichen."
+msgstr "Invalid user name. Allowed: lower-case letters, digits, '_' and '-', starting with a letter or '_', at most 32 characters."
+
+#: hortl/validate.py:80
+msgid "Ungültiger Gruppenname. Erlaubt: Kleinbuchstaben, Ziffern, '_' und '-', beginnend mit Buchstabe oder '_', höchstens 32 Zeichen."
+msgstr "Invalid group name. Allowed: lower-case letters, digits, '_' and '-', starting with a letter or '_', at most 32 characters."
+
+#: hortl/validate.py:93
+msgid "Die beiden Passwörter stimmen nicht überein."
+msgstr "The two passwords do not match."
+
+#: hortl/validate.py:95
+msgid "Das Passwort darf keinen Zeilenumbruch enthalten."
+msgstr "The password must not contain a line break."
+
+#: hortl/validate.py:101
+msgid "Erlaubt sind 1–15 Zeichen: Buchstaben, Ziffern und '-'."
+msgstr "Allowed are 1–15 characters: letters, digits and '-'."
+
+#: hortl/validate.py:113
+msgid "Höchstens 100 Zeichen, eine Zeile."
+msgstr "At most 100 characters, one line."
+
+#: hortl/validate.py:135
+msgid "Bitte mindestens eine Adresse oder ein Netz angeben."
+msgstr "Please enter at least one address or network."
+
+#: hortl/validate.py:146
+msgid "Format: option = wert   (z. B. disable netbios = yes)"
+msgstr "Format: option = value   (e.g. disable netbios = yes)"
+
+#: hortl/validate.py:149
+msgid "Der Optionsname fehlt."
+msgstr "The option name is missing."
+
+#: hortl/validate.py:151
+msgid "Der Optionsname enthält ungültige Zeichen."
+msgstr "The option name contains invalid characters."
+
+#: hortl/validate.py:153
+msgid "Der Wert enthält ungültige Zeichen."
+msgstr "The value contains invalid characters."
+
+#: hortl/validate.py:39
+msgid "Nicht erlaubte Zeichen: "
+msgstr "Characters not allowed: "
+
+#: hortl/validate.py:128
+msgid ""
+"'{token}' ist keine gültige Adresse bzw. kein Netz.\n"
+"Beispiele: 192.168.178.0/24, 192.168.178.25, 10.0.0., fd00::/8"
+msgstr ""
+"'{token}' is not a valid address or network.\n"
+"Examples: 192.168.178.0/24, 192.168.178.25, 10.0.0., fd00::/8"
+
+#: hortl/validate.py:36
+msgid "'{name}' ist ein reservierter Name."
+msgstr "'{name}' is a reserved name."
+
+#: hortl/validate.py:44
+msgid "Ein Share '{name}' existiert bereits."
+msgstr "A share '{name}' already exists."
+
+#: hortl/validate.py:74
+msgid "Der Benutzer '{name}' ist bereits eingerichtet."
+msgstr "The user '{name}' is already set up."
+
+#: hortl/validate.py:83
+msgid "'{SMBDATA}' ist für hortl reserviert."
+msgstr "'{SMBDATA}' is reserved for hortl."
+
+#: hortl/validate.py:85
+msgid "Die Gruppe '{name}' ist bereits eingerichtet."
+msgstr "The group '{name}' is already set up."
+
+#: hortl/validate.py:91
+msgid "Das Passwort muss mindestens {MIN_PASSWORD} Zeichen lang sein."
+msgstr "The password must be at least {MIN_PASSWORD} characters long."
+
+#: hortl/validate.py:63
+msgid "Systemverzeichnisse ({forbidden}) können nicht freigegeben werden."
+msgstr "System directories ({forbidden}) cannot be shared."
+
+#: hortl/menus/backup.py:19
+msgid "Stand vor Änderung am "
+msgstr "Version before change on "
+
+#: hortl/menus/backup.py:29
+msgid ""
+"Backup: Daten der Shares sichern und frühere\n"
+"Einstellungen von hortl zurückholen."
+msgstr ""
+"Backup: back up the data of the shares and restore\n"
+"earlier hortl settings."
+
+#: hortl/menus/backup.py:37 hortl/menus/backup.py:31 hortl/menus/databackup.py:121
+msgid "Datensicherung"
+msgstr "Backup"
+
+#: hortl/menus/backup.py:53
+msgid ""
+"Gesicherte hortl-Einstellungen (neueste zuerst).\n"
+"Enthält Shares, Rechte, globale Einstellungen und Sicherungsjobs."
+msgstr ""
+"Saved hortl settings (newest first).\n"
+"Contains shares, permissions, global settings and backup jobs."
+
+#: hortl/menus/backup.py:64 hortl/menus/backup.py:61 hortl/menus/settings.py:318
+msgid "Anzeigen"
+msgstr "Show"
+
+#: hortl/menus/backup.py:60
+msgid ""
+"\n"
+"Ansehen oder wieder aktivieren."
+msgstr ""
+"\n"
+"View or activate again."
+
+#: hortl/menus/backup.py:68 hortl/menus/backup.py:62 hortl/menus/databackup.py:784
+msgid "Wiederherstellen"
+msgstr "Restore"
+
+#: hortl/menus/backup.py:31
+msgid "Shares automatisch sichern (USB-Platte, Cloud)"
+msgstr "Back up shares automatically (USB disk, cloud)"
+
+#: hortl/menus/backup.py:32
+msgid "Konfiguration"
+msgstr "Configuration"
+
+#: hortl/menus/backup.py:32
+msgid "Frühere hortl-Einstellungen zurückholen"
+msgstr "Restore earlier hortl settings"
+
+#: hortl/menus/backup.py:61
+msgid "smb.conf dieses Stands anzeigen"
+msgstr "Show the smb.conf of this version"
+
+#: hortl/menus/backup.py:62
+msgid "Diesen Stand wieder aktivieren"
+msgstr "Activate this version again"
+
+#: hortl/menus/backup.py:49
+msgid ""
+"Noch keine Sicherungen vorhanden.\n"
+"\n"
+"Vor jeder Änderung wird der vorherige Stand automatisch gesichert (die letzten 10, in {backup_dir})."
+msgstr ""
+"No saved versions yet.\n"
+"\n"
+"Before every change the previous version is saved automatically (the last 10, in {backup_dir})."
+
+#: hortl/menus/backup.py:80
+msgid "Wiederhergestellt."
+msgstr "Restored."
+
+#: hortl/menus/backup.py:69
+msgid ""
+"{label} wiederherstellen?\n"
+"\n"
+"Der aktuelle Stand wird vorher ebenfalls gesichert.\n"
+"\n"
+"Hinweis: Benutzerkonten und Passwörter werden dabei nicht verändert, nur Shares, Rechte und Einstellungen."
+msgstr ""
+"Restore {label}?\n"
+"\n"
+"The current version is saved first as well.\n"
+"\n"
+"Note: user accounts and passwords are not changed, only shares, permissions and settings."
+
+#: hortl/menus/common.py:11
+msgid "–  kein Zugriff"
+msgstr "–  no access"
+
+#: hortl/menus/common.py:11 hortl/menus/common.py:33 hortl/menus/shares.py:86
+msgid "lesen"
+msgstr "read"
+
+#: hortl/menus/common.py:11 hortl/menus/shares.py:86
+msgid "lesen + schreiben"
+msgstr "read + write"
+
+#: hortl/menus/common.py:25
+msgid "Alle Samba-Benutzer"
+msgstr "All Samba users"
+
+#: hortl/menus/common.py:35 hortl/menus/shares.py:68 hortl/menus/shares.py:58
+msgid "privat"
+msgstr "private"
+
+#: hortl/menus/common.py:28
+msgid "Benutzer {principal}"
+msgstr "User {principal}"
+
+#: hortl/menus/common.py:33
+msgid "öffentlich, Gäste "
+msgstr "public, guests "
+
+#: hortl/menus/common.py:37
+msgid "{path}  ({kind}, {n} Berechtigte)"
+msgstr "{path}  ({kind}, {n} permitted)"
+
+#: hortl/menus/common.py:27
+msgid "Gruppe {principal}"
+msgstr "Group {principal}"
+
+#: hortl/menus/common.py:33
+msgid "schreiben"
+msgstr "write"
+
+#: hortl/menus/common.py:51
+msgid "Option hinzufügen"
+msgstr "Add option"
+
+#: hortl/menus/common.py:51
+msgid ">> Speichern"
+msgstr ">> Save"
+
+#: hortl/menus/common.py:62
+msgid ""
+"Neue Option im Format  option = wert\n"
+"z. B.  disable netbios = yes"
+msgstr ""
+"New option in the format  option = value\n"
+"e.g.  disable netbios = yes"
+
+#: hortl/menus/common.py:80 hortl/menus/common.py:78
+msgid "Ändern"
+msgstr "Change"
+
+#: hortl/menus/common.py:52
+msgid ""
+"{title}: zusätzliche smb.conf-Zeilen (option = wert).\n"
+"Werden beim Speichern mit testparm geprüft."
+msgstr ""
+"{title}: additional smb.conf lines (option = value).\n"
+"Checked with testparm when saving."
+
+#: hortl/menus/common.py:84 hortl/menus/common.py:78 hortl/menus/databackup.py:715
+msgid "Löschen"
+msgstr "Delete"
+
+#: hortl/menus/common.py:76
+msgid ""
+"{choice} = {opts}\n"
+"Wert ändern oder Option entfernen."
+msgstr ""
+"{choice} = {opts}\n"
+"Change the value or remove the option."
+
+#: hortl/menus/common.py:78
+msgid "Wert ändern"
+msgstr "Change value"
+
+#: hortl/menus/common.py:78
+msgid "Option entfernen"
+msgstr "Remove option"
+
+#: hortl/menus/common.py:81
+msgid "Neuer Wert für '{choice}':"
+msgstr "New value for '{choice}':"
+
+#: hortl/menus/common.py:68
+msgid ""
+"'{key}' wird bereits von hortl gesetzt.\n"
+"\n"
+"Dein Wert überschreibt diese Einstellung. Trotzdem hinzufügen?"
+msgstr ""
+"'{key}' is already set by hortl.\n"
+"\n"
+"Your value overrides this setting. Add it anyway?"
+
+#: hortl/menus/databackup.py:18 hortl/menus/databackup.py:167 hortl/menus/databackup.py:165
+msgid "Programme"
+msgstr "Programs"
+
+#: hortl/menus/databackup.py:21 hortl/menus/databackup.py:504 hortl/menus/databackup.py:517
+msgid "Verbindungen"
+msgstr "Connections"
+
+#: hortl/menus/databackup.py:35
+msgid ""
+"{name}-Verbindung einrichten (einmalig)\n"
+"\n"
+"Der Pi hat keinen Browser, deshalb erfolgt die Anmeldung an deinem PC:\n"
+"\n"
+" 1. rclone für Windows laden: https://rclone.org/downloads/\n"
+"    (ZIP entpacken, kein Installieren nötig)\n"
+" 2. Im entpackten Ordner PowerShell öffnen und ausführen:\n"
+"       .\\rclone.exe authorize \"{type}\"\n"
+" 3. Im Browser bei {name} anmelden und den Zugriff erlauben.\n"
+" 4. In PowerShell erscheint ein Block zwischen ---> und <---End paste.\n"
+"    Diesen Block kopieren.\n"
+"\n"
+"Danach fügst du ihn hier im Terminal ein (im SSH-Fenster meist mit\n"
+"Rechtsklick oder Strg+Umschalt+V)."
+msgstr ""
+"Set up the {name} connection (once)\n"
+"\n"
+"The server has no browser, so you sign in on your PC:\n"
+"\n"
+" 1. Download rclone for Windows: https://rclone.org/downloads/\n"
+"    (unpack the ZIP, no installation needed)\n"
+" 2. Open PowerShell in the unpacked folder and run:\n"
+"       .\\rclone.exe authorize \"{type}\"\n"
+" 3. Sign in to {name} in the browser and allow access.\n"
+" 4. PowerShell shows a block between ---> and <---End paste.\n"
+"    Copy this block.\n"
+"\n"
+"Then paste it here in the terminal (in an SSH window usually with\n"
+"a right-click or Ctrl+Shift+V)."
+
+#: hortl/menus/databackup.py:51
+msgid ""
+"Verbindung am PC einrichten und übernehmen\n"
+"\n"
+"rclone kennt über 70 Dienste. Am PC mit Browser geht die Anmeldung\n"
+"am einfachsten:\n"
+"\n"
+" 1. rclone für Windows laden: https://rclone.org/downloads/\n"
+"    (ZIP entpacken, kein Installieren nötig)\n"
+" 2. Im entpackten Ordner PowerShell öffnen und ausführen:\n"
+"       .\\rclone.exe config\n"
+"    n (neue Verbindung) -> Name -> Dienst aus der Liste wählen\n"
+"    -> Fragen beantworten (meist genügt Enter für den Vorschlag)\n"
+"    -> Anmeldung im Browser bestätigen.\n"
+" 3. Danach ausgeben lassen:\n"
+"       .\\rclone.exe config show <name>\n"
+" 4. Die Ausgabe ab der Zeile [<name>] kopieren.\n"
+"\n"
+"Danach fügst du sie hier im Terminal ein."
+msgstr ""
+"Set up the connection on your PC and take it over\n"
+"\n"
+"rclone knows more than 70 services. Signing in is easiest on a PC\n"
+"with a browser:\n"
+"\n"
+" 1. Download rclone for Windows: https://rclone.org/downloads/\n"
+"    (unpack the ZIP, no installation needed)\n"
+" 2. Open PowerShell in the unpacked folder and run:\n"
+"       .\\rclone.exe config\n"
+"    n (new remote) -> name -> choose the service from the list\n"
+"    -> answer the questions (Enter for the suggestion is usually fine)\n"
+"    -> confirm the sign-in in the browser.\n"
+" 3. Then print it:\n"
+"       .\\rclone.exe config show <name>\n"
+" 4. Copy the output starting at the line [<name>].\n"
+"\n"
+"Then paste it here in the terminal."
+
+#: hortl/menus/databackup.py:70
+msgid ""
+"Der Einrichtungs-Assistent von rclone startet jetzt im Terminal.\n"
+"\n"
+"  n            neue Verbindung anlegen\n"
+"  name>        Name, z. B. onedrive (Kleinbuchstaben)\n"
+"  Storage>     Nummer oder Name des Dienstes, z. B. onedrive, s3, b2\n"
+"  Fragen       meist genügt Enter für den Vorschlag\n"
+"  Use web browser to automatically authenticate?   ->  n\n"
+"               rclone zeigt dann einen Befehl \"rclone authorize ...\",\n"
+"               den du am PC ausführst; das Ergebnis hier einfügen.\n"
+"  q            Assistent beenden, zurück zu hortl\n"
+"\n"
+"Die Verbindung wird in der rclone.conf von hortl gespeichert."
+msgstr ""
+"The rclone setup wizard now starts in the terminal.\n"
+"\n"
+"  n            create a new remote\n"
+"  name>        name, e.g. onedrive (lower case)\n"
+"  Storage>     number or name of the service, e.g. onedrive, s3, b2\n"
+"  questions    Enter for the suggestion is usually fine\n"
+"  Use web browser to automatically authenticate?   ->  n\n"
+"               rclone then shows a command \"rclone authorize ...\"\n"
+"               which you run on your PC; paste the result here.\n"
+"  q            quit the wizard, back to hortl\n"
+"\n"
+"The connection is stored in hortl's rclone.conf."
+
+#: hortl/menus/databackup.py:31
+msgid "SFTP-Server (NAS, Hetzner Storage Box, eigener Server)"
+msgstr "SFTP server (NAS, Hetzner Storage Box, your own server)"
+
+#: hortl/menus/databackup.py:32
+msgid "Alle weiteren Dienste (S3, Backblaze B2, MEGA, Box, ...)"
+msgstr "All other services (S3, Backblaze B2, MEGA, Box, ...)"
+
+#: hortl/menus/databackup.py:106
+msgid "noch keine"
+msgstr "none yet"
+
+#: hortl/menus/databackup.py:152
+msgid "nicht installiert"
+msgstr "not installed"
+
+#: hortl/menus/databackup.py:177
+msgid "Erlaubt: Kleinbuchstaben, Ziffern, '_' und '-', beginnend mit einem Buchstaben."
+msgstr "Allowed: lower-case letters, digits, '_' and '-', starting with a letter."
+
+#: hortl/menus/databackup.py:185
+msgid "Wohin soll gesichert werden?"
+msgstr "Where should the backup go?"
+
+#: hortl/menus/databackup.py:192
+msgid "Name der Sicherung (z. B. usb oder cloud):"
+msgstr "Name of the backup (e.g. usb or cloud):"
+
+#: hortl/menus/databackup.py:232
+msgid ""
+"Auf welche Platte soll gesichert werden?\n"
+"(Die Sicherung landet im Ordner hortl-backup.)"
+msgstr ""
+"Which disk should the backup go to?\n"
+"(The backup is stored in the folder hortl-backup.)"
+
+#: hortl/menus/databackup.py:263
+msgid "Name für diese Verbindung (Kleinbuchstaben, z. B. gdrive):"
+msgstr "Name for this connection (lower case, e.g. gdrive):"
+
+#: hortl/menus/databackup.py:325
+msgid "Welcher Server?"
+msgstr "Which server?"
+
+#: hortl/menus/databackup.py:330
+msgid ""
+"Nextcloud: https://cloud.example.de/remote.php/dav/files/<benutzer>/\n"
+"(steht in Nextcloud unter Dateien -> Einstellungen -> WebDAV)"
+msgstr ""
+"Nextcloud: https://cloud.example.com/remote.php/dav/files/<user>/\n"
+"(shown in Nextcloud under Files -> Settings -> WebDAV)"
+
+#: hortl/menus/databackup.py:332
+msgid "z. B. https://server.example.de/webdav/"
+msgstr "e.g. https://server.example.com/webdav/"
+
+#: hortl/menus/databackup.py:338 hortl/menus/databackup.py:366
+msgid "Benutzername:"
+msgstr "User name:"
+
+#: hortl/menus/databackup.py:342
+msgid ""
+"Passwort (bei Nextcloud am besten ein App-Passwort:\n"
+"Einstellungen -> Sicherheit -> Neues App-Passwort):"
+msgstr ""
+"Password (for Nextcloud preferably an app password:\n"
+"Settings -> Security -> Create new app password):"
+
+#: hortl/menus/databackup.py:356
+msgid "Adresse des Servers (z. B. u12345.your-storagebox.de oder 192.168.1.20):"
+msgstr "Address of the server (e.g. u12345.your-storagebox.de or 192.168.1.20):"
+
+#: hortl/menus/databackup.py:361
+msgid "Port (Standard 22, Hetzner Storage Box: 23):"
+msgstr "Port (default 22, Hetzner Storage Box: 23):"
+
+#: hortl/menus/databackup.py:370
+msgid "Passwort:"
+msgstr "Password:"
+
+#: hortl/menus/databackup.py:419
+msgid "Welche der neuen Verbindungen verwenden?"
+msgstr "Which of the new connections should be used?"
+
+#: hortl/menus/databackup.py:426
+msgid "Wie möchtest du die Verbindung einrichten?"
+msgstr "How do you want to set up the connection?"
+
+#: hortl/menus/databackup.py:437
+msgid ""
+"Welchen Dienst möchtest du verwenden?\n"
+"Die Daten werden schon auf dem Pi verschlüsselt - der Dienst sieht nur unlesbare Dateien."
+msgstr ""
+"Which service do you want to use?\n"
+"The data is encrypted on the server already - the service only sees unreadable files."
+
+#: hortl/menus/databackup.py:562
+msgid ""
+"Zusätzlich die Konfiguration sichern?\n"
+"\n"
+"hortl, Samba und die Samba-Benutzerdatenbank. Damit lässt sich ein ausgefallener Pi komplett wiederherstellen. (Empfohlen)"
+msgstr ""
+"Also back up the configuration?\n"
+"\n"
+"hortl, Samba and the Samba user database. This allows a failed server to be restored completely. (Recommended)"
+
+#: hortl/menus/databackup.py:569
+msgid ""
+"Tägliche Startzeit (HH:MM, z. B. 03:00):\n"
+"Ist der Pi zu dieser Zeit aus, wird die Sicherung nachgeholt."
+msgstr ""
+"Daily start time (HH:MM, e.g. 03:00):\n"
+"If the server is off at that time, the backup is run later."
+
+#: hortl/menus/databackup.py:605
+msgid "Der Schlüssel passt nicht. Abgebrochen."
+msgstr "The key does not match. Cancelled."
+
+#: hortl/menus/databackup.py:610
+msgid "(im Probelauf nicht erzeugt)"
+msgstr "(not created in dry run)"
+
+#: hortl/menus/databackup.py:611
+msgid ""
+"Neue Sicherung eingerichtet.\n"
+"\n"
+msgstr ""
+"New backup set up.\n"
+"\n"
+
+#: hortl/menus/databackup.py:670
+msgid ""
+"Wie viele Stände sollen aufbewahrt werden?\n"
+"Format: Tage Wochen Monate  (z. B. 7 4 12 = je ein Stand der letzten 7 Tage,\n"
+"4 Wochen und 12 Monate). Ältere Stände werden sonntags entfernt."
+msgstr ""
+"How many snapshots should be kept?\n"
+"Format: days weeks months  (e.g. 7 4 12 = one snapshot each for the last 7 days,\n"
+"4 weeks and 12 months). Older snapshots are removed on Sundays."
+
+#: hortl/menus/databackup.py:682
+msgid ""
+"Upload-Limit in KB/s (0 = unbegrenzt).\n"
+"Beispiel: 1000 ≈ 8 Mbit/s - lässt bei 10 Mbit/s Upload noch Luft fürs Internet."
+msgstr ""
+"Upload limit in KB/s (0 = unlimited).\n"
+"Example: 1000 ≈ 8 Mbit/s - leaves room for the internet with a 10 Mbit/s upload."
+
+#: hortl/menus/databackup.py:769
+msgid "Lade die Sicherungsstände …"
+msgstr "Loading the snapshots …"
+
+#: hortl/menus/databackup.py:781
+msgid ""
+"Schritt 1/3: Welchen Stand wiederherstellen? (neueste zuerst)\n"
+"Das Ergebnis landet in einem neuen Ordner - nichts wird überschrieben."
+msgstr ""
+"Step 1/3: Which snapshot should be restored? (newest first)\n"
+"The result goes into a new folder - nothing is overwritten."
+
+#: hortl/menus/databackup.py:792
+msgid "Schritt 2/3: Aus welchem Share?"
+msgstr "Step 2/3: From which share?"
+
+#: hortl/menus/databackup.py:821
+msgid "Wiederherstellung läuft … bitte warten"
+msgstr "Restore running … please wait"
+
+#: hortl/menus/databackup.py:96
+msgid "FEHLER "
+msgstr "ERROR "
+
+#: hortl/menus/databackup.py:107
+msgid "alle ({names})"
+msgstr "all ({names})"
+
+#: hortl/menus/databackup.py:119
+msgid ""
+"Automatische, verschlüsselte Sicherung der Shares (restic).\n"
+"Sicherung wählen = bedienen, '+' = neue einrichten."
+msgstr ""
+"Automatic, encrypted backup of the shares (restic).\n"
+"Choose a backup = operate it, '+' = set up a new one."
+
+#: hortl/menus/databackup.py:146 hortl/menus/databackup.py:168
+msgid " … bitte warten"
+msgstr " … please wait"
+
+#: hortl/menus/databackup.py:159
+msgid ""
+"restic: {version}\n"
+"rclone: {version2}\n"
+"\n"
+"restic sichert und verschlüsselt, rclone stellt die Verbindung zum Cloud-Dienst her (Google Drive, OneDrive, Dropbox, pCloud, Nextcloud, ...)."
+msgstr ""
+"restic: {version}\n"
+"rclone: {version2}\n"
+"\n"
+"restic backs up and encrypts, rclone connects to the cloud service (Google Drive, OneDrive, Dropbox, pCloud, Nextcloud, ...)."
+
+#: hortl/menus/databackup.py:167
+msgid ""
+"\n"
+"\n"
+"Fehlende Programme jetzt installieren?"
+msgstr ""
+"\n"
+"\n"
+"Install the missing programs now?"
+
+#: hortl/menus/databackup.py:189 hortl/menus/databackup.py:194
+msgid "Neue Sicherung"
+msgstr "New backup"
+
+#: hortl/menus/databackup.py:224
+msgid ""
+"Es ist keine USB-Platte eingehängt.\n"
+"\n"
+"Platte anschließen und einhängen, z. B.:\n"
+"   sudo mkdir -p /mnt/backup\n"
+"   sudo mount /dev/sda1 /mnt/backup\n"
+"\n"
+"Danach die Sicherung erneut einrichten."
+msgstr ""
+"No USB disk is mounted.\n"
+"\n"
+"Connect and mount the disk, e.g.:\n"
+"   sudo mkdir -p /mnt/backup\n"
+"   sudo mount /dev/sda1 /mnt/backup\n"
+"\n"
+"Then set up the backup again."
+
+#: hortl/menus/databackup.py:266 hortl/menus/databackup.py:429 hortl/menus/databackup.py:440
+msgid "Neue Verbindung"
+msgstr "New connection"
+
+#: hortl/menus/databackup.py:299
+msgid ""
+"In welcher Region liegt dein pCloud-Konto?\n"
+"(Bei der Registrierung gewählt; steht in den pCloud-Einstellungen.)"
+msgstr ""
+"In which region is your pCloud account?\n"
+"(Chosen at registration; shown in the pCloud settings.)"
+
+#: hortl/menus/databackup.py:383 hortl/menus/databackup.py:386
+msgid "Verbindung vom PC"
+msgstr "Connection from PC"
+
+#: hortl/menus/databackup.py:385
+msgid "Ausgabe von  rclone config show <name>  einfügen (beginnt mit [name]):"
+msgstr "Paste the output of  rclone config show <name>  (starts with [name]):"
+
+#: hortl/menus/databackup.py:404 hortl/menus/databackup.py:421
+msgid "rclone-Assistent"
+msgstr "rclone wizard"
+
+#: hortl/menus/databackup.py:415
+msgid "Es wurde keine neue Verbindung angelegt."
+msgstr "No new connection was created."
+
+#: hortl/menus/databackup.py:450
+msgid "OneDrive braucht bei der Einrichtung eine Auswahl des Laufwerks, die rclone selbst abfragt."
+msgstr "OneDrive needs a choice of drive during setup, which rclone asks for itself."
+
+#: hortl/menus/databackup.py:460
+msgid ""
+"Welche Cloud-Verbindung verwenden?\n"
+"Eine Verbindung kann von mehreren Sicherungen genutzt werden."
+msgstr ""
+"Which cloud connection should be used?\n"
+"One connection can be used by several backups."
+
+#: hortl/menus/databackup.py:518 hortl/menus/databackup.py:515
+msgid "Testen"
+msgstr "Test"
+
+#: hortl/menus/databackup.py:538
+msgid "Welche Shares sollen gesichert werden?"
+msgstr "Which shares should be backed up?"
+
+#: hortl/menus/databackup.py:544 hortl/menus/databackup.py:539 hortl/menus/settings.py:185
+msgid "alle"
+msgstr "all"
+
+#: hortl/menus/databackup.py:559
+msgid "Es gibt noch keine Shares. Die Sicherung umfasst automatisch alle Shares, sobald du welche anlegst."
+msgstr "There are no shares yet. The backup automatically includes all shares as soon as you create some."
+
+#: hortl/menus/databackup.py:564 hortl/menus/databackup.py:541 hortl/menus/databackup.py:550
+msgid "Umfang"
+msgstr "Scope"
+
+#: hortl/menus/databackup.py:572 hortl/menus/databackup.py:704 hortl/menus/databackup.py:733
+msgid "Zeitplan"
+msgstr "Schedule"
+
+#: hortl/menus/databackup.py:599
+msgid ""
+"An diesem Ort liegt bereits eine Sicherung mit einem anderen Schlüssel.\n"
+"\n"
+"Schlüssel der vorhandenen Sicherung eingeben (Abbrechen = anderen Ort wählen):"
+msgstr ""
+"There already is a backup with a different key at this location.\n"
+"\n"
+"Enter the key of the existing backup (Cancel = choose another location):"
+
+#: hortl/menus/databackup.py:621 hortl/menus/databackup.py:713 hortl/menus/databackup.py:747
+msgid "Schlüssel"
+msgstr "Key"
+
+#: hortl/menus/databackup.py:626
+msgid ""
+"Die Sicherung läuft im Hintergrund.\n"
+"\n"
+"Fortschritt: 'Log', Ergebnis: 'Status'."
+msgstr ""
+"The backup runs in the background.\n"
+"\n"
+"Progress: 'Log', result: 'Status'."
+
+#: hortl/menus/databackup.py:657
+msgid "Letzter Lauf:  noch nie"
+msgstr "Last run:      never"
+
+#: hortl/menus/databackup.py:665
+msgid "Bitte drei Zahlen angeben: Tage Wochen Monate (z. B. 7 4 12)."
+msgstr "Please enter three numbers: days weeks months (e.g. 7 4 12)."
+
+#: hortl/menus/databackup.py:667
+msgid "Mindestens ein Wert muss größer als 0 sein."
+msgstr "At least one value must be greater than 0."
+
+#: hortl/menus/databackup.py:673 hortl/menus/databackup.py:705 hortl/menus/databackup.py:738
+msgid "Aufbewahrung"
+msgstr "Retention"
+
+#: hortl/menus/databackup.py:685 hortl/menus/databackup.py:708 hortl/menus/databackup.py:741
+msgid "Upload-Limit"
+msgstr "Upload limit"
+
+#: hortl/menus/databackup.py:724 hortl/menus/databackup.py:700
+msgid "Jetzt sichern"
+msgstr "Back up now"
+
+#: hortl/menus/databackup.py:778
+msgid "Es gibt noch keine Sicherungsstände."
+msgstr "There are no snapshots yet."
+
+#: hortl/menus/databackup.py:790
+msgid "Dieser Stand enthält keinen der aktuellen Shares."
+msgstr "This snapshot contains none of the current shares."
+
+#: hortl/menus/databackup.py:807 hortl/menus/databackup.py:810
+msgid "Wiederhergestellt"
+msgstr "Restored"
+
+#: hortl/menus/databackup.py:116
+msgid "Neue Sicherung einrichten"
+msgstr "Set up a new backup"
+
+#: hortl/menus/databackup.py:117
+msgid "Cloud-Verbindungen anzeigen / entfernen"
+msgstr "Show / remove cloud connections"
+
+#: hortl/menus/databackup.py:118
+msgid "restic / rclone prüfen und installieren"
+msgstr "Check and install restic / rclone"
+
+#: hortl/menus/databackup.py:144
+msgid ""
+"\n"
+"\n"
+"Jetzt installieren (apt)?"
+msgstr ""
+"\n"
+"\n"
+"Install now (apt)?"
+
+#: hortl/menus/databackup.py:146 hortl/menus/databackup.py:168
+msgid "Installiere "
+msgstr "Installing "
+
+#: hortl/menus/databackup.py:179
+msgid "Eine Sicherung '{name}' existiert bereits."
+msgstr "A backup '{name}' already exists."
+
+#: hortl/menus/databackup.py:186
+msgid "USB-Platte am Pi"
+msgstr "USB disk on the server"
+
+#: hortl/menus/databackup.py:187
+msgid "Cloud-Speicher (Google Drive, OneDrive, Dropbox, pCloud, Nextcloud, ...)"
+msgstr "Cloud storage (Google Drive, OneDrive, Dropbox, pCloud, Nextcloud, ...)"
+
+#: hortl/menus/databackup.py:214
+msgid ""
+"Sicherung '{name}' ist eingerichtet (täglich {time}).\n"
+"\n"
+"Erste Sicherung jetzt starten? Sie läuft im Hintergrund; die erste kann je nach Datenmenge Stunden dauern."
+msgstr ""
+"Backup '{name}' is set up (daily {time}).\n"
+"\n"
+"Start the first backup now? It runs in the background; the first one can take hours depending on the amount of data."
+
+#: hortl/menus/databackup.py:265
+msgid "Ungültiger oder bereits vergebener Name."
+msgstr "Invalid name or name already in use."
+
+#: hortl/menus/databackup.py:327
+msgid "anderer WebDAV-Server"
+msgstr "other WebDAV server"
+
+#: hortl/menus/databackup.py:333
+msgid "WebDAV-Adresse:"
+msgstr "WebDAV address:"
+
+#: hortl/menus/databackup.py:335
+msgid "Bitte eine Adresse mit https:// angeben."
+msgstr "Please enter an address starting with https://."
+
+#: hortl/menus/databackup.py:338 hortl/menus/databackup.py:366
+msgid "Bitte angeben."
+msgstr "Please enter a value."
+
+#: hortl/menus/databackup.py:358
+msgid "Bitte eine Adresse angeben."
+msgstr "Please enter an address."
+
+#: hortl/menus/databackup.py:363
+msgid "Bitte eine Zahl zwischen 1 und 65535."
+msgstr "Please enter a number between 1 and 65535."
+
+#: hortl/menus/databackup.py:427
+msgid "Am PC einrichten und hier einfügen (empfohlen)"
+msgstr "Set up on your PC and paste here (recommended)"
+
+#: hortl/menus/databackup.py:428
+msgid "Assistent"
+msgstr "Wizard"
+
+#: hortl/menus/databackup.py:428
+msgid "Assistent von rclone hier im Terminal"
+msgstr "rclone's wizard here in the terminal"
+
+#: hortl/menus/databackup.py:482
+msgid ""
+"Ordner bei {label} für diese Sicherung:\n"
+"(Der Inhalt ist verschlüsselt; dort siehst du nur unlesbare Dateien.)"
+msgstr ""
+"Folder at {label} for this backup:\n"
+"(The content is encrypted; you will only see unreadable files there.)"
+
+#: hortl/menus/databackup.py:485
+msgid "Bitte einen Ordnernamen angeben."
+msgstr "Please enter a folder name."
+
+#: hortl/menus/databackup.py:501 hortl/menus/databackup.py:462
+msgid "Neue Verbindung einrichten"
+msgstr "Set up a new connection"
+
+#: hortl/menus/databackup.py:519
+msgid "Teste die Verbindung …"
+msgstr "Testing the connection …"
+
+#: hortl/menus/databackup.py:525 hortl/menus/databackup.py:516
+msgid "Entfernen"
+msgstr "Remove"
+
+#: hortl/menus/databackup.py:571
+msgid "Format: HH:MM, z. B. 03:00"
+msgstr "Format: HH:MM, e.g. 03:00"
+
+#: hortl/menus/databackup.py:580
+msgid "Richte die verschlüsselte Sicherung ein … bitte warten"
+msgstr "Setting up the encrypted backup … please wait"
+
+#: hortl/menus/databackup.py:590
+msgid ""
+"An diesem Ort gibt es bereits eine Sicherung mit passendem Schlüssel.\n"
+"Sie wird weiterverwendet."
+msgstr ""
+"There already is a backup with a matching key at this location.\n"
+"It will be used further."
+
+#: hortl/menus/databackup.py:613
+msgid ""
+"{head}WICHTIG - Schlüssel der Sicherung '{name}':\n"
+"\n"
+"    {key}\n"
+"\n"
+"Ohne diesen Schlüssel lassen sich die Daten NICHT wiederherstellen - auch nicht, wenn die SD-Karte des Pi defekt ist.\n"
+"Bewahre ihn getrennt vom Pi auf (Passwort-Manager oder ausgedruckt).\n"
+"\n"
+"Auf dem Pi gespeichert in: {key_file}"
+msgstr ""
+"{head}IMPORTANT - key of the backup '{name}':\n"
+"\n"
+"    {key}\n"
+"\n"
+"Without this key the data can NOT be restored - not even if the server's system disk fails.\n"
+"Keep it separate from the server (password manager or printed).\n"
+"\n"
+"Stored on the server in: {key_file}"
+
+#: hortl/menus/databackup.py:640
+msgid "Sicherung:     {name} ({label}, verschlüsselt)"
+msgstr "Backup:        {name} ({label}, encrypted)"
+
+#: hortl/menus/databackup.py:641
+msgid "Ziel:          {where}"
+msgstr "Target:        {where}"
+
+#: hortl/menus/databackup.py:643
+msgid "Konfiguration: {value}"
+msgstr "Configuration: {value}"
+
+#: hortl/menus/databackup.py:644
+msgid "Zeitplan:      {value}"
+msgstr "Schedule:      {value}"
+
+#: hortl/menus/databackup.py:645
+msgid "Nächster Lauf: {value}"
+msgstr "Next run:      {value}"
+
+#: hortl/menus/databackup.py:646
+msgid "Aufbewahrung:  {keep_daily} Tage, {keep_weekly} Wochen, {keep_monthly} Monate"
+msgstr "Retention:     {keep_daily} days, {keep_weekly} weeks, {keep_monthly} months"
+
+#: hortl/menus/databackup.py:684
+msgid "Bitte eine Zahl angeben (0 = unbegrenzt)."
+msgstr "Please enter a number (0 = unlimited)."
+
+#: hortl/menus/databackup.py:700
+msgid "Sicherung sofort im Hintergrund starten"
+msgstr "Start a backup in the background right away"
+
+#: hortl/menus/databackup.py:701 hortl/menus/databackup.py:726 hortl/menus/status.py:75
+msgid "Status"
+msgstr "Status"
+
+#: hortl/menus/databackup.py:702
+msgid "Dateien aus einem früheren Stand zurückholen"
+msgstr "Get files back from an earlier snapshot"
+
+#: hortl/menus/databackup.py:713
+msgid "Schlüssel anzeigen"
+msgstr "Show key"
+
+#: hortl/menus/databackup.py:714 hortl/menus/databackup.py:749
+msgid "Log"
+msgstr "Log"
+
+#: hortl/menus/databackup.py:714
+msgid "Ausgabe der letzten Läufe"
+msgstr "Output of the last runs"
+
+#: hortl/menus/databackup.py:715
+msgid "Sicherung entfernen (gesicherte Daten bleiben erhalten)"
+msgstr "Remove backup (backed-up data is kept)"
+
+#: hortl/menus/databackup.py:798
+msgid ""
+"Schritt 3/3: Was soll aus [{name}] wiederhergestellt werden?\n"
+"Unterordner oder Datei relativ zum Share, z. B.  Fotos/2024\n"
+"Leer lassen = ganzer Share."
+msgstr ""
+"Step 3/3: What should be restored from [{name}]?\n"
+"Subfolder or file relative to the share, e.g.  Photos/2024\n"
+"Leave empty = whole share."
+
+#: hortl/menus/databackup.py:801
+msgid "Ungültiger Pfad."
+msgstr "Invalid path."
+
+#: hortl/menus/databackup.py:833
+msgid ""
+"Wiederhergestellt nach:\n"
+"{result}\n"
+"\n"
+"Unter Windows im Share [{name}] im Ordner '{basename}'."
+msgstr ""
+"Restored to:\n"
+"{result}\n"
+"\n"
+"On Windows in the share [{name}] in the folder '{basename}'."
+
+#: hortl/menus/databackup.py:143
+msgid "Für diese Sicherung werden benötigt: "
+msgstr "This backup needs: "
+
+#: hortl/menus/databackup.py:230
+msgid "{m}  {m2}  frei {human_bytes}"
+msgstr "{m}  {m2}  free {human_bytes}"
+
+#: hortl/menus/databackup.py:288
+msgid "Ausgabe von  rclone authorize \"{rclone_type}\"  einfügen (der Block zwischen ---> und <---End paste):"
+msgstr "Paste the output of  rclone authorize \"{rclone_type}\"  (the block between ---> and <---End paste):"
+
+#: hortl/menus/databackup.py:301
+msgid "Europa (Luxemburg)"
+msgstr "Europe (Luxembourg)"
+
+#: hortl/menus/databackup.py:472
+msgid "Teste die Verbindung zu {label} …"
+msgstr "Testing the connection to {label} …"
+
+#: hortl/menus/databackup.py:502
+msgid ""
+"Cloud-Verbindungen (gespeichert in {rclone_conf}).\n"
+"Verbindung wählen = testen oder entfernen."
+msgstr ""
+"Cloud connections (stored in {rclone_conf}).\n"
+"Choose a connection = test or remove it."
+
+#: hortl/menus/databackup.py:515
+msgid "Verbindung '{choice}'"
+msgstr "Connection '{choice}'"
+
+#: hortl/menus/databackup.py:515
+msgid "Verbindung prüfen"
+msgstr "Check connection"
+
+#: hortl/menus/databackup.py:516
+msgid "Zugangsdaten löschen"
+msgstr "Delete credentials"
+
+#: hortl/menus/databackup.py:521
+msgid "Die Verbindung funktioniert."
+msgstr "The connection works."
+
+#: hortl/menus/databackup.py:539
+msgid "Alle Shares (auch später angelegte)"
+msgstr "All shares (including ones created later)"
+
+#: hortl/menus/databackup.py:540
+msgid "Nur ausgewählte Shares"
+msgstr "Only selected shares"
+
+#: hortl/menus/databackup.py:548
+msgid "Shares auswählen (Leertaste = an/aus):"
+msgstr "Select shares (space = on/off):"
+
+#: hortl/menus/databackup.py:556
+msgid "Bitte mindestens einen Share auswählen."
+msgstr "Please select at least one share."
+
+#: hortl/menus/databackup.py:643
+msgid "wird mitgesichert"
+msgstr "is backed up as well"
+
+#: hortl/menus/databackup.py:643
+msgid "nein"
+msgstr "no"
+
+#: hortl/menus/databackup.py:649
+msgid "Upload-Limit:  {value}"
+msgstr "Upload limit:  {value}"
+
+#: hortl/menus/databackup.py:653
+msgid "Letzter Lauf:  {time} - {result}"
+msgstr "Last run:      {time} - {result}"
+
+#: hortl/menus/databackup.py:711 hortl/menus/databackup.py:744
+msgid "Pausieren"
+msgstr "Pause"
+
+#: hortl/menus/databackup.py:711 hortl/menus/databackup.py:744 hortl/menus/databackup.py:745
+msgid "Fortsetzen"
+msgstr "Resume"
+
+#: hortl/menus/databackup.py:712
+msgid "Automatische Sicherung anhalten"
+msgstr "Stop the automatic backup"
+
+#: hortl/menus/databackup.py:712
+msgid "Automatik wieder einschalten"
+msgstr "Switch the automatic backup on again"
+
+#: hortl/menus/databackup.py:717
+msgid ""
+"Sicherung '{name}' - {job_label}\n"
+"Starten, prüfen, wiederherstellen und einstellen."
+msgstr ""
+"Backup '{name}' - {job_label}\n"
+"Start, check, restore and configure."
+
+#: hortl/menus/databackup.py:812
+msgid ""
+"Stand {snapshot_label}\n"
+"\n"
+"{include}\n"
+"\n"
+"wird wiederhergestellt nach\n"
+"{final_dir}\n"
+"\n"
+"Vorhandene Dateien werden nicht verändert."
+msgstr ""
+"Snapshot {snapshot_label}\n"
+"\n"
+"{include}\n"
+"\n"
+"is restored to\n"
+"{final_dir}\n"
+"\n"
+"Existing files are not changed."
+
+#: hortl/menus/databackup.py:828
+msgid ""
+"Wiederherstellung fehlgeschlagen:\n"
+"\n"
+"{result}"
+msgstr ""
+"Restore failed:\n"
+"\n"
+"{result}"
+
+#: hortl/menus/databackup.py:242
+msgid ""
+"{target} wird nach einem Neustart nicht automatisch eingehängt.\n"
+"\n"
+"Eintrag in /etc/fstab anlegen? Mit der Option 'nofail' startet der Pi auch dann normal, wenn die Platte einmal fehlt.\n"
+"(Sicherung der alten Datei: /etc/fstab.hortl.bak)"
+msgstr ""
+"{target} is not mounted automatically after a reboot.\n"
+"\n"
+"Add an entry to /etc/fstab? With the option 'nofail' the server still starts normally if the disk is missing.\n"
+"(Backup of the old file: /etc/fstab.hortl.bak)"
+
+#: hortl/menus/databackup.py:248
+msgid "Hinweis: {target} steht nicht in /etc/fstab und wird nach einem Neustart eventuell nicht eingehängt. Die Sicherung bricht dann mit einer Meldung ab (sie schreibt nie auf die SD-Karte)."
+msgstr "Note: {target} is not in /etc/fstab and may not be mounted after a reboot. The backup then stops with a message (it never writes to the system disk)."
+
+#: hortl/menus/databackup.py:273
+msgid ""
+"Die Verbindung konnte nicht gespeichert werden:\n"
+"{exc}"
+msgstr ""
+"The connection could not be saved:\n"
+"{exc}"
+
+#: hortl/menus/databackup.py:317
+msgid ""
+"Passwort konnte nicht gespeichert werden:\n"
+"{exc}"
+msgstr ""
+"The password could not be saved:\n"
+"{exc}"
+
+#: hortl/menus/databackup.py:475
+msgid ""
+"Die Verbindung zu {label} funktioniert nicht:\n"
+"\n"
+"{err}\n"
+"\n"
+"Zugangsdaten prüfen; ggf. unter 'Verbindungen' entfernen und neu einrichten."
+msgstr ""
+"The connection to {label} does not work:\n"
+"\n"
+"{err}\n"
+"\n"
+"Check the credentials; if necessary remove it under 'Connections' and set it up again."
+
+#: hortl/menus/databackup.py:594
+msgid ""
+"Einrichten fehlgeschlagen:\n"
+"\n"
+"{message}"
+msgstr ""
+"Setup failed:\n"
+"\n"
+"{message}"
+
+#: hortl/menus/databackup.py:650
+msgid "keins"
+msgstr "none"
+
+#: hortl/menus/databackup.py:705
+msgid "{keep_daily} Tage, {keep_weekly} Wochen, {keep_monthly} Monate"
+msgstr "{keep_daily} days, {keep_weekly} weeks, {keep_monthly} months"
+
+#: hortl/menus/databackup.py:773
+msgid ""
+"Sicherungsstände konnten nicht gelesen werden:\n"
+"\n"
+"{exc}"
+msgstr ""
+"Snapshots could not be read:\n"
+"\n"
+"{exc}"
+
+#: hortl/menus/databackup.py:295
+msgid ""
+"{exc}\n"
+"\n"
+"Bitte den kompletten Block zwischen ---> und <--- einfügen."
+msgstr ""
+"{exc}\n"
+"\n"
+"Please paste the complete block between ---> and <---."
+
+#: hortl/menus/databackup.py:500
+msgid "nicht genutzt"
+msgstr "not used"
+
+#: hortl/menus/databackup.py:512
+msgid "Verbindung '{remote}' gespeichert. Du kannst sie jetzt bei einer neuen Sicherung auswählen."
+msgstr "Connection '{remote}' saved. You can now choose it for a new backup."
+
+#: hortl/menus/databackup.py:522
+msgid ""
+"Die Verbindung funktioniert nicht:\n"
+"\n"
+"{err}"
+msgstr ""
+"The connection does not work:\n"
+"\n"
+"{err}"
+
+#: hortl/menus/databackup.py:583
+msgid ""
+"Einrichten fehlgeschlagen:\n"
+"\n"
+"{exc}"
+msgstr ""
+"Setup failed:\n"
+"\n"
+"{exc}"
+
+#: hortl/menus/databackup.py:527
+msgid ""
+"'{choice}' wird noch von diesen Sicherungen genutzt: {join}.\n"
+"Zuerst die Sicherungen löschen."
+msgstr ""
+"'{choice}' is still used by these backups: {join}.\n"
+"Delete the backups first."
+
+#: hortl/menus/databackup.py:529
+msgid ""
+"Zugangsdaten für '{choice}' entfernen?\n"
+"\n"
+"Die gesicherten Daten beim Dienst bleiben erhalten."
+msgstr ""
+"Remove the credentials for '{choice}'?\n"
+"\n"
+"The backed-up data at the service is kept."
+
+#: hortl/menus/databackup.py:727
+msgid "Status {name}"
+msgstr "Status {name}"
+
+#: hortl/menus/databackup.py:499
+msgid "genutzt von: {join}"
+msgstr "used by: {join}"
+
+#: hortl/menus/databackup.py:754
+msgid ""
+"Sicherung '{name}' entfernen?\n"
+"\n"
+"Die automatische Sicherung wird beendet. Die bereits gesicherten Daten ({where}) und der Schlüssel ({key_file}) bleiben erhalten."
+msgstr ""
+"Remove backup '{name}'?\n"
+"\n"
+"The automatic backup is stopped. The data already backed up ({where}) and the key ({key_file}) are kept."
+
+#: hortl/menus/disks.py:83
+msgid ""
+"Für NTFS-Platten wird das Paket ntfs-3g benötigt.\n"
+"\n"
+"Jetzt installieren?"
+msgstr ""
+"NTFS disks need the package ntfs-3g.\n"
+"\n"
+"Install it now?"
+
+#: hortl/menus/disks.py:219
+msgid ""
+"Welche Platte einbinden?\n"
+"Nur Platten mit Dateisystem, die noch nirgends eingehängt sind."
+msgstr ""
+"Which disk should be mounted?\n"
+"Only disks with a file system that are not mounted anywhere yet."
+
+#: hortl/menus/disks.py:247
+msgid ""
+"Welche Platte vorbereiten?\n"
+"ACHTUNG: Alle Daten darauf werden gelöscht!"
+msgstr ""
+"Which disk should be prepared?\n"
+"WARNING: All data on it will be deleted!"
+
+#: hortl/menus/disks.py:254
+msgid "  (keine Partitionen)"
+msgstr "  (no partitions)"
+
+#: hortl/menus/disks.py:267
+msgid "Welches Dateisystem?"
+msgstr "Which file system?"
+
+#: hortl/menus/disks.py:279
+msgid "Name der Platte (Bezeichnung, z. B. daten):"
+msgstr "Name of the disk (label, e.g. data):"
+
+#: hortl/menus/disks.py:361
+msgid "Welche Platte aushängen?"
+msgstr "Which disk should be unmounted?"
+
+#: hortl/menus/disks.py:393
+msgid ""
+"\n"
+"Sie wird nicht mehr automatisch eingebunden."
+msgstr ""
+"\n"
+"It will no longer be mounted automatically."
+
+#: hortl/menus/disks.py:395
+msgid ""
+"\n"
+"Beim nächsten Start wird sie wieder eingebunden."
+msgstr ""
+"\n"
+"It will be mounted again at the next start."
+
+#: hortl/menus/disks.py:401
+msgid "Belegung wird berechnet - bei vielen Dateien dauert das etwas ..."
+msgstr "Calculating usage - this takes a while with many files ..."
+
+#: hortl/menus/disks.py:402
+msgid "Platz, den jeder Share belegt:"
+msgstr "Space used by each share:"
+
+#: hortl/menus/disks.py:418
+msgid "Datenträger: USB-Platten und SSDs für die Shares einbinden."
+msgstr "Disks: mount USB disks and SSDs for the shares."
+
+#: hortl/menus/disks.py:30
+msgid "(!) Wenig Speicherplatz: "
+msgstr "(!) Low disk space: "
+
+#: hortl/menus/disks.py:72
+msgid "Keine Datenträger gefunden (lsblk lieferte nichts)."
+msgstr "No disks found (lsblk returned nothing)."
+
+#: hortl/menus/disks.py:73
+msgid "Speicherplatz der Shares:"
+msgstr "Space used by the shares:"
+
+#: hortl/menus/disks.py:84
+msgid "Installiere ntfs-3g ..."
+msgstr "Installing ntfs-3g ..."
+
+#: hortl/menus/disks.py:120 hortl/menus/disks.py:181 hortl/menus/disks.py:221
+msgid "Einbinden"
+msgstr "Mount"
+
+#: hortl/menus/disks.py:172
+msgid "Datenträger {value}"
+msgstr "Disk {value}"
+
+#: hortl/menus/disks.py:243
+msgid ""
+"Keine Platte zum Vorbereiten gefunden.\n"
+"\n"
+"Die Systemplatte wird nie angeboten. Eingehängte Platten zuerst unter 'Aushängen' entfernen."
+msgstr ""
+"No disk to prepare found.\n"
+"\n"
+"The system disk is never offered. Unmount mounted disks under 'Unmount' first."
+
+#: hortl/menus/disks.py:248 hortl/menus/disks.py:269 hortl/menus/disks.py:282
+msgid "Vorbereiten"
+msgstr "Prepare"
+
+#: hortl/menus/disks.py:293
+msgid "Vorbereiten - Bestätigung"
+msgstr "Prepare - confirmation"
+
+#: hortl/menus/disks.py:305
+msgid "Probelauf: Die Platte wurde nicht verändert."
+msgstr "Dry run: the disk was not changed."
+
+#: hortl/menus/disks.py:357
+msgid "Platte fehlt - nur Eintrag in /etc/fstab"
+msgstr "Disk missing - only entry in /etc/fstab"
+
+#: hortl/menus/disks.py:359
+msgid "Keine eingebundene Platte gefunden (die Systemplatte wird nie angeboten)."
+msgstr "No mounted disk found (the system disk is never offered)."
+
+#: hortl/menus/disks.py:361 hortl/menus/disks.py:396 hortl/menus/disks.py:382
+msgid "Aushängen"
+msgstr "Unmount"
+
+#: hortl/menus/disks.py:391
+msgid "{target} ist ausgehängt. Die Platte kann jetzt abgezogen werden."
+msgstr "{target} is unmounted. The disk can be unplugged now."
+
+#: hortl/menus/disks.py:396
+msgid ""
+"\n"
+"\n"
+"Daten auf der Platte bleiben unverändert."
+msgstr ""
+"\n"
+"\n"
+"Data on the disk stays unchanged."
+
+#: hortl/menus/disks.py:405
+msgid "Ordner fehlt / nicht lesbar"
+msgstr "Folder missing / not readable"
+
+#: hortl/menus/disks.py:408
+msgid "  (keine Shares)"
+msgstr "  (no shares)"
+
+#: hortl/menus/disks.py:409
+msgid "Freier Platz:"
+msgstr "Free space:"
+
+#: hortl/menus/disks.py:432 hortl/menus/disks.py:423 hortl/menus/status.py:79
+msgid "Übersicht"
+msgstr "Overview"
+
+#: hortl/menus/disks.py:41
+msgid "  <- WENIG PLATZ"
+msgstr "  <- LOW SPACE"
+
+#: hortl/menus/disks.py:73 hortl/menus/disks.py:409 hortl/menus/status.py:38
+msgid "  (keine Angaben)"
+msgstr "  (no details)"
+
+#: hortl/menus/disks.py:115
+msgid ""
+"{vol}  {describe}\n"
+"\n"
+"In welchem Ordner soll die Platte erscheinen?\n"
+"(Shares legst du danach als Unterordner an, z. B. /mnt/daten/fotos.)"
+msgstr ""
+"{vol}  {describe}\n"
+"\n"
+"In which folder should the disk appear?\n"
+"(Afterwards you create shares as subfolders, e.g. /mnt/data/photos.)"
+
+#: hortl/menus/disks.py:178
+msgid ""
+"Einhängen fehlgeschlagen - /etc/fstab wurde wiederhergestellt.\n"
+"\n"
+msgstr ""
+"Mounting failed - /etc/fstab has been restored.\n"
+"\n"
+
+#: hortl/menus/disks.py:181
+msgid "{vol} ist jetzt unter {target} eingebunden."
+msgstr "{vol} is now mounted at {target}."
+
+#: hortl/menus/disks.py:186
+msgid ""
+"Jetzt einen Share auf der Platte anlegen?\n"
+"\n"
+"Er erhält einen Unterordner von {target}."
+msgstr ""
+"Create a share on the disk now?\n"
+"\n"
+"It gets a subfolder of {target}."
+
+#: hortl/menus/disks.py:281
+msgid "1-11 Zeichen: Buchstaben, Ziffern, '-' und '_'."
+msgstr "1-11 characters: letters, digits, '-' and '_'."
+
+#: hortl/menus/disks.py:286
+msgid ""
+"Zum Bestätigen unten  {disk}  eintippen (Abbrechen = nichts passiert).\n"
+"\n"
+"ALLE DATEN AUF {disk2} WERDEN UNWIDERRUFLICH GELÖSCHT!\n"
+"{disk2}  {describe}\n"
+"Inhalt:\n"
+"{content}\n"
+"Neu: eine Partition, {fstype}, Name \"{label}\"."
+msgstr ""
+"To confirm, type  {disk}  below (Cancel = nothing happens).\n"
+"\n"
+"ALL DATA ON {disk2} WILL BE DELETED IRREVOCABLY!\n"
+"{disk2}  {describe}\n"
+"Content:\n"
+"{content}\n"
+"New: one partition, {fstype}, name \"{label}\"."
+
+#: hortl/menus/disks.py:296
+msgid "Eingabe stimmt nicht überein - nichts wurde verändert."
+msgstr "Input does not match - nothing was changed."
+
+#: hortl/menus/disks.py:299
+msgid "{disk} wird vorbereitet ..."
+msgstr "Preparing {disk} ..."
+
+#: hortl/menus/disks.py:311
+msgid ""
+"{part} ist bereit ({fstype}, \"{label}\").\n"
+"\n"
+"Jetzt einbinden?"
+msgstr ""
+"{part} is ready ({fstype}, \"{label}\").\n"
+"\n"
+"Mount it now?"
+
+#: hortl/menus/disks.py:336
+msgid ""
+"Aushängen fehlgeschlagen:\n"
+"\n"
+"{output}\n"
+"\n"
+"Läuft noch ein Programm oder eine Sicherung auf der Platte?"
+msgstr ""
+"Unmounting failed:\n"
+"\n"
+"{output}\n"
+"\n"
+"Is a program or a backup still using the disk?"
+
+#: hortl/menus/disks.py:368
+msgid ""
+"\n"
+"Diese Shares sind danach nicht erreichbar: {join}"
+msgstr ""
+"\n"
+"These shares will then be unavailable: {join}"
+
+#: hortl/menus/disks.py:371
+msgid ""
+"\n"
+"Diese Sicherungen schlagen dann fehl: {join}"
+msgstr ""
+"\n"
+"These backups will then fail: {join}"
+
+#: hortl/menus/disks.py:428 hortl/menus/disks.py:433
+msgid "Datenträger"
+msgstr "Disks"
+
+#: hortl/menus/disks.py:42
+msgid "  (Systemplatte)"
+msgstr "  (system disk)"
+
+#: hortl/menus/disks.py:94
+msgid "{vol} hat keine UUID und kann nicht sicher eingebunden werden."
+msgstr "{vol} has no UUID and cannot be mounted safely."
+
+#: hortl/menus/disks.py:155
+msgid "Die Gruppe {SMBDATA} fehlt."
+msgstr "The group {SMBDATA} is missing."
+
+#: hortl/menus/disks.py:159
+msgid ""
+"{vol} wird dauerhaft unter {target} eingebunden -\n"
+"auch nach jedem Neustart. Fehlt die Platte einmal, startet\n"
+"der Pi trotzdem normal (Option nofail).\n"
+"\n"
+"Neue Zeile in /etc/fstab:\n"
+"{line}\n"
+"\n"
+"(Sicherung der alten Datei: /etc/fstab.hortl.bak)"
+msgstr ""
+"{vol} is mounted permanently at {target} -\n"
+"also after every reboot. If the disk is missing, the server\n"
+"still starts normally (option nofail).\n"
+"\n"
+"New line in /etc/fstab:\n"
+"{line}\n"
+"\n"
+"(Backup of the old file: /etc/fstab.hortl.bak)"
+
+#: hortl/menus/disks.py:215
+msgid ""
+"Keine einbindbare Platte gefunden.\n"
+"\n"
+"USB-Platte anschließen, ein paar Sekunden warten und erneut versuchen. Bereits eingebundene Platten zeigt die Übersicht."
+msgstr ""
+"No mountable disk found.\n"
+"\n"
+"Connect a USB disk, wait a few seconds and try again. Disks already mounted are shown in the overview."
+
+#: hortl/menus/disks.py:264
+msgid "Formatieren"
+msgstr "Format"
+
+#: hortl/menus/disks.py:276
+msgid "Installiere {package} ..."
+msgstr "Installing {package} ..."
+
+#: hortl/menus/disks.py:309
+msgid "{part} wurde angelegt, ist aber noch nicht sichtbar. Bitte unter 'Einbinden' erneut versuchen."
+msgstr "{part} was created but is not visible yet. Please try again under 'Mount'."
+
+#: hortl/menus/disks.py:327
+msgid ""
+"{target} wird noch verwendet (z. B. offene Dateien unter Windows).\n"
+"\n"
+"Samba kurz anhalten (verbundene Rechner werden getrennt) und erneut versuchen?"
+msgstr ""
+"{target} is still in use (e.g. open files on Windows).\n"
+"\n"
+"Stop Samba briefly (connected computers are disconnected) and try again?"
+
+#: hortl/menus/disks.py:379
+msgid "{target} aushängen.{warn}"
+msgstr "Unmount {target}.{warn}"
+
+#: hortl/menus/disks.py:380
+msgid "jetzt"
+msgstr "now"
+
+#: hortl/menus/disks.py:380
+msgid "Sicher entfernen - kommt beim nächsten Start wieder"
+msgstr "Remove safely - comes back at the next start"
+
+#: hortl/menus/disks.py:381
+msgid "Aushängen und nicht mehr automatisch einbinden"
+msgstr "Unmount and no longer mount automatically"
+
+#: hortl/menus/disks.py:423
+msgid "Alle Platten, Speicherplatz, was darauf liegt"
+msgstr "All disks, free space, what is on them"
+
+#: hortl/menus/disks.py:424
+msgid "Platte dauerhaft einhängen, z. B. unter /mnt/daten"
+msgstr "Mount a disk permanently, e.g. at /mnt/data"
+
+#: hortl/menus/disks.py:425
+msgid "Neue Platte formatieren (LÖSCHT alle Daten)"
+msgstr "Format a new disk (DELETES all data)"
+
+#: hortl/menus/disks.py:426
+msgid "Platte sicher entfernen / Einbindung aufheben"
+msgstr "Remove a disk safely / cancel mounting"
+
+#: hortl/menus/disks.py:427 hortl/menus/disks.py:440 hortl/menus/disks.py:441
+msgid "Belegung"
+msgstr "Usage"
+
+#: hortl/menus/disks.py:427
+msgid "Wie viel Platz jeder Share braucht"
+msgstr "How much space each share needs"
+
+#: hortl/menus/disks.py:110
+msgid "{vol} ist unter {target} eingehängt."
+msgstr "{vol} is mounted at {target}."
+
+#: hortl/menus/disks.py:128
+msgid ""
+"{fstype} ist ein Windows-/Mac-Dateisystem ohne Linux-Rechte.\n"
+"\n"
+"Das funktioniert: Samba regelt weiterhin, wer was darf. Aber\n"
+" - Ordnerrechte pro Share entfallen (alles gehört der Gruppe smbdata),\n"
+" - Programme (z. B. Docker) haben eingeschränkte Möglichkeiten,\n"
+" - bei Stromausfall ist Datenverlust wahrscheinlicher.\n"
+"\n"
+"Für eine Platte, die dauerhaft am Pi bleibt, ist ext4 besser\n"
+"(Vorbereiten - löscht aber alle Daten).\n"
+"\n"
+"Trotzdem so einbinden?"
+msgstr ""
+"{fstype} is a Windows/Mac file system without Linux permissions.\n"
+"\n"
+"This works: Samba still controls who may do what. But\n"
+" - folder permissions per share do not apply (everything belongs to the group smbdata),\n"
+" - programs (e.g. Docker) have limited possibilities,\n"
+" - data loss after a power failure is more likely.\n"
+"\n"
+"For a disk that stays attached to the server, ext4 is better\n"
+"(Prepare - but that deletes all data).\n"
+"\n"
+"Mount it like this anyway?"
+
+#: hortl/menus/disks.py:202
+msgid ""
+"Auf der Systemplatte gibt es eine Partition ohne Dateisystem:\n"
+"  {join}\n"
+"\n"
+"Die Systemplatte formatiert hortl aus Sicherheitsgründen nie selbst.\n"
+"Einmalig im Terminal (prüfe den Namen genau!):\n"
+"  sudo mkfs.ext4 -m 0 -L daten {on_system}\n"
+"\n"
+"Danach hier 'Einbinden' wählen."
+msgstr ""
+"There is a partition without a file system on the system disk:\n"
+"  {join}\n"
+"\n"
+"For safety reasons hortl never formats the system disk itself.\n"
+"Once in the terminal (check the name carefully!):\n"
+"  sudo mkfs.ext4 -m 0 -L data {on_system}\n"
+"\n"
+"Then choose 'Mount' here."
+
+#: hortl/menus/disks.py:257
+msgid ""
+"{disk} ist bereits nutzbar:\n"
+"{content}\n"
+"\n"
+"Um die Platte mit ihren Daten zu verwenden, genügt  'Einbinden'  -\n"
+"dabei wird nichts gelöscht.\n"
+"\n"
+"'Vorbereiten' LÖSCHT dagegen alles. Trotzdem neu formatieren?"
+msgstr ""
+"{disk} is already usable:\n"
+"{content}\n"
+"\n"
+"To use the disk with its data, 'Mount' is enough -\n"
+"nothing is deleted.\n"
+"\n"
+"'Prepare' on the other hand DELETES everything. Format it anyway?"
+
+#: hortl/menus/disks.py:274
+msgid "{tool} fehlt (Paket {package}). Jetzt installieren?"
+msgstr "{tool} is missing (package {package}). Install it now?"
+
+#: hortl/menus/disks.py:375
+msgid "Eintrag für {target} aus /etc/fstab entfernen?{warn}"
+msgstr "Remove the entry for {target} from /etc/fstab?{warn}"
+
+#: hortl/menus/disks.py:99
+msgid ""
+"{vol} steht bereits in /etc/fstab (Ordner {target}).\n"
+"\n"
+"Jetzt dort einhängen?"
+msgstr ""
+"{vol} is already in /etc/fstab (folder {target}).\n"
+"\n"
+"Mount it there now?"
+
+#: hortl/menus/disks.py:105
+msgid ""
+"Einhängen fehlgeschlagen:\n"
+"\n"
+"{strip}"
+msgstr ""
+"Mounting failed:\n"
+"\n"
+"{strip}"
+
+#: hortl/menus/disks.py:146
+msgid "Der Kernel unterstützt {fstype} nicht."
+msgstr "The kernel does not support {fstype}."
+
+#: hortl/menus/disks.py:211
+msgid ""
+"Keine Platte mit Dateisystem gefunden.\n"
+"\n"
+"Leer: {join} - zuerst unter 'Vorbereiten' formatieren."
+msgstr ""
+"No disk with a file system found.\n"
+"\n"
+"Empty: {join} - format it under 'Prepare' first."
+
+#: hortl/menus/disks.py:69
+msgid "  {value:<16}    Sicherungen: {join}"
+msgstr "  {value:<16}    Backups: {join}"
+
+#: hortl/menus/groups.py:15
+msgid "  (Linux-Gruppe)"
+msgstr "  (Linux group)"
+
+#: hortl/menus/groups.py:59
+msgid "Name der neuen Gruppe (Kleinbuchstaben, z. B. familie):"
+msgstr "Name of the new group (lower case, e.g. family):"
+
+#: hortl/menus/groups.py:24
+msgid ""
+"Gruppen fassen Benutzer zusammen. Rechte für eine Gruppe\n"
+"gelten für alle Mitglieder. Gruppe wählen = bearbeiten."
+msgstr ""
+"Groups combine users. Permissions for a group\n"
+"apply to all members. Choose a group = edit it."
+
+#: hortl/menus/groups.py:38
+msgid "Es gibt noch keine Samba-Benutzer (Menü 2)."
+msgstr "There are no Samba users yet (menu 2)."
+
+#: hortl/menus/groups.py:44 hortl/menus/groups.py:99 hortl/menus/groups.py:90
+msgid "Mitglieder"
+msgstr "Members"
+
+#: hortl/menus/groups.py:60
+msgid "Neue Gruppe"
+msgstr "New group"
+
+#: hortl/menus/groups.py:16 hortl/menus/users.py:51
+msgid "{n} Mitglied(er)"
+msgstr "{n} member(s)"
+
+#: hortl/menus/groups.py:23
+msgid "Neue Gruppe anlegen"
+msgstr "Create a new group"
+
+#: hortl/menus/groups.py:26 hortl/menus/users.py:53 hortl/menus/users.py:144
+msgid "Gruppen"
+msgstr "Groups"
+
+#: hortl/menus/groups.py:41
+msgid "Mitglieder der Gruppe '{name}' (Leertaste = an/aus):"
+msgstr "Members of the group '{name}' (space = on/off):"
+
+#: hortl/menus/groups.py:91
+msgid "Gruppe entfernen"
+msgstr "Remove group"
+
+#: hortl/menus/groups.py:95
+msgid "Gruppe bearbeiten"
+msgstr "Edit group"
+
+#: hortl/menus/groups.py:90 hortl/menus/users.py:144
+msgid "(keine)"
+msgstr "(none)"
+
+#: hortl/menus/groups.py:93
+msgid ""
+"Gruppe '{name}'{value}\n"
+"Mitglieder verwalten oder Gruppe löschen."
+msgstr ""
+"Group '{name}'{value}\n"
+"Manage members or delete the group."
+
+#: hortl/menus/groups.py:109
+msgid ""
+"\n"
+"\n"
+"Die Linux-Gruppe selbst bleibt bestehen."
+msgstr ""
+"\n"
+"\n"
+"The Linux group itself remains."
+
+#: hortl/menus/groups.py:64
+msgid ""
+"Die Linux-Gruppe '{name}' existiert bereits.\n"
+"\n"
+"Diese Gruppe übernehmen? (Sie wird beim Löschen in hortl nicht aus Linux entfernt.)"
+msgstr ""
+"The Linux group '{name}' already exists.\n"
+"\n"
+"Take over this group? (It is not removed from Linux when deleted in hortl.)"
+
+#: hortl/menus/groups.py:94
+msgid " (Linux-Gruppe)"
+msgstr " (Linux group)"
+
+#: hortl/menus/groups.py:105
+msgid ""
+"Gruppe '{name}' wirklich löschen?\n"
+"\n"
+"Alle Share-Rechte dieser Gruppe werden entfernt; die Mitglieder verlieren den Zugriff, der nur über diese Gruppe bestand."
+msgstr ""
+"Really delete group '{name}'?\n"
+"\n"
+"All share permissions of this group are removed; members lose access they only had through this group."
+
+#: hortl/menus/services.py:36
+msgid "Docker-Container laufen nicht als Linux-Benutzer des Pi. Sie"
+msgstr "Docker containers do not run as Linux users of the server. They"
+
+#: hortl/menus/services.py:39
+msgid "Beliebiger Container (docker-compose.yml):"
+msgstr "Any container (docker-compose.yml):"
+
+#: hortl/menus/services.py:45
+msgid "Paperless-ngx (docker-compose.env bzw. environment:):"
+msgstr "Paperless-ngx (docker-compose.env or environment:):"
+
+#: hortl/menus/services.py:50
+msgid "Wichtig: Neue Dateien müssen für die Gruppe schreibbar sein"
+msgstr "Important: new files must be writable for the group"
+
+#: hortl/menus/services.py:51
+msgid "(umask 002, bei vielen Images UMASK=002), sonst können"
+msgstr "(umask 002, with many images UMASK=002), otherwise"
+
+#: hortl/menus/services.py:52
+msgid "Windows-Benutzer sie nur lesen."
+msgstr "Windows users can only read them."
+
+#: hortl/menus/services.py:54
+msgid "Share-Ordner:"
+msgstr "Share folders:"
+
+#: hortl/menus/services.py:72
+msgid ""
+"Welches Programm bzw. Konto soll auf die Dateien der Shares\n"
+"zugreifen dürfen? Bekannte Dienste stehen oben."
+msgstr ""
+"Which program or account should be allowed to access the files\n"
+"of the shares? Known services are listed at the top."
+
+#: hortl/menus/services.py:56
+msgid "    (keine Shares)"
+msgstr "    (no shares)"
+
+#: hortl/menus/services.py:71
+msgid "Namen selbst eintippen"
+msgstr "Type the name yourself"
+
+#: hortl/menus/services.py:74 hortl/menus/services.py:80 hortl/menus/services.py:95
+msgid "Dienstkonto"
+msgstr "Service account"
+
+#: hortl/menus/services.py:78
+msgid "Name des Linux-Kontos (z. B. paperless):"
+msgstr "Name of the Linux account (e.g. paperless):"
+
+#: hortl/menus/services.py:102
+msgid ""
+"'{name}' gehört jetzt zur Gruppe {SMBDATA}.\n"
+"\n"
+"Die neue Gruppe wirkt erst, wenn das Programm neu gestartet wird.\n"
+"Damit Windows-Benutzer die vom Programm angelegten Dateien bearbeiten\n"
+"können, sollte es mit umask 002 laufen (siehe Hilfe)."
+msgstr ""
+"'{name}' now belongs to the group {SMBDATA}.\n"
+"\n"
+"The new group only takes effect when the program is restarted.\n"
+"So that Windows users can edit the files the program creates,\n"
+"it should run with umask 002 (see help)."
+
+#: hortl/menus/services.py:139
+msgid ""
+"Dienstkonten: Programme auf dem Pi (Paperless, Nextcloud, ...)\n"
+"dürfen auf die Dateien der Shares zugreifen. Wählen = entziehen."
+msgstr ""
+"Service accounts: programs on the server (Paperless, Nextcloud, ...)\n"
+"may access the files of the shares. Choose = revoke."
+
+#: hortl/menus/services.py:34
+msgid "Die Gruppe {SMBDATA} hat die GID {gid_text}."
+msgstr "The group {SMBDATA} has the GID {gid_text}."
+
+#: hortl/menus/services.py:37
+msgid "bekommen Dateizugriff, indem sie mit der GID {gid_text} laufen."
+msgstr "get file access by running with the GID {gid_text}."
+
+#: hortl/menus/services.py:137
+msgid "Programm/Konto Dateizugriff geben"
+msgstr "Give a program/account file access"
+
+#: hortl/menus/services.py:141
+msgid "Dienstkonten"
+msgstr "Service accounts"
+
+#: hortl/menus/services.py:68
+msgid "Dienst (UID {uid})"
+msgstr "Service (UID {uid})"
+
+#: hortl/menus/services.py:80
+msgid "Ungültiger Name."
+msgstr "Invalid name."
+
+#: hortl/menus/services.py:89
+msgid ""
+"'{name}' bekommt Lese- und Schreibzugriff auf die Dateien ALLER Shares.\n"
+"\n"
+"Die Rechte, die du in Samba pro Share vergibst, gelten nur für die\n"
+"Anmeldung über das Netzwerk - Programme auf dem Pi greifen direkt auf\n"
+"die Dateien zu (über die Gruppe {SMBDATA}).\n"
+"\n"
+"Fortfahren?"
+msgstr ""
+"'{name}' gets read and write access to the files of ALL shares.\n"
+"\n"
+"The permissions you set in Samba per share only apply to\n"
+"sign-ins over the network - programs on the server access\n"
+"the files directly (through the group {SMBDATA}).\n"
+"\n"
+"Continue?"
+
+#: hortl/menus/services.py:119
+msgid ""
+"'{name}' den Dateizugriff entziehen?\n"
+"\n"
+"Das Konto wird aus der Gruppe {SMBDATA} entfernt; das Programm selbst bleibt unverändert. Wirkt nach dessen Neustart."
+msgstr ""
+"Revoke file access for '{name}'?\n"
+"\n"
+"The account is removed from the group {SMBDATA}; the program itself stays unchanged. Takes effect after it restarts."
+
+#: hortl/menus/services.py:128
+msgid "'{name}' hat keinen Zugriff mehr über {SMBDATA}."
+msgstr "'{name}' no longer has access through {SMBDATA}."
+
+#: hortl/menus/services.py:135
+msgid "Dateizugriff über smbdata"
+msgstr "File access through smbdata"
+
+#: hortl/menus/services.py:69
+msgid "Benutzer (UID {uid})"
+msgstr "User (UID {uid})"
+
+#: hortl/menus/services.py:69
+msgid "Systemkonto (UID {uid})"
+msgstr "System account (UID {uid})"
+
+#: hortl/menus/services.py:84
+msgid ""
+"Es gibt kein Linux-Konto '{name}'.\n"
+"\n"
+"Läuft das Programm in Docker, siehe Eintrag 'Docker'."
+msgstr ""
+"There is no Linux account '{name}'.\n"
+"\n"
+"If the program runs in Docker, see the entry 'Docker'."
+
+#: hortl/menus/services.py:109
+msgid ""
+"\n"
+"\n"
+"Dienst {unit} jetzt neu starten?"
+msgstr ""
+"\n"
+"\n"
+"Restart the service {unit} now?"
+
+#: hortl/menus/services.py:135
+msgid "  (von Hand eingetragen)"
+msgstr "  (entered manually)"
+
+#: hortl/menus/services.py:138
+msgid "Werte für Docker-Container (GID {value})"
+msgstr "Values for Docker containers (GID {value})"
+
+#: hortl/menus/settings.py:15
+msgid ""
+"Samba wird dafür neu gestartet; verbundene Rechner werden kurz getrennt.\n"
+"\n"
+"Fortfahren?"
+msgstr ""
+"Samba is restarted for this; connected computers are disconnected briefly.\n"
+"\n"
+"Continue?"
+
+#: hortl/menus/settings.py:19
+msgid "SMB2   Windows 7 und neuer (Standard)"
+msgstr "SMB2   Windows 7 and newer (default)"
+
+#: hortl/menus/settings.py:21
+msgid "SMB3.1.1  nur Windows 10/11, aktuelle macOS"
+msgstr "SMB3.1.1  only Windows 10/11, current macOS"
+
+#: hortl/menus/settings.py:24 hortl/menus/settings.py:29
+msgid "Standard - Client entscheidet"
+msgstr "Default - client decides"
+
+#: hortl/menus/settings.py:25
+msgid "Bevorzugt - verschlüsseln, wenn der Client kann"
+msgstr "Preferred - encrypt if the client can"
+
+#: hortl/menus/settings.py:26
+msgid "Erzwungen - nur verschlüsselte SMB3-Verbindungen"
+msgstr "Required - only encrypted SMB3 connections"
+
+#: hortl/menus/settings.py:30
+msgid "Erzwungen - schützt vor Manipulation"
+msgstr "Required - protects against tampering"
+
+#: hortl/menus/settings.py:33
+msgid "0  nur Fehler (Standard)"
+msgstr "0  errors only (default)"
+
+#: hortl/menus/settings.py:34
+msgid "1  wichtige Ereignisse"
+msgstr "1  important events"
+
+#: hortl/menus/settings.py:35
+msgid "2  ausführlicher"
+msgstr "2  more detailed"
+
+#: hortl/menus/settings.py:36
+msgid "3  sehr ausführlich (zur Fehlersuche)"
+msgstr "3  very detailed (for troubleshooting)"
+
+#: hortl/menus/settings.py:41 hortl/menus/settings.py:53
+msgid "an"
+msgstr "on"
+
+#: hortl/menus/settings.py:41 hortl/menus/settings.py:53
+msgid "aus"
+msgstr "off"
+
+#: hortl/menus/settings.py:142
+msgid ""
+"NetBIOS ist das alte Namens- und Suchprotokoll (Dienst nmbd, Ports 137-139).\n"
+"Aktuelle Windows-Versionen brauchen es nicht; die Sichtbarkeit unter\n"
+"'Netzwerk' übernimmt wsdd (Menü 5). Ausschalten reduziert die Angriffsfläche."
+msgstr ""
+"NetBIOS is the old name and discovery protocol (service nmbd, ports 137-139).\n"
+"Current Windows versions do not need it; visibility under\n"
+"'Network' is handled by wsdd (menu 5). Switching it off reduces the attack surface."
+
+#: hortl/menus/settings.py:172
+msgid ""
+"Auf welchen Schnittstellen soll Samba erreichbar sein?\n"
+"Nichts ankreuzen = alle Schnittstellen (Standard).\n"
+"Beispiel: nur eth0 ankreuzen, damit Samba nicht über WLAN/VPN erreichbar ist."
+msgstr ""
+"On which interfaces should Samba be reachable?\n"
+"Tick nothing = all interfaces (default).\n"
+"Example: tick only eth0 so that Samba is not reachable via WLAN/VPN."
+
+#: hortl/menus/settings.py:187
+msgid ""
+"Welche Rechner dürfen sich mit Samba verbinden?\n"
+"(Der Pi selbst ist immer erlaubt.)"
+msgstr ""
+"Which computers may connect to Samba?\n"
+"(The server itself is always allowed.)"
+
+#: hortl/menus/settings.py:305
+msgid ""
+"Das Samba-Modul 'fruit' wurde nicht gefunden.\n"
+"\n"
+"Trotzdem aktivieren?"
+msgstr ""
+"The Samba module 'fruit' was not found.\n"
+"\n"
+"Activate it anyway?"
+
+#: hortl/menus/settings.py:358
+msgid "Eigene [global]-Optionen"
+msgstr "Own [global] options"
+
+#: hortl/menus/settings.py:362
+msgid ""
+"Samba neu starten, damit alle Optionen sicher wirken?\n"
+"(Verbundene Rechner werden kurz getrennt.)\n"
+"\n"
+"Nein = nur neu laden."
+msgstr ""
+"Restart Samba so that all options take effect reliably?\n"
+"(Connected computers are disconnected briefly.)\n"
+"\n"
+"No = only reload."
+
+#: hortl/menus/settings.py:58 hortl/menus/shares.py:188 hortl/menus/shares.py:223
+msgid "Name"
+msgstr "Name"
+
+#: hortl/menus/settings.py:58
+msgid "Workgroup, Servername, Beschreibung"
+msgstr "Workgroup, server name, description"
+
+#: hortl/menus/settings.py:59
+msgid "Netzwerk"
+msgstr "Network"
+
+#: hortl/menus/settings.py:59
+msgid "NetBIOS, Schnittstellen, erlaubte Rechner"
+msgstr "NetBIOS, interfaces, allowed computers"
+
+#: hortl/menus/settings.py:60
+msgid "Sicherheit"
+msgstr "Security"
+
+#: hortl/menus/settings.py:60
+msgid "Mindestprotokoll, Verschlüsselung, Signierung"
+msgstr "Minimum protocol, encryption, signing"
+
+#: hortl/menus/settings.py:61
+msgid "Kompatibilität"
+msgstr "Compatibility"
+
+#: hortl/menus/settings.py:61
+msgid "macOS-Optimierung, Systemdateien blockieren"
+msgstr "macOS optimization, block system files"
+
+#: hortl/menus/settings.py:62
+msgid "Protokoll"
+msgstr "Logging"
+
+#: hortl/menus/settings.py:62
+msgid "Log-Level, Anmeldungen protokollieren"
+msgstr "Log level, log sign-ins"
+
+#: hortl/menus/settings.py:63
+msgid "Weitere"
+msgstr "More"
+
+#: hortl/menus/settings.py:63
+msgid "Eigene [global]-Optionen (option = wert)"
+msgstr "Own [global] options (option = value)"
+
+#: hortl/menus/settings.py:68
+msgid ""
+"Einstellungen, die für den ganzen Samba-Server gelten\n"
+"(nicht für einzelne Shares)."
+msgstr ""
+"Settings that apply to the whole Samba server\n"
+"(not to individual shares)."
+
+#: hortl/menus/settings.py:88
+msgid "Name des Servers: so erscheint der Pi im Windows-Netzwerk."
+msgstr "Name of the server: this is how it appears in the Windows network."
+
+#: hortl/menus/settings.py:93 hortl/menus/settings.py:84
+msgid "Workgroup"
+msgstr "Workgroup"
+
+#: hortl/menus/settings.py:125
+msgid ""
+"Netzwerk: worüber und von welchen Rechnern Samba\n"
+"erreichbar ist."
+msgstr ""
+"Network: through what and from which computers Samba\n"
+"is reachable."
+
+#: hortl/menus/settings.py:145
+msgid "an  - Standard, auch für sehr alte Geräte"
+msgstr "on  - default, also for very old devices"
+
+#: hortl/menus/settings.py:146
+msgid "aus - nur SMB über Port 445 (empfohlen)"
+msgstr "off - only SMB over port 445 (recommended)"
+
+#: hortl/menus/settings.py:167
+msgid "Keine Netzwerkschnittstellen gefunden."
+msgstr "No network interfaces found."
+
+#: hortl/menus/settings.py:175 hortl/menus/settings.py:122 hortl/menus/settings.py:133
+msgid "Schnittstellen"
+msgstr "Interfaces"
+
+#: hortl/menus/settings.py:193 hortl/menus/settings.py:123 hortl/menus/settings.py:135
+msgid "Zugriff"
+msgstr "Access"
+
+#: hortl/menus/settings.py:229
+msgid ""
+"Sicherheit: Mindestversion und Schutz der Verbindungen.\n"
+"(SMB1 ist immer abgeschaltet.)"
+msgstr ""
+"Security: minimum version and protection of the connections.\n"
+"(SMB1 is always switched off.)"
+
+#: hortl/menus/settings.py:235 hortl/menus/settings.py:225
+msgid "Mindestprotokoll"
+msgstr "Minimum protocol"
+
+#: hortl/menus/settings.py:268
+msgid "Kompatibilität: Anpassungen für Mac- und Windows-Rechner."
+msgstr "Compatibility: adjustments for Mac and Windows computers."
+
+#: hortl/menus/settings.py:320
+msgid "Protokoll: was Samba aufzeichnet (/var/log/samba/)."
+msgstr "Logging: what Samba records (/var/log/samba/)."
+
+#: hortl/menus/settings.py:345
+msgid ""
+"Das Protokollieren von Anmeldungen ist ausgeschaltet.\n"
+"Einschalten unter: 4 Global -> Protokoll -> Anmeldungen."
+msgstr ""
+"Logging of sign-ins is switched off.\n"
+"Switch it on under: 4 Global -> Logging -> Sign-ins."
+
+#: hortl/menus/settings.py:349
+msgid "Zeitpunkt                   Ergebnis         Benutzer         Rechner\n"
+msgstr "Time                        Result           User             Computer\n"
+
+#: hortl/menus/settings.py:351 hortl/menus/settings.py:317 hortl/menus/settings.py:332
+msgid "Anmeldungen"
+msgstr "Sign-ins"
+
+#: hortl/menus/settings.py:392
+msgid ""
+"Weder wsdd2 noch wsdd sind in den Paketquellen verfügbar.\n"
+"Ggf. vorher 'sudo apt update' ausführen.\n"
+"\n"
+"Ohne wsdd ist der Pi unter Windows weiterhin über \\\\<pi-name>\\<share> erreichbar, erscheint aber nicht unter 'Netzwerk'."
+msgstr ""
+"Neither wsdd2 nor wsdd is available in the package sources.\n"
+"Possibly run 'sudo apt update' first.\n"
+"\n"
+"Without wsdd the server can still be reached from Windows via \\\\<server>\\<share>, but does not appear under 'Network'."
+
+#: hortl/menus/settings.py:85 hortl/menus/settings.py:99
+msgid "Servername"
+msgstr "Server name"
+
+#: hortl/menus/settings.py:86 hortl/menus/settings.py:106 hortl/menus/shares.py:186
+msgid "Beschreibung"
+msgstr "Description"
+
+#: hortl/menus/settings.py:89
+msgid "Global - Name"
+msgstr "Global - Name"
+
+#: hortl/menus/settings.py:94
+msgid "Arbeitsgruppe (Windows-Standard: WORKGROUP):"
+msgstr "Workgroup (Windows default: WORKGROUP):"
+
+#: hortl/menus/settings.py:126
+msgid "Global - Netzwerk"
+msgstr "Global - Network"
+
+#: hortl/menus/settings.py:156
+msgid ""
+"NetBIOS ist aus.\n"
+"\n"
+"Damit der Pi trotzdem im Explorer unter 'Netzwerk' erscheint, installiere wsdd (Menü 5 Windows)."
+msgstr ""
+"NetBIOS is off.\n"
+"\n"
+"So that the server still appears in Explorer under 'Network', install wsdd (menu 5 Windows)."
+
+#: hortl/menus/settings.py:169
+msgid "(keine Adresse)"
+msgstr "(no address)"
+
+#: hortl/menus/settings.py:189
+msgid "Alle Rechner (keine Einschränkung)"
+msgstr "All computers (no restriction)"
+
+#: hortl/menus/settings.py:192
+msgid "Eigene Liste von Adressen/Netzen"
+msgstr "Own list of addresses/networks"
+
+#: hortl/menus/settings.py:207
+msgid ""
+"Erlaubte Adressen/Netze, durch Leerzeichen getrennt:\n"
+"z. B. 192.168.178.0/24 fe80::/10"
+msgstr ""
+"Allowed addresses/networks, separated by spaces:\n"
+"e.g. 192.168.178.0/24 fe80::/10"
+
+#: hortl/menus/settings.py:226 hortl/menus/settings.py:242
+msgid "Verschlüsselung"
+msgstr "Encryption"
+
+#: hortl/menus/settings.py:227 hortl/menus/settings.py:249
+msgid "Signierung"
+msgstr "Signing"
+
+#: hortl/menus/settings.py:231
+msgid "Global - Sicherheit"
+msgstr "Global - Security"
+
+#: hortl/menus/settings.py:236
+msgid ""
+"Älteste erlaubte SMB-Version.\n"
+"Ältere Geräte (Mediaplayer, Drucker/Scanner) können dann ggf. nicht mehr zugreifen."
+msgstr ""
+"Oldest allowed SMB version.\n"
+"Older devices (media players, printers/scanners) may then no longer have access."
+
+#: hortl/menus/settings.py:266 hortl/menus/settings.py:285
+msgid "Systemdateien"
+msgstr "System files"
+
+#: hortl/menus/settings.py:269
+msgid "Global - Kompatibilität"
+msgstr "Global - Compatibility"
+
+#: hortl/menus/settings.py:275
+msgid ""
+"macOS-Optimierung (vfs_fruit):\n"
+"Schnellere Ordneransichten, korrekte Mac-Metadaten, Finder-Symbol.\n"
+"Benötigt ein Dateisystem mit erweiterten Attributen (z. B. ext4, nicht exFAT/NTFS)."
+msgstr ""
+"macOS optimization (vfs_fruit):\n"
+"Faster folder views, correct Mac metadata, Finder icon.\n"
+"Needs a file system with extended attributes (e.g. ext4, not exFAT/NTFS)."
+
+#: hortl/menus/settings.py:318
+msgid "Protokollierte Anmeldungen anzeigen"
+msgstr "Show logged sign-ins"
+
+#: hortl/menus/settings.py:321
+msgid "Global - Protokoll"
+msgstr "Global - Logging"
+
+#: hortl/menus/settings.py:327
+msgid "Wie ausführlich soll Samba protokollieren?"
+msgstr "How detailed should Samba log?"
+
+#: hortl/menus/settings.py:402
+msgid "{candidate} wird installiert. Das kann einen Moment dauern …"
+msgstr "Installing {candidate}. This can take a moment …"
+
+#: hortl/menus/settings.py:85
+msgid "(Hostname des Pi)"
+msgstr "(host name of the server)"
+
+#: hortl/menus/settings.py:100
+msgid ""
+"Servername unter Windows (max. 15 Zeichen).\n"
+"Leer lassen = Hostname des Pi verwenden:"
+msgstr ""
+"Server name on Windows (max. 15 characters).\n"
+"Leave empty = use the host name of the server:"
+
+#: hortl/menus/settings.py:121
+msgid "aus (nur Port 445)"
+msgstr "off (port 445 only)"
+
+#: hortl/menus/settings.py:121
+msgid "an (Standard)"
+msgstr "on (default)"
+
+#: hortl/menus/settings.py:123
+msgid "alle Rechner"
+msgstr "all computers"
+
+#: hortl/menus/settings.py:190
+msgid "Nur Heimnetz: "
+msgstr "Home network only: "
+
+#: hortl/menus/settings.py:200
+msgid "Es konnte kein Heimnetz erkannt werden. Bitte 'Eigene Liste' verwenden."
+msgstr "No home network could be detected. Please use 'Own list'."
+
+#: hortl/menus/settings.py:203
+msgid ""
+"\n"
+"\n"
+"Öffentliche IPv6-Adressen sind nicht enthalten (der Provider wechselt sie). Verbindet sich ein Windows-Rechner darüber, ergänze sein Netz über 'Eigene Liste'."
+msgstr ""
+"\n"
+"\n"
+"Public IPv6 addresses are not included (the provider changes them). If a Windows computer connects through them, add its network via 'Own list'."
+
+#: hortl/menus/settings.py:243
+msgid ""
+"Verschlüsselung der Datenübertragung (SMB3).\n"
+"Achtung: kostet auf dem Pi spürbar Leistung (v. a. Pi 4 und älter)."
+msgstr ""
+"Encryption of the data transfer (SMB3).\n"
+"Warning: noticeably costs performance on small devices (e.g. Raspberry Pi 4 and older)."
+
+#: hortl/menus/settings.py:265
+msgid "  - Optimierung für Mac-Rechner"
+msgstr "  - optimization for Mac computers"
+
+#: hortl/menus/settings.py:266
+msgid "  - ._*, .DS_Store, Thumbs.db blockieren"
+msgstr "  - block ._*, .DS_Store, Thumbs.db"
+
+#: hortl/menus/settings.py:286
+msgid ""
+"Versteckte Hilfsdateien von macOS (._*, .DS_Store) und Windows (Thumbs.db) auf den Shares verhindern?\n"
+"Bereits vorhandene Dateien dieser Art werden nicht gelöscht."
+msgstr ""
+"Prevent hidden helper files from macOS (._*, .DS_Store) and Windows (Thumbs.db) on the shares?\n"
+"Existing files of this kind are not deleted."
+
+#: hortl/menus/settings.py:300
+msgid ""
+"Das Samba-Modul 'fruit' fehlt. Es ist im Paket '{pkg}' enthalten.\n"
+"\n"
+"Jetzt installieren?"
+msgstr ""
+"The Samba module 'fruit' is missing. It is contained in the package '{pkg}'.\n"
+"\n"
+"Install it now?"
+
+#: hortl/menus/settings.py:317
+msgid "  - erfolgreiche/fehlgeschlagene protokollieren"
+msgstr "  - log successful/failed ones"
+
+#: hortl/menus/settings.py:333
+msgid ""
+"Jede Anmeldung (Benutzer, Ergebnis, Rechner) protokollieren?\n"
+"So erkennst du z. B. falsche Passwörter oder fremde Zugriffsversuche."
+msgstr ""
+"Log every sign-in (user, result, computer)?\n"
+"This way you spot e.g. wrong passwords or unknown access attempts."
+
+#: hortl/menus/settings.py:383
+msgid ""
+"{pkg} ist installiert, läuft aber nicht.\n"
+"\n"
+"Jetzt aktivieren und starten?"
+msgstr ""
+"{pkg} is installed but not running.\n"
+"\n"
+"Activate and start it now?"
+
+#: hortl/menus/settings.py:397
+msgid ""
+"Damit der Pi im Windows-Explorer unter 'Netzwerk' erscheint, wird der Dienst '{candidate}' benötigt.\n"
+"\n"
+"Jetzt installieren?"
+msgstr ""
+"So that the server appears in Windows Explorer under 'Network', the service '{candidate}' is needed.\n"
+"\n"
+"Install it now?"
+
+#: hortl/menus/settings.py:405
+msgid ""
+"{candidate} ist installiert und läuft.\n"
+"Der Pi erscheint gleich unter 'Netzwerk'."
+msgstr ""
+"{candidate} is installed and running.\n"
+"The server will appear under 'Network' shortly."
+
+#: hortl/menus/settings.py:107
+msgid "Serverbeschreibung (%h = Hostname):"
+msgstr "Server description (%h = host name):"
+
+#: hortl/menus/settings.py:190
+msgid "(nicht erkannt)"
+msgstr "(not detected)"
+
+#: hortl/menus/settings.py:203
+msgid "Erlaubt werden: "
+msgstr "Allowed: "
+
+#: hortl/menus/settings.py:250
+msgid ""
+"Signierung schützt vor manipulierten Datenpaketen.\n"
+"Kostet etwas Leistung; Windows 11 signiert ohnehin."
+msgstr ""
+"Signing protects against tampered data packets.\n"
+"Costs a little performance; Windows 11 signs anyway."
+
+#: hortl/menus/settings.py:350
+msgid "(noch keine Anmeldungen protokolliert)"
+msgstr "(no sign-ins logged yet)"
+
+#: hortl/menus/settings.py:378
+msgid ""
+"{pkg} ist installiert und aktiv.\n"
+"\n"
+"Der Pi erscheint im Windows-Explorer unter 'Netzwerk'.\n"
+"(Es kann nach dem Start einige Minuten dauern.)"
+msgstr ""
+"{pkg} is installed and active.\n"
+"\n"
+"The server appears in Windows Explorer under 'Network'.\n"
+"(It can take a few minutes after the start.)"
+
+#: hortl/menus/settings.py:387
+msgid "{pkg} läuft. Der Pi erscheint gleich unter 'Netzwerk'."
+msgstr "{pkg} is running. The server will appear under 'Network' shortly."
+
+#: hortl/menus/shares.py:60
+msgid "Wer darf auf den Share zugreifen?"
+msgstr "Who may access the share?"
+
+#: hortl/menus/shares.py:141
+msgid ""
+"Name des neuen Shares\n"
+"(so erscheint er unter Windows, z. B. \\\\pi\\daten):"
+msgstr ""
+"Name of the new share\n"
+"(this is how it appears on Windows, e.g. \\\\server\\data):"
+
+#: hortl/menus/shares.py:153
+msgid "Beschreibung (optional):"
+msgstr "Description (optional):"
+
+#: hortl/menus/shares.py:25
+msgid ""
+"Shares sind freigegebene Ordner, die unter Windows als\n"
+"\\\\<pi-name>\\<share> erscheinen. Share wählen = bearbeiten."
+msgstr ""
+"Shares are shared folders that appear on Windows as\n"
+"\\\\<server>\\<share>. Choose a share = edit it."
+
+#: hortl/menus/shares.py:40
+msgid "Pfad des Ordners auf dem Pi:"
+msgstr "Path of the folder on the server:"
+
+#: hortl/menus/shares.py:65 hortl/menus/shares.py:185 hortl/menus/shares.py:207
+msgid "Typ"
+msgstr "Type"
+
+#: hortl/menus/shares.py:142 hortl/menus/shares.py:153
+msgid "Neuer Share"
+msgstr "New share"
+
+#: hortl/menus/shares.py:202 hortl/menus/shares.py:90 hortl/menus/shares.py:103
+msgid "Rechte"
+msgstr "Permissions"
+
+#: hortl/menus/shares.py:24
+msgid "Neuen Share anlegen"
+msgstr "Create a new share"
+
+#: hortl/menus/shares.py:61
+msgid "Nur berechtigte Benutzer mit Passwort"
+msgstr "Only permitted users with a password"
+
+#: hortl/menus/shares.py:62
+msgid "Gäste ohne Passwort dürfen lesen"
+msgstr "Guests without a password may read"
+
+#: hortl/menus/shares.py:63
+msgid "Gäste ohne Passwort dürfen lesen + schreiben"
+msgstr "Guests without a password may read + write"
+
+#: hortl/menus/shares.py:83
+msgid ""
+"Rechte für [{name}] - Eintrag wählen, um seine Stufe\n"
+"zu ändern (kein Zugriff / lesen / lesen + schreiben)."
+msgstr ""
+"Permissions for [{name}] - choose an entry to change its level\n"
+"(no access / read / read + write)."
+
+#: hortl/menus/shares.py:86
+msgid ""
+"\n"
+"Gäste: "
+msgstr ""
+"\n"
+"Guests: "
+
+#: hortl/menus/shares.py:89
+msgid ">> Rechte speichern"
+msgstr ">> Save permissions"
+
+#: hortl/menus/shares.py:161
+msgid ""
+"Es gibt noch keine Samba-Benutzer.\n"
+"\n"
+"Der Share wird angelegt; Rechte vergibst du, sobald Benutzer existieren (Menü 2)."
+msgstr ""
+"There are no Samba users yet.\n"
+"\n"
+"The share is created; you grant permissions as soon as users exist (menu 2)."
+
+#: hortl/menus/shares.py:187 hortl/menus/shares.py:217
+msgid "Pfad"
+msgstr "Path"
+
+#: hortl/menus/shares.py:189 hortl/menus/shares.py:231
+msgid "Sichtbarkeit"
+msgstr "Visibility"
+
+#: hortl/menus/shares.py:190 hortl/menus/shares.py:240
+msgid "Zusatzoptionen"
+msgstr "Additional options"
+
+#: hortl/menus/shares.py:192 hortl/menus/shares.py:248
+msgid "Ordnerrechte"
+msgstr "Folder permissions"
+
+#: hortl/menus/shares.py:192
+msgid "Rechte des Ordners neu setzen"
+msgstr "Set the folder permissions again"
+
+#: hortl/menus/shares.py:193
+msgid "Freigabe entfernen (Daten bleiben erhalten)"
+msgstr "Remove share (data is kept)"
+
+#: hortl/menus/shares.py:197
+msgid "Share bearbeiten"
+msgstr "Edit share"
+
+#: hortl/menus/shares.py:100
+msgid "Zugriff für {principal_label} auf [{name}]:"
+msgstr "Access for {principal_label} to [{name}]:"
+
+#: hortl/menus/shares.py:171
+msgid ""
+"Share [{name}] ist eingerichtet.\n"
+"\n"
+"Unter Windows: \\\\{value}\\{name}"
+msgstr ""
+"Share [{name}] is set up.\n"
+"\n"
+"On Windows: \\\\{value}\\{name}"
+
+#: hortl/menus/shares.py:185
+msgid "öffentlich"
+msgstr "public"
+
+#: hortl/menus/shares.py:186
+msgid "(leer)"
+msgstr "(empty)"
+
+#: hortl/menus/shares.py:189
+msgid "im Explorer sichtbar"
+msgstr "visible in Explorer"
+
+#: hortl/menus/shares.py:191
+msgid "eigene Optionen (option = wert)"
+msgstr "own options (option = value)"
+
+#: hortl/menus/shares.py:195
+msgid ""
+"Share [{name}]  {path}\n"
+"Rechte, Typ, Pfad und weitere Eigenschaften ändern."
+msgstr ""
+"Share [{name}]  {path}\n"
+"Change permissions, type, path and further properties."
+
+#: hortl/menus/shares.py:116
+msgid ""
+"Der Ordner {path} existiert nicht.\n"
+"\n"
+"Jetzt anlegen?"
+msgstr ""
+"The folder {path} does not exist.\n"
+"\n"
+"Create it now?"
+
+#: hortl/menus/shares.py:119
+msgid "Hinweis: Solange {path} fehlt, ist der Share nicht nutzbar."
+msgstr "Note: as long as {path} is missing, the share cannot be used."
+
+#: hortl/menus/shares.py:131
+msgid ""
+"{path} enthält bereits Dateien.\n"
+"\n"
+"Rechte aller enthaltenen Dateien und Ordner anpassen, damit die berechtigten Benutzer darauf zugreifen können?\n"
+"(Gruppe smbdata, Gruppe darf lesen/schreiben)"
+msgstr ""
+"{path} already contains files.\n"
+"\n"
+"Adjust the permissions of all contained files and folders so that the permitted users can access them?\n"
+"(group smbdata, group may read/write)"
+
+#: hortl/menus/shares.py:184
+msgid "{n} Berechtigte"
+msgstr "{n} permitted"
+
+#: hortl/menus/shares.py:213
+msgid "Beschreibung:"
+msgstr "Description:"
+
+#: hortl/menus/shares.py:45
+msgid ""
+"{path} liegt auf der Systemplatte (SD-Karte).\n"
+"\n"
+"Für Daten wird eine USB-Platte/SSD empfohlen, z. B. unter /srv oder /mnt.\n"
+"\n"
+"Trotzdem verwenden?"
+msgstr ""
+"{path} is on the system disk (on a Raspberry Pi: the SD card).\n"
+"\n"
+"A separate USB disk/SSD is recommended for data, e.g. under /srv or /mnt.\n"
+"\n"
+"Use it anyway?"
+
+#: hortl/menus/shares.py:190
+msgid "{n_extra} eigene Option(en)"
+msgstr "{n_extra} own option(s)"
+
+#: hortl/menus/shares.py:224
+msgid "Neuer Name:"
+msgstr "New name:"
+
+#: hortl/menus/shares.py:233
+msgid ""
+"Soll der Share im Windows-Explorer sichtbar sein?\n"
+"(Versteckte Shares sind nur über \\\\pi\\name erreichbar.)"
+msgstr ""
+"Should the share be visible in Windows Explorer?\n"
+"(Hidden shares can only be reached via \\\\server\\name.)"
+
+#: hortl/menus/shares.py:235
+msgid "im Explorer anzeigen"
+msgstr "show in Explorer"
+
+#: hortl/menus/shares.py:236
+msgid "nicht anzeigen"
+msgstr "do not show"
+
+#: hortl/menus/shares.py:244
+msgid "Optionen für [{name}]"
+msgstr "Options for [{name}]"
+
+#: hortl/menus/shares.py:251
+msgid ""
+"Freigabe [{name}] wirklich entfernen?\n"
+"\n"
+"Der Ordner {path} und alle Dateien darin bleiben erhalten."
+msgstr ""
+"Really remove the share [{name}]?\n"
+"\n"
+"The folder {path} and all files in it are kept."
+
+#: hortl/menus/status.py:18
+msgid "aktiv"
+msgstr "active"
+
+#: hortl/menus/status.py:18
+msgid "NICHT aktiv"
+msgstr "NOT active"
+
+#: hortl/menus/status.py:33
+msgid "   <- ORDNER FEHLT"
+msgstr "   <- FOLDER MISSING"
+
+#: hortl/menus/status.py:36
+msgid "  (keine)"
+msgstr "  (none)"
+
+#: hortl/menus/status.py:38
+msgid "Speicherplatz:"
+msgstr "Disk space:"
+
+#: hortl/menus/status.py:48
+msgid "Keine vorhandenen Share-Ordner gefunden."
+msgstr "No existing share folders found."
+
+#: hortl/menus/status.py:61
+msgid "Ordnerrechte gesetzt für: "
+msgstr "Folder permissions set for: "
+
+#: hortl/menus/status.py:68
+msgid "Status: Zustand von Samba prüfen und Probleme beheben."
+msgstr "Status: check the state of Samba and fix problems."
+
+#: hortl/menus/status.py:26
+msgid "aus (NetBIOS abgeschaltet)"
+msgstr "off (NetBIOS switched off)"
+
+#: hortl/menus/status.py:39
+msgid "Konfiguration: {config_json}"
+msgstr "Configuration: {config_json}"
+
+#: hortl/menus/status.py:51
+msgid ""
+"Ordnerrechte für alle Shares neu setzen.\n"
+"\n"
+"Auch alle enthaltenen Dateien und Unterordner anpassen?\n"
+"(Gruppe {SMBDATA}, Gruppe darf lesen/schreiben)\n"
+"\n"
+"Nein = nur die Share-Ordner selbst."
+msgstr ""
+"Set the folder permissions of all shares again.\n"
+"\n"
+"Also adjust all contained files and subfolders?\n"
+"(group {SMBDATA}, group may read/write)\n"
+"\n"
+"No = only the share folders themselves."
+
+#: hortl/menus/status.py:69
+msgid "Dienste und Shares"
+msgstr "Services and shares"
+
+#: hortl/menus/status.py:70
+msgid "Verbundene Rechner und offene Dateien"
+msgstr "Connected computers and open files"
+
+#: hortl/menus/status.py:71
+msgid "Protokollierte Anmeldeversuche"
+msgstr "Logged sign-in attempts"
+
+#: hortl/menus/status.py:72 hortl/menus/status.py:86
+msgid "Prüfen"
+msgstr "Check"
+
+#: hortl/menus/status.py:72
+msgid "Aktuelle smb.conf mit testparm prüfen"
+msgstr "Check the current smb.conf with testparm"
+
+#: hortl/menus/status.py:73
+msgid "Erzeugte smb.conf anzeigen"
+msgstr "Show the generated smb.conf"
+
+#: hortl/menus/status.py:74 hortl/menus/status.py:93
+msgid "Reparieren"
+msgstr "Repair"
+
+#: hortl/menus/status.py:74
+msgid "Ordnerrechte aller Shares neu setzen"
+msgstr "Set the folder permissions of all shares again"
+
+#: hortl/menus/status.py:83
+msgid "Verbundene Clients"
+msgstr "Connected clients"
+
+#: hortl/menus/status.py:88
+msgid ""
+"OK - keine Fehler.\n"
+"\n"
+msgstr ""
+"OK - no errors.\n"
+"\n"
+
+#: hortl/menus/status.py:88
+msgid ""
+"FEHLER:\n"
+"\n"
+msgstr ""
+"ERROR:\n"
+"\n"
+
+#: hortl/menus/users.py:17
+msgid "Samba-Benutzer"
+msgstr "Samba user"
+
+#: hortl/menus/users.py:17 hortl/menus/users.py:118
+msgid "Linux-Benutzer"
+msgstr "Linux user"
+
+#: hortl/menus/users.py:18
+msgid "  [gesperrt]"
+msgstr "  [locked]"
+
+#: hortl/menus/users.py:78
+msgid "Benutzername (Kleinbuchstaben, z. B. anna):"
+msgstr "User name (lower case, e.g. anna):"
+
+#: hortl/menus/users.py:29
+msgid ""
+"Benutzer melden sich unter Windows mit Name und Samba-Passwort\n"
+"an. Benutzer wählen = bearbeiten."
+msgstr ""
+"Users sign in on Windows with their name and Samba password.\n"
+"Choose a user = edit."
+
+#: hortl/menus/users.py:79
+msgid "Neuer Benutzer"
+msgstr "New user"
+
+#: hortl/menus/users.py:116
+msgid ""
+"Welchen Linux-Benutzer für Samba freischalten?\n"
+"Er erhält zusätzlich ein Samba-Passwort."
+msgstr ""
+"Which Linux user should be enabled for Samba?\n"
+"The user additionally gets a Samba password."
+
+#: hortl/menus/users.py:26
+msgid "Neuen Benutzer anlegen"
+msgstr "Create a new user"
+
+#: hortl/menus/users.py:27
+msgid "Vorhandenen Linux-Benutzer für Samba freischalten"
+msgstr "Enable an existing Linux user for Samba"
+
+#: hortl/menus/users.py:28
+msgid "Dienstkonten: Programmen (z. B. Paperless) Dateizugriff geben"
+msgstr "Service accounts: give programs (e.g. Paperless) file access"
+
+#: hortl/menus/users.py:31
+msgid "Benutzer"
+msgstr "Users"
+
+#: hortl/menus/users.py:50
+msgid "Gruppen für '{user}' (Leertaste = an/aus):"
+msgstr "Groups for '{user}' (space = on/off):"
+
+#: hortl/menus/users.py:67
+msgid ""
+"Benutzer '{name}' ist eingerichtet.\n"
+"\n"
+"Zugriff auf Shares vergibst du unter\n"
+"  1 Shares -> <Share> -> Rechte\n"
+"(direkt oder über eine Gruppe).\n"
+"\n"
+"Unter Windows meldet sich der Benutzer mit diesem Namen und dem Samba-Passwort an."
+msgstr ""
+"User '{name}' is set up.\n"
+"\n"
+"You grant access to shares under\n"
+"  1 Shares -> <share> -> Permissions\n"
+"(directly or through a group).\n"
+"\n"
+"On Windows the user signs in with this name and the Samba password."
+
+#: hortl/menus/users.py:113
+msgid "Es gibt keine weiteren Linux-Benutzer (UID ab 1000), die freigeschaltet werden könnten."
+msgstr "There are no further Linux users (UID 1000 and above) that could be enabled."
+
+#: hortl/menus/users.py:118
+msgid "Freischalten"
+msgstr "Enable"
+
+#: hortl/menus/users.py:143
+msgid "Samba-Passwort ändern"
+msgstr "Change Samba password"
+
+#: hortl/menus/users.py:147
+msgid "Benutzer entfernen (Dateien bleiben erhalten)"
+msgstr "Remove user (files are kept)"
+
+#: hortl/menus/users.py:151
+msgid "Benutzer bearbeiten"
+msgstr "Edit user"
+
+#: hortl/menus/users.py:83
+msgid ""
+"Ein Linux-Benutzer '{name}' existiert bereits.\n"
+"\n"
+"Diesen Benutzer für Samba freischalten?"
+msgstr ""
+"A Linux user '{name}' already exists.\n"
+"\n"
+"Enable this user for Samba?"
+
+#: hortl/menus/users.py:145 hortl/menus/users.py:169
+msgid "Sperren"
+msgstr "Lock"
+
+#: hortl/menus/users.py:145 hortl/menus/users.py:169 hortl/menus/users.py:170
+msgid "Entsperren"
+msgstr "Unlock"
+
+#: hortl/menus/users.py:146
+msgid "Anmeldung vorübergehend verhindern"
+msgstr "Prevent sign-in temporarily"
+
+#: hortl/menus/users.py:146
+msgid "Anmeldung wieder erlauben"
+msgstr "Allow sign-in again"
+
+#: hortl/menus/users.py:149
+msgid ""
+"Benutzer '{name}' ({label})\n"
+"Passwort, Gruppen und Sperre verwalten."
+msgstr ""
+"User '{name}' ({label})\n"
+"Manage password, groups and lock."
+
+#: hortl/menus/users.py:159
+msgid "Passwort geändert."
+msgstr "Password changed."
+
+#: hortl/menus/users.py:165
+msgid "Es gibt noch keine Gruppen (Menü 3)."
+msgstr "There are no groups yet (menu 3)."
+
+#: hortl/menus/users.py:182
+msgid "Dateien auf den Shares bleiben erhalten."
+msgstr "Files on the shares are kept."
+
+#: hortl/menus/users.py:179
+msgid "Das Linux-Konto wird ebenfalls entfernt. "
+msgstr "The Linux account is removed as well. "
+
+#: hortl/menus/users.py:181
+msgid "Das Linux-Konto bleibt bestehen, nur der Samba-Zugang wird entfernt. "
+msgstr "The Linux account remains, only the Samba access is removed. "
+
+#: hortl/menus/users.py:175
+msgid ""
+"Benutzer '{name}' wirklich löschen?\n"
+"\n"
+"Er verliert alle Share-Rechte. "
+msgstr ""
+"Really delete user '{name}'?\n"
+"\n"
+"The user loses all share permissions. "

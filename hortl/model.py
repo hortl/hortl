@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Datenmodell und Persistenz (config.json).
 
 Die Zustandsdatei ist die einzige Quelle der Wahrheit; die smb.conf wird
@@ -140,6 +141,10 @@ class Config:
     # Linux-Konten von Programmen (z. B. paperless, www-data), die über die Gruppe
     # smbdata Dateizugriff bekommen haben. Keine Samba-Anmeldung.
     service_accounts: list = field(default_factory=list)
+    # Sprache der Oberfläche ("de", "en"; leer = Systemsprache)
+    language: str = ""
+    # Version des bestätigten Haftungsausschlusses (about.TERMS_VERSION)
+    accepted_terms: str = ""
 
     # ---- Suchen -------------------------------------------------------
     def find_job(self, name: str) -> BackupJob | None:
@@ -185,6 +190,8 @@ class Config:
             "groups": [asdict(g) for g in self.groups],
             "backup_jobs": [asdict(j) for j in self.backup_jobs],
             "service_accounts": list(self.service_accounts),
+            "language": self.language,
+            "accepted_terms": self.accepted_terms,
         }
 
     @classmethod
@@ -196,6 +203,9 @@ class Config:
             groups=[_build(Group, g) for g in data.get("groups", [])],
             backup_jobs=[_migrate_job(_build(BackupJob, j)) for j in data.get("backup_jobs", [])],
             service_accounts=[str(a) for a in data.get("service_accounts", [])],
+            # Konfigurationen vor 2.2 entstanden in der deutschen Fassung
+            language=str(data.get("language", "de")),
+            accepted_terms=str(data.get("accepted_terms", "")),
         )
 
     @classmethod

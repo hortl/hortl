@@ -1,4 +1,6 @@
 import os
+os.environ["HORTL_LANG"] = "de"  # Tests prüfen die deutschen Originaltexte
+import os
 import tempfile
 import unittest
 

@@ -1,0 +1,461 @@
+<!--
+  hortl – Documentation
+  For WordPress: paste the whole content of this file into a "Custom HTML" block.
+  All styles are scoped to .hortl and do not change the theme. No JavaScript needed.
+  Before publishing, replace "GITHUB-NAME" with your own GitHub name.
+  German version: hortl-dokumentation.html
+  SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<style>
+.hortl{--hortl-accent:#0f766e;--hortl-accent-soft:#e6f4f2;--hortl-ink:#1f2937;--hortl-muted:#5b6472;--hortl-line:#dfe3e8;--hortl-code-bg:#0f172a;--hortl-code-ink:#e2e8f0;--hortl-warn:#b45309;--hortl-warn-soft:#fdf3e2;--hortl-danger:#b91c1c;--hortl-danger-soft:#fdecec;color:var(--hortl-ink);line-height:1.65;max-width:860px;margin:0 auto}
+.hortl *{box-sizing:border-box}
+.hortl h2{font-size:1.55em;line-height:1.25;margin:2.4em 0 .6em;padding-top:.6em;border-top:1px solid var(--hortl-line)}
+.hortl h3{font-size:1.2em;line-height:1.3;margin:1.8em 0 .5em}
+.hortl h4{font-size:1.02em;margin:1.4em 0 .4em}
+.hortl p,.hortl ul,.hortl ol{margin:0 0 1em}
+.hortl li{margin:.25em 0}
+.hortl a{color:var(--hortl-accent)}
+.hortl code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:#f1f3f5;padding:.1em .35em;border-radius:4px;word-break:break-word}
+.hortl pre{background:var(--hortl-code-bg);color:var(--hortl-code-ink);padding:14px 16px;border-radius:8px;overflow-x:auto;margin:0 0 1.2em;font-size:.88em;line-height:1.55;white-space:pre}
+.hortl pre code{background:none;padding:0;color:inherit;font-size:1em;word-break:normal}
+.hortl pre .hortl-c{color:#94a3b8}
+.hortl table{width:100%;border-collapse:collapse;margin:0 0 1.4em;font-size:.95em}
+.hortl th,.hortl td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--hortl-line)}
+.hortl th{background:#f6f7f9;font-weight:600}
+.hortl td:first-child{white-space:nowrap}
+.hortl .hortl-hero{background:linear-gradient(135deg,#0f766e,#115e59);color:#fff;border-radius:12px;padding:28px 28px 22px;margin:0 0 1.6em}
+.hortl .hortl-hero h1{color:#fff;font-size:2.2em;margin:0 0 .2em;letter-spacing:.01em}
+.hortl .hortl-hero p{color:#e6f4f2;font-size:1.08em;margin:0 0 1em}
+.hortl .hortl-hero pre{background:rgba(0,0,0,.35);margin:0 0 .6em}
+.hortl .hortl-hero small{color:#cdeae6}
+.hortl .hortl-hero code{background:rgba(255,255,255,.16);color:#fff}
+.hortl .hortl-hero pre code{background:none}
+.hortl .hortl-features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0 0 1.4em;padding:0;list-style:none}
+.hortl .hortl-features li{border:1px solid var(--hortl-line);border-radius:10px;padding:12px 14px;margin:0}
+.hortl .hortl-features strong{display:block;margin-bottom:.15em}
+.hortl .hortl-toc{background:#f6f7f9;border-radius:10px;padding:14px 18px;margin:0 0 1.6em}
+.hortl .hortl-toc ol{columns:2;column-gap:28px;margin:.4em 0 0;padding-left:1.2em}
+.hortl .hortl-toc li{break-inside:avoid}
+.hortl .hortl-note,.hortl .hortl-warn,.hortl .hortl-danger{border-left:4px solid var(--hortl-accent);background:var(--hortl-accent-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 1.2em}
+.hortl .hortl-warn{border-color:var(--hortl-warn);background:var(--hortl-warn-soft)}
+.hortl .hortl-danger{border-color:var(--hortl-danger);background:var(--hortl-danger-soft)}
+.hortl .hortl-note p:last-child,.hortl .hortl-warn p:last-child,.hortl .hortl-danger p:last-child{margin-bottom:0}
+.hortl .hortl-steps{counter-reset:hortl-step;list-style:none;padding-left:0}
+.hortl .hortl-steps>li{counter-increment:hortl-step;position:relative;padding-left:44px;margin:0 0 1.2em}
+.hortl .hortl-steps>li::before{content:counter(hortl-step);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--hortl-accent);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.9em}
+.hortl kbd{font-family:inherit;font-size:.85em;border:1px solid #c9ced6;border-bottom-width:2px;border-radius:4px;padding:.05em .4em;background:#fff}
+.hortl details{border:1px solid var(--hortl-line);border-radius:8px;padding:10px 14px;margin:0 0 .7em}
+.hortl details[open]{padding-bottom:4px}
+.hortl summary{cursor:pointer;font-weight:600}
+.hortl details>*:not(summary){margin-top:.7em}
+.hortl .hortl-menu{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:600;color:var(--hortl-accent)}
+@media (max-width:640px){.hortl .hortl-toc ol{columns:1}.hortl td:first-child{white-space:normal}.hortl .hortl-hero{padding:20px}}
+</style>
+
+<div class="hortl">
+
+<div class="hortl-hero">
+<h1>hortl</h1>
+<p>The lean file server for Debian – and a perfect fit for the Raspberry Pi. Shares, users, permissions, disks and encrypted backups – set up through clear menus in the style of <code>raspi-config</code>, without ever editing <code>smb.conf</code> by hand.</p>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/GITHUB-NAME/hortl/main/get.sh | sudo sh</code></pre>
+<small>Version 2.2 · One command on the server – then start <code>sudo hortl</code>. · English &amp; Deutsch · Free software (GPL-3.0) · <a href="https://hortl.de" style="color:#fff">hortl.de</a></small>
+</div>
+
+<ul class="hortl-features">
+<li><strong>Shares through menus</strong>Share folders with Windows, macOS and Linux, permissions per user or group – the server appears in Explorer under “Network”.</li>
+<li><strong>Secure by default</strong>SMB1 switched off, every change is checked with <code>testparm</code> and backed up first.</li>
+<li><strong>Mount disks</strong>Mount USB disks and SSDs permanently, format them and keep an eye on free space.</li>
+<li><strong>Encrypted backups</strong>Automatic backups with restic to a USB disk or to the cloud – Google Drive, OneDrive, Dropbox, Nextcloud and more than 70 other services.</li>
+<li><strong>Runs anywhere with Debian</strong>Debian, Ubuntu or Raspberry Pi OS – on a mini PC, in a VM or around the clock on an energy-saving Raspberry Pi.</li>
+<li><strong>For services</strong>Paperless, Nextcloud, Jellyfin &amp; co. get controlled access to the data.</li>
+</ul>
+
+<nav class="hortl-toc">
+<strong>Contents</strong>
+<ol>
+<li><a href="#hortl-requirements">Requirements</a></li>
+<li><a href="#hortl-installation">Installation</a></li>
+<li><a href="#hortl-quickstart">Quick start in 5 steps</a></li>
+<li><a href="#hortl-usage">Usage</a></li>
+<li><a href="#hortl-menus">The menus in detail</a></li>
+<li><a href="#hortl-disks">Disks</a></li>
+<li><a href="#hortl-backup">Backup (USB &amp; cloud)</a></li>
+<li><a href="#hortl-services">Service accounts (Paperless &amp; co.)</a></li>
+<li><a href="#hortl-access">Access from Windows, macOS, Linux</a></li>
+<li><a href="#hortl-how">How hortl works</a></li>
+<li><a href="#hortl-cli">Command line</a></li>
+<li><a href="#hortl-files">Important files</a></li>
+<li><a href="#hortl-update">Update and uninstall</a></li>
+<li><a href="#hortl-faq">Troubleshooting &amp; FAQ</a></li>
+<li><a href="#hortl-license">License and disclaimer</a></li>
+</ol>
+</nav>
+
+<h2 id="hortl-requirements">1. Requirements</h2>
+<ul>
+<li><strong>Operating system:</strong> Debian 12/13, Ubuntu or Raspberry Pi OS – any Debian-based system with <code>apt</code>. An installation without a desktop (server or “Lite”) is enough.</li>
+<li><strong>Hardware:</strong> anything Debian runs on: mini PC, old laptop, NAS case, virtual machine – or a Raspberry Pi 4/5, economical and quiet in continuous operation. A separate SSD or hard disk is recommended for the data.</li>
+<li><strong>Access:</strong> a user with <code>sudo</code> rights and a terminal on the server or via SSH.</li>
+<li><strong>Network:</strong> the server should get a <em>fixed IP address</em> in the router (usually called “DHCP reservation” or “always assign the same IP address”).</li>
+</ul>
+<div class="hortl-note">
+<p><strong>SSH tip:</strong> if SSH is still off, <code>sudo systemctl enable --now ssh</code> switches it on. On a Raspberry Pi this can already be done in the <em>Raspberry Pi Imager</em> (<em>OS customisation → Services → Enable SSH</em>).</p>
+</div>
+<p>Everything else – Samba, whiptail and wsdd – is installed by hortl itself. For backups, <code>restic</code> and <code>rclone</code> are installed from the menu when needed.</p>
+
+<h2 id="hortl-installation">2. Installation</h2>
+
+<h3>One-click installation (recommended)</h3>
+<p>Log in on the server or via SSH and run this one command:</p>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/GITHUB-NAME/hortl/main/get.sh | sudo sh</code></pre>
+<p>The script</p>
+<ol>
+<li>downloads the current version of hortl (git is not needed),</li>
+<li>asks whether missing packages may be installed (<code>samba</code>, <code>whiptail</code>, <code>python3</code>, <code>wsdd</code>),</li>
+<li>installs the program to <code>/opt/hortl</code> and the command <code>hortl</code> to <code>/usr/local/sbin</code>,</li>
+<li>cleans up the downloaded files.</li>
+</ol>
+<p>Without any questions (e.g. for automated setups):</p>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/GITHUB-NAME/hortl/main/get.sh | sudo sh -s -- --yes</code></pre>
+<p>A specific version instead of the latest one:</p>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/GITHUB-NAME/hortl/main/get.sh | sudo HORTL_REF=v2.2.0 sh</code></pre>
+<div class="hortl-note">
+<p><strong>Read first, then run?</strong> A good habit with scripts from the internet. This is how it works in two steps:</p>
+<pre><code>curl -fsSLO https://raw.githubusercontent.com/GITHUB-NAME/hortl/main/get.sh
+less get.sh
+sudo sh get.sh</code></pre>
+</div>
+
+<h3>Installation with git</h3>
+<p>If you want to keep the source code or contribute:</p>
+<pre><code>sudo apt install -y git
+git clone https://github.com/GITHUB-NAME/hortl.git
+cd hortl
+sudo ./install.sh</code></pre>
+<p>An update is then <code>git pull</code> followed by <code>sudo ./install.sh</code>.</p>
+
+<h3>Check the installation</h3>
+<pre><code>hortl --version
+hortl --dry-run     <span class="hortl-c"># dry run: shows everything, changes nothing</span></code></pre>
+
+<div class="hortl-note">
+<p><strong>First start:</strong> hortl asks for the language (English or Deutsch) and shows the <a href="#hortl-license">disclaimer</a> once, which must be accepted.</p>
+<p><strong>Samba was already set up?</strong> At the first start hortl takes over the existing shares from the current <code>/etc/samba/smb.conf</code>. The original file is kept as <code>/var/backups/hortl/smb.conf.original</code>.</p>
+</div>
+
+<h2 id="hortl-quickstart">3. Quick start in 5 steps</h2>
+<p>Start hortl:</p>
+<pre><code>sudo hortl</code></pre>
+<ol class="hortl-steps">
+<li><strong>Mount a data disk</strong> – <span class="hortl-menu">8 Disks → Mount</span><br>Choose a USB disk or SSD partition and confirm the mount point (e.g. <code>/mnt/data</code>). The disk is entered permanently; the server still starts if it is missing.</li>
+<li><strong>Create a user</strong> – <span class="hortl-menu">2 Users → +</span><br>Name (e.g. <code>anna</code>) and password (at least 8 characters). This is the password for access from Windows – independent of the Linux password.</li>
+<li><strong>Optional: create a group</strong> – <span class="hortl-menu">3 Groups → +</span><br>e.g. <code>family</code>, tick the members. Permissions for the group apply to all members.</li>
+<li><strong>Create a share</strong> – <span class="hortl-menu">1 Shares → +</span><br>Name (e.g. <code>data</code>), folder (the suggestion is on the mounted disk), type <em>private</em> and permissions: <code>anna</code> or group <code>family</code> = read + write.</li>
+<li><strong>Open it on Windows</strong><br>In Explorer, type <code>\\&lt;server&gt;\data</code> into the address bar (or <code>\\192.168.178.50\data</code>), sign in with user name and Samba password and tick “Remember my credentials”.</li>
+</ol>
+
+<h2 id="hortl-usage">4. Usage</h2>
+<table>
+<tr><th>Key</th><th>Effect</th></tr>
+<tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>move in the menu</td></tr>
+<tr><td><kbd>Enter</kbd></td><td>select / confirm</td></tr>
+<tr><td><kbd>Space</kbd></td><td>tick and untick in lists</td></tr>
+<tr><td><kbd>Tab</kbd></td><td>switch to the buttons</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>back</td></tr>
+<tr><td><kbd>Page ↑</kbd> <kbd>Page ↓</kbd></td><td>scroll long texts</td></tr>
+</table>
+<p><strong>Help is always there:</strong> every menu briefly explains its purpose at the top. The last entry <span class="hortl-menu">? Help</span> describes all functions of the menu in detail.</p>
+<p><strong>Dry run:</strong> <code>hortl --dry-run</code> starts the menus without root rights. Nothing on the system is changed; at the end hortl shows which commands it would have run – ideal for trying things out.</p>
+
+<h2 id="hortl-menus">5. The menus in detail</h2>
+
+<h3><span class="hortl-menu">1</span> Shares</h3>
+<p>A share is a folder on the server that appears on the network as <code>\\&lt;server&gt;\&lt;share&gt;</code>.</p>
+<ul>
+<li><strong>Type:</strong> <em>private</em> = permitted users only; <em>public</em> = guests without a password as well (read only or also write).</li>
+<li><strong>Permissions:</strong> per entry <em>no access</em>, <em>read</em> or <em>read + write</em> – for individual users, groups or “All Samba users”. With several entries the higher permission applies.</li>
+<li><strong>Edit:</strong> description, path, name, visibility (hidden shares), additional options for experts, set folder permissions again.</li>
+<li><strong>Delete</strong> only removes the share – folders and files are always kept.</li>
+</ul>
+<p>If a share is on the system disk (on a Raspberry Pi: the SD card), hortl points this out: data belongs on a separate SSD or hard disk.</p>
+
+<h3><span class="hortl-menu">2</span> Users</h3>
+<ul>
+<li><span class="hortl-menu">+</span> create a new user. hortl creates a Linux account <em>without</em> login and without a home directory for it – it is only used for file access.</li>
+<li><span class="hortl-menu">L</span> additionally enable an existing Linux account (e.g. your own login) for Samba.</li>
+<li><span class="hortl-menu">D</span> service accounts – see <a href="#hortl-services">section 8</a>.</li>
+<li>Per user: change password, groups, lock temporarily, delete. Files on the shares are kept when deleting.</li>
+</ul>
+
+<h3><span class="hortl-menu">3</span> Groups</h3>
+<p>Groups combine users. Example: group <code>family</code> has “read + write” on the share <code>photos</code> – new family members only need to be added to the group. Existing Linux groups can be taken over.</p>
+
+<h3><span class="hortl-menu">4</span> Global</h3>
+<table>
+<tr><th>Area</th><th>Settings</th></tr>
+<tr><td>Name</td><td>workgroup, server name, description</td></tr>
+<tr><td>Network</td><td>NetBIOS off/on, only certain network interfaces, access only from the home network or from your own addresses</td></tr>
+<tr><td>Security</td><td>minimum protocol (SMB2, SMB3, SMB3.1.1), encryption, signing – SMB1 is always off</td></tr>
+<tr><td>Compatibility</td><td>macOS optimization (<code>vfs_fruit</code>), block helper files such as <code>.DS_Store</code> and <code>Thumbs.db</code></td></tr>
+<tr><td>Logging</td><td>log level, log sign-ins</td></tr>
+<tr><td>More</td><td>own <code>option = value</code> lines for experts</td></tr>
+</table>
+<div class="hortl-note">
+<p><strong>Recommendation for a home network:</strong> NetBIOS <em>off</em> + wsdd (menu 5), access <em>home network only</em>, minimum protocol <em>SMB2</em> (SMB3 if no old devices such as scanners or media players need access), <em>log</em> sign-ins.</p>
+</div>
+
+<h3><span class="hortl-menu">5</span> Windows</h3>
+<p>Switches on <strong>wsdd</strong> so that the server appears in Windows Explorer under “Network”. Current Windows versions no longer find Samba servers there without wsdd – direct access via <code>\\&lt;server&gt;</code> always works, though.</p>
+
+<h3><span class="hortl-menu">6</span> Status</h3>
+<table>
+<tr><td>Overview</td><td>Samba version, running services, all shares (missing folders are marked), free disk space</td></tr>
+<tr><td>Clients</td><td>connected computers and files open right now</td></tr>
+<tr><td>Sign-ins</td><td>logged sign-in attempts with result (OK, wrong password …)</td></tr>
+<tr><td>Check / Show</td><td>check or show the active <code>smb.conf</code> with <code>testparm</code></td></tr>
+<tr><td>Repair</td><td>sets group and permissions of all share folders again – helps with “Access denied”</td></tr>
+</table>
+
+<h3><span class="hortl-menu">7</span> Backup</h3>
+<ul>
+<li><strong>Backup:</strong> automatic, encrypted backup of the shares to a USB disk or to the cloud – see <a href="#hortl-backup">section 7</a>.</li>
+<li><strong>Configuration:</strong> hortl saves its settings before every change (the last 10 versions). Here an earlier version of shares, permissions and settings can be restored.</li>
+</ul>
+
+<h3><span class="hortl-menu">8</span> Disks</h3>
+<p>Mount, prepare and unmount disks, disk space – see the next section.</p>
+
+<h3><span class="hortl-menu">9</span> Language</h3>
+<p>Switches the language of the interface between English and Deutsch. hortl restarts briefly afterwards; the settings stay unchanged.</p>
+
+<h3><span class="hortl-menu">0</span> About hortl</h3>
+<p>Version, license and disclaimer as well as the address of the website.</p>
+
+<h2 id="hortl-disks">6. Disks</h2>
+<table>
+<tr><th>Function</th><th>What happens</th></tr>
+<tr><td>Overview</td><td>all disks and partitions with size, file system and state (system, mounted, ready to mount, empty)</td></tr>
+<tr><td>Mount</td><td>mount a partition permanently, e.g. at <code>/mnt/data</code>. Entry by UUID in <code>/etc/fstab</code> with <code>nofail</code> – the server also starts without the disk. A share can be created directly afterwards.</td></tr>
+<tr><td>Prepare</td><td>format a new disk: <strong>ext4</strong> (recommended) or exFAT (also readable on Windows/Mac)</td></tr>
+<tr><td>Unmount</td><td>remove a disk safely or cancel the mounting permanently</td></tr>
+<tr><td>Usage</td><td>free space per disk and used space per share. The main menu warns at 90 %.</td></tr>
+</table>
+<div class="hortl-danger">
+<p><strong>Prepare deletes all data on the disk.</strong> For safety, the device name (e.g. <code>sda</code>) must be typed in. The system disk the server boots from is never offered for formatting.</p>
+</div>
+<h4>Data partition on the system disk</h4>
+<p>If the server boots from a large SSD – for example a mini PC or a Raspberry Pi 5 with NVMe –, part of it can serve as a separate data partition. hortl recognises this: the system partitions (<code>/</code>, <code>/boot/firmware</code>) stay locked, the data partition can be mounted normally. If it has no file system yet, hortl shows the matching command, e.g.:</p>
+<pre><code>sudo mkfs.ext4 -m 0 -L data /dev/nvme0n1p3</code></pre>
+<p><strong>NTFS and exFAT:</strong> foreign file systems have no Linux permissions. hortl therefore mounts them so that the group <code>smbdata</code> has access. For the best performance and the macOS optimization (menu 4), ext4 is the better choice.</p>
+
+<h2 id="hortl-backup">7. Backup</h2>
+<p>hortl backs up the contents of the shares automatically with <a href="https://restic.net" target="_blank" rel="noopener">restic</a>: <strong>encrypted</strong> (AES-256), <strong>space-saving</strong> (changes only) and with <strong>several versions</strong> – so files deleted by mistake or encrypted by ransomware can be restored as well.</p>
+
+<h3>Targets</h3>
+<ul>
+<li><strong>USB disk:</strong> mount the disk (e.g. at <code>/mnt/backup</code>), then <span class="hortl-menu">7 Backup → Backup → + → USB disk</span>. The backup only runs if exactly this disk is mounted – an empty replacement disk is never written to by mistake.</li>
+<li><strong>Cloud storage:</strong> <span class="hortl-menu">+ → Cloud storage</span>. The connection is made by <a href="https://rclone.org" target="_blank" rel="noopener">rclone</a> – so every service rclone knows is available. The data is encrypted on the server already; the provider only sees unreadable blocks.</li>
+</ul>
+<p>USB and cloud can be combined – for example daily to the USB disk and additionally to the cloud as protection against fire, theft or power surges.</p>
+
+<h3>Set up a cloud connection</h3>
+<p>A connection is set up once and can be used by several backups. hortl offers the most popular services directly:</p>
+<table>
+<tr><th>Service</th><th>How it works</th></tr>
+<tr><td>Google Drive<br>Dropbox<br>pCloud</td><td>A server usually has no browser, so you sign in once on a PC: download and unpack <a href="https://rclone.org/downloads/" target="_blank" rel="noopener">rclone for Windows</a> (no installation needed), open PowerShell in that folder and run:
+<pre><code>.\rclone.exe authorize "drive"      <span class="hortl-c"># or "dropbox" or "pcloud"</span></code></pre>
+Sign in in the browser and allow access. Copy the block printed between <code>---&gt;</code> and <code>&lt;---End paste</code> and paste it into hortl (in an SSH window usually with a right-click).</td></tr>
+<tr><td>Nextcloud<br>ownCloud<br>WebDAV</td><td>Enter the WebDAV address, user name and password. Nextcloud shows the address under <em>Files → Settings → WebDAV</em>. Tip: create a separate app password (<em>Settings → Security</em>).</td></tr>
+<tr><td>SFTP server</td><td>For a NAS, your own server or a <em>Hetzner Storage Box</em> (port 23): address, port, user and password.</td></tr>
+<tr><td>OneDrive and all others</td><td>Amazon S3, Backblaze B2, Wasabi, MEGA, Box, Proton Drive, Koofr, HiDrive, Azure and many more – two ways, see below.</td></tr>
+</table>
+
+<h4>Way 1: set it up on a PC and take it over (recommended)</h4>
+<p>Signing in is most convenient on a PC with a browser. In PowerShell in the rclone folder:</p>
+<pre><code>.\rclone.exe config                 <span class="hortl-c"># n = new remote, name, choose the service, answer the questions</span>
+.\rclone.exe config show onedrive   <span class="hortl-c"># print the connection</span></code></pre>
+<p>Copy the output starting at the line <code>[onedrive]</code> and paste it into hortl under <span class="hortl-menu">Set up on your PC and paste here</span>. This works for every service – including OneDrive with its drive selection.</p>
+
+<h4>Way 2: the rclone wizard on the server</h4>
+<p>hortl starts rclone's setup wizard directly in the terminal. Answer the question <em>“Use web browser to automatically authenticate?”</em> with <kbd>n</kbd>: rclone then shows an <code>rclone authorize …</code> command, which you run on your PC and whose result you paste on the server.</p>
+
+<div class="hortl-note">
+<p><strong>Security of the credentials:</strong> all connections are stored in <code>/etc/hortl/rclone.conf</code>, readable by root only. Passwords are stored obscured there. Connections can be tested and removed under <span class="hortl-menu">7 Backup → Backup → Connections</span>.</p>
+</div>
+<div class="hortl-warn">
+<p><strong>Storage space at the provider:</strong> the first backup uploads all data – depending on the amount of data and the upload speed this can take days. Free plans (e.g. 15 GB with Google Drive) are usually only enough for documents. With the <em>upload limit</em> the internet connection stays usable in the meantime.</p>
+</div>
+
+<h3>Schedule and retention</h3>
+<p>The backup runs daily at the chosen time and is made up for if the server was off at that time. Old snapshots are removed according to the retention rule – default: 7 daily, 4 weekly and 12 monthly snapshots.</p>
+
+<h3>Restore</h3>
+<p>Choose a snapshot and a share in the backup job. hortl always puts the files into a <em>new</em> folder <code>Restored_&lt;date&gt;</code> in the share – existing files are never overwritten.</p>
+
+<div class="hortl-danger">
+<p><strong>Keep the key separate from the server!</strong> hortl shows it after setup (later under <em>Key</em>). Without it the backups cannot be read – not even by you. Best print it or store it in a password manager.</p>
+</div>
+
+<h2 id="hortl-services">8. Service accounts (Paperless &amp; co.)</h2>
+<p>Programs on the server such as <strong>Paperless-ngx</strong>, <strong>Nextcloud</strong> or <strong>Jellyfin</strong> often need to access the same files as the Windows computers. Under <span class="hortl-menu">2 Users → D Service accounts</span> hortl adds the program's Linux account to the group <code>smbdata</code> – so it may read and write the files of the shares.</p>
+<p><strong>Docker containers</strong> run with their own user IDs. The entry <em>Docker</em> shows the group ID of <code>smbdata</code> and examples for the compose file:</p>
+<pre><code>services:
+  paperless:
+    group_add:
+      - "1001"            <span class="hortl-c"># GID of smbdata, see hortl → Docker</span>
+    environment:
+      USERMAP_GID: "1001"
+    volumes:
+      - /mnt/data/scans:/usr/src/paperless/consume</code></pre>
+
+<h2 id="hortl-access">9. Access from Windows, macOS and Linux</h2>
+<table>
+<tr><th>System</th><th>How it works</th></tr>
+<tr><td>Windows</td><td>Explorer → address bar <code>\\&lt;server&gt;\&lt;share&gt;</code>. As a drive: right-click on “This PC” → <em>Map network drive</em>.</td></tr>
+<tr><td>macOS</td><td>Finder → <kbd>⌘</kbd> <kbd>K</kbd> → <code>smb://&lt;server&gt;/&lt;share&gt;</code>. Tip: switch on the macOS optimization in menu 4.</td></tr>
+<tr><td>Linux</td><td>File manager → <code>smb://&lt;server&gt;/&lt;share&gt;</code> or permanently via a <code>cifs</code> entry in the fstab.</td></tr>
+<tr><td>Smartphone</td><td>Files app (iOS: <em>Connect to Server</em>) or an SMB-capable app on Android.</td></tr>
+</table>
+<p>If the name does not work, the IP address always does, e.g. <code>\\192.168.178.50\data</code>.</p>
+
+<h2 id="hortl-how">10. How hortl works</h2>
+<p>All settings are in a single file: <code>/etc/hortl/config.json</code>. From it hortl generates the complete <code>/etc/samba/smb.conf</code>. With every saved change</p>
+<ol>
+<li><code>testparm</code> checks the new configuration,</li>
+<li>the previous version is saved (<code>/var/backups/hortl</code>),</li>
+<li>the new <code>smb.conf</code> is activated and Samba is reloaded – without disconnecting running connections.</li>
+</ol>
+<p>If a change is faulty, nothing is applied.</p>
+<div class="hortl-warn">
+<p><strong>Do not edit the <code>smb.conf</code> by hand</strong> – hortl overwrites it the next time it saves. Own additions belong in <span class="hortl-menu">4 Global → More</span>, in the additional options of a share or in <code>/etc/samba/hortl.local.conf</code>.</p>
+</div>
+<h3>The permission model</h3>
+<p>All Samba users are members of the Linux group <code>smbdata</code>. Share folders belong to <code>root:smbdata</code> (private <code>2770</code>, public <code>2775</code>), new files inherit the group automatically. <em>Who</em> may do what is controlled by Samba alone through the share permissions. This keeps file permissions simple and avoids the typical “Access denied” problems.</p>
+
+<h2 id="hortl-cli">11. Command line</h2>
+<table>
+<tr><th>Command</th><th>Effect</th></tr>
+<tr><td><code>sudo hortl</code></td><td>start the menus</td></tr>
+<tr><td><code>hortl --dry-run</code></td><td>dry run without changes to the system</td></tr>
+<tr><td><code>hortl --version</code></td><td>show the version</td></tr>
+<tr><td><code>sudo hortl apply</code></td><td>regenerate <code>smb.conf</code> and backup timers without the menu</td></tr>
+<tr><td><code>sudo hortl backup status</code></td><td>status of all backups</td></tr>
+<tr><td><code>sudo hortl backup run &lt;job&gt;</code></td><td>run a backup immediately</td></tr>
+<tr><td><code>journalctl -u hortl-backup@&lt;job&gt;</code></td><td>log of a backup</td></tr>
+</table>
+<p>The language of the command line follows the system language (<code>LANG</code>); <code>HORTL_LANG=en</code> or <code>HORTL_LANG=de</code> overrides it.</p>
+
+<h2 id="hortl-files">12. Important files</h2>
+<table>
+<tr><th>File</th><th>Purpose</th></tr>
+<tr><td><code>/etc/hortl/config.json</code></td><td>settings of hortl (source for everything else)</td></tr>
+<tr><td><code>/etc/samba/smb.conf</code></td><td>generated – do not edit by hand</td></tr>
+<tr><td><code>/etc/samba/hortl.local.conf</code></td><td>own additional options for <code>[global]</code> (optional)</td></tr>
+<tr><td><code>/var/backups/hortl/</code></td><td>earlier versions of the configuration + <code>smb.conf.original</code></td></tr>
+<tr><td><code>/etc/hortl/backup/&lt;job&gt;.key</code></td><td>backup key – also keep it somewhere else!</td></tr>
+<tr><td><code>/etc/hortl/rclone.conf</code></td><td>cloud connections (Google Drive, OneDrive, Nextcloud …)</td></tr>
+<tr><td><code>/etc/fstab.hortl.bak</code></td><td>fstab before the last change by menu 8</td></tr>
+<tr><td><code>/opt/hortl/</code></td><td>the program itself</td></tr>
+</table>
+
+<h2 id="hortl-update">13. Update and uninstall</h2>
+<h3>Update</h3>
+<p>An update is the same command as the installation. Settings, users and shares are kept:</p>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/GITHUB-NAME/hortl/main/get.sh | sudo sh</code></pre>
+<p>With a git installation: <code>git pull</code> and <code>sudo ./install.sh</code>.</p>
+<h3>Uninstall</h3>
+<pre><code>sudo /opt/hortl/uninstall.sh</code></pre>
+<p>Only the program (and the backup timers) is removed. Samba keeps running with the last generated <code>smb.conf</code>; users, shares, data, backups and keys stay unchanged.</p>
+
+<h2 id="hortl-faq">14. Troubleshooting &amp; FAQ</h2>
+
+<details>
+<summary>The server does not appear on Windows under “Network”.</summary>
+<p>Switch on wsdd in <span class="hortl-menu">5 Windows</span>. Independently of that, calling <code>\\&lt;server&gt;\&lt;share&gt;</code> or <code>\\&lt;ip-address&gt;\&lt;share&gt;</code> directly always works. On Windows the network must be classified as “Private”.</p>
+</details>
+
+<details>
+<summary>“Access denied” although the user has permissions.</summary>
+<p>Usually the file permissions in the folder are wrong, for example after copying files as root or through other programs. Solution: <span class="hortl-menu">6 Status → Repair</span> (optionally including all files). For programs such as Paperless, also set up a service account (<a href="#hortl-services">section 8</a>).</p>
+</details>
+
+<details>
+<summary>Windows keeps asking for the password.</summary>
+<p>Check user name and Samba password. After a password change, renew the saved sign-in on Windows: <em>Control Panel → Credential Manager → Windows Credentials</em>. Under <span class="hortl-menu">6 Status → Sign-ins</span> hortl shows why a sign-in failed (logging must be switched on in menu 4).</p>
+</details>
+
+<details>
+<summary>An old device (scanner, media player) can no longer connect.</summary>
+<p>The minimum protocol is probably too high. Set it to SMB2 under <span class="hortl-menu">4 Global → Security</span>. SMB1 always stays off for security reasons.</p>
+</details>
+
+<details>
+<summary>Cockpit reports “Samba is Misconfigured – include = registry is missing”.</summary>
+<p>The message comes from the Cockpit plugin <em>File Sharing</em>, which wants to manage shares in its own Samba registry. hortl and the plugin would overwrite each other. <strong>Do not click “Fix now”.</strong> Either close the message or remove the plugin – Cockpit itself keeps working:</p>
+<pre><code>sudo apt remove cockpit-file-sharing</code></pre>
+</details>
+
+<details>
+<summary>The mounted disk is missing after a reboot.</summary>
+<p>Is the disk connected and powered? USB hard disks on a Raspberry Pi often need a hub with its own power supply. Check under <span class="hortl-menu">8 Disks → Overview</span> whether it is detected. Thanks to <code>nofail</code> the server also starts without the disk – the shares on it are then empty or unavailable.</p>
+</details>
+
+<details>
+<summary>Can I still adjust the smb.conf myself?</summary>
+<p>Yes, but not directly. Own lines for the whole server go into <span class="hortl-menu">4 Global → More</span>, for individual shares into their additional options. hortl checks them with <code>testparm</code> before they become active.</p>
+</details>
+
+<details>
+<summary>I broke a setting. How do I get back?</summary>
+<p><span class="hortl-menu">7 Backup → Configuration</span> shows the last 10 versions. Choose one and <em>Restore</em> – this step can be undone as well.</p>
+</details>
+
+<details>
+<summary>Which cloud services can I use for the backup?</summary>
+<p>Every service <a href="https://rclone.org/overview/" target="_blank" rel="noopener">rclone</a> supports – more than 70. hortl sets up Google Drive, Dropbox, pCloud, Nextcloud/WebDAV and SFTP directly; OneDrive and all others are taken over from a PC or via the rclone wizard (<a href="#hortl-backup">section 7</a>).</p>
+</details>
+
+<details>
+<summary>The cloud backup reports a connection error.</summary>
+<p>Choose the connection under <span class="hortl-menu">7 Backup → Backup → Connections</span> and <em>Test</em> it. With Google Drive, Dropbox and OneDrive the sign-in sometimes expires after a long time or after a password change – then remove the connection (delete the backup first; data and key are kept) and set it up again. The backup's <em>Log</em> shows the exact message.</p>
+</details>
+
+<details>
+<summary>I still use “filebox” or “smb-config”. How do I switch to hortl?</summary>
+<p>hortl is the same program under a new name. Simply install hortl (<a href="#hortl-installation">section 2</a>): the installation script detects the older version and, after asking, moves settings, backup keys, backup timers and disk configuration. Users, shares and backed-up data stay unchanged. Afterwards the command is <code>sudo hortl</code>.</p>
+</details>
+
+<details>
+<summary>I had a pCloud backup before version 2.0. Do I need to do anything?</summary>
+<p>No. Existing pCloud backups are taken over automatically during the update and keep running unchanged.</p>
+</details>
+
+<details>
+<summary>Do I need a Raspberry Pi?</summary>
+<p>No. hortl is a Debian application and runs on every system with <code>apt</code> – Debian, Ubuntu or Raspberry Pi OS, on a mini PC, an old laptop or in a virtual machine. The Raspberry Pi is a particularly good choice, though: small, quiet and with just a few watts economical enough for continuous operation.</p>
+</details>
+
+<details>
+<summary>Is hortl a NAS operating system like OpenMediaVault?</summary>
+<p>No – and that is intentional. hortl does not install its own system or a web interface; it only sets up Samba cleanly on your existing Debian system. Everything stays standard Linux: if you remove hortl, Samba simply keeps running.</p>
+</details>
+
+<details>
+<summary>Is hortl available in other languages?</summary>
+<p>hortl speaks English and German (<span class="hortl-menu">9 Language</span>). More languages can be added without programming skills: the texts are stored in the common gettext format (<code>.po</code>), which can be edited e.g. with Poedit. Contributions are welcome.</p>
+</details>
+
+<h2 id="hortl-license">15. License and disclaimer</h2>
+<p>hortl is free software under the <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GNU General Public License, version 3 or later</a> (GPL-3.0-or-later). You may use hortl free of charge – privately and commercially –, modify and redistribute it. Modified versions must remain open under the same license.</p>
+<div class="hortl-danger">
+<p><strong>Disclaimer:</strong> hortl is provided <strong>without any warranty</strong>, without even the implied warranty of merchantability or fitness for a particular purpose. You use it at your own risk.</p>
+<p>hortl changes system files (<code>smb.conf</code>, <code>/etc/fstab</code>, user accounts), formats disks on request and sets up backups. Errors – in hortl, in the system or in operation – can lead to data loss. Therefore:</p>
+<ul>
+<li>Back up your data before you mount or format disks.</li>
+<li>Check regularly that your backups can be restored.</li>
+<li>Keep the keys of your backups separate from the server.</li>
+</ul>
+</div>
+<p>This notice must be accepted at the first start and can be read at any time under <span class="hortl-menu">0 About hortl</span>. The full license text is in the file <code>LICENSE</code> of the project.</p>
+
+</div>

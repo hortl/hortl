@@ -1,5 +1,8 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Apply-Pipeline: rendern -> testparm -> sichern -> ersetzen -> reload."""
 from __future__ import annotations
+
+from .i18n import _
 
 import os
 import shutil
@@ -88,7 +91,7 @@ def apply(cfg: Config, paths: Paths, system, restart_nmbd: bool = False,
     ok, messages = system.testparm(tmp)
     if not ok:
         os.remove(tmp)
-        raise ApplyError(messages or "testparm hat die Konfiguration abgelehnt.")
+        raise ApplyError(messages or _("testparm hat die Konfiguration abgelehnt."))
 
     snapshot(paths)
     os.chmod(tmp, 0o644)

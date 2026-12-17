@@ -1,3 +1,5 @@
+import os
+os.environ["HORTL_LANG"] = "de"  # Tests prüfen die deutschen Originaltexte
 import unittest
 
 from hortl.importer import import_config, norm_principal, parse_smbconf, split_list

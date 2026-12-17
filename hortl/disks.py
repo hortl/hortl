@@ -1,8 +1,11 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Datenträger: erkennen, einbinden (fstab), vorbereiten, Speicherplatz.
 
 Reine Funktionen ohne Systemzugriff - die Befehle führt System aus.
 """
 from __future__ import annotations
+
+from .i18n import _
 
 import json
 import os
@@ -15,8 +18,8 @@ FOREIGN_FS = ("exfat", "vfat", "ntfs")          # ohne Linux-Rechte (Windows/Mac
 MOUNTABLE_FS = UNIX_FS + FOREIGN_FS
 # Dateisysteme, die "Vorbereiten" anlegen kann: (fs, Beschreibung, mkfs-Programm, Paket)
 FORMAT_FS = {
-    "ext4": ("empfohlen - volle Linux-Rechte, robust", "mkfs.ext4", "e2fsprogs"),
-    "exfat": ("Platte auch direkt am Windows/Mac lesbar", "mkfs.exfat", "exfatprogs"),
+    "ext4": (_("empfohlen - volle Linux-Rechte, robust"), "mkfs.ext4", "e2fsprogs"),
+    "exfat": (_("Platte auch direkt am Windows/Mac lesbar"), "mkfs.exfat", "exfatprogs"),
 }
 MOUNT_BASES = ("/mnt/", "/media/", "/srv/")
 FSTAB_MARK = "# hortl:"   # ältere Einträge ("# filebox:") zieht install.sh um
@@ -91,12 +94,12 @@ def state(vol: dict) -> str:
 
 
 STATE_LABEL = {
-    "system": "System (Betriebssystem) - wird nicht angefasst",
+    "system": _("System (Betriebssystem) - wird nicht angefasst"),
     "mounted": "eingebunden",
-    "ready": "bereit zum Einbinden",
-    "unknown_fs": "unbekanntes Dateisystem",
-    "empty": "leer - muss vorbereitet werden",
-    "parted": "Platte mit Partitionen",
+    "ready": _("bereit zum Einbinden"),
+    "unknown_fs": _("unbekanntes Dateisystem"),
+    "empty": _("leer - muss vorbereitet werden"),
+    "parted": _("Platte mit Partitionen"),
 }
 
 
@@ -136,13 +139,13 @@ def check_mountpoint(path: str, taken=()) -> str | None:
     """Fehlermeldung oder None."""
     path = (path or "").strip()
     if not path.startswith("/") or path != posixpath.normpath(path):
-        return "Bitte einen absoluten Pfad angeben, z. B. /mnt/daten."
+        return _("Bitte einen absoluten Pfad angeben, z. B. /mnt/daten.")
     if not path.startswith(MOUNT_BASES) or path.rstrip("/") in ("/mnt", "/media", "/srv"):
-        return "Der Ordner muss unter /mnt/, /media/ oder /srv/ liegen, z. B. /mnt/daten."
+        return _("Der Ordner muss unter /mnt/, /media/ oder /srv/ liegen, z. B. /mnt/daten.")
     if not re.fullmatch(r"[A-Za-z0-9/_.-]+", path):
-        return "Bitte nur Buchstaben, Ziffern, '-', '_' und '.' verwenden (keine Leerzeichen)."
+        return _("Bitte nur Buchstaben, Ziffern, '-', '_' und '.' verwenden (keine Leerzeichen).")
     if path in taken:
-        return f"{path} wird bereits für einen anderen Datenträger verwendet."
+        return _("{path} wird bereits für einen anderen Datenträger verwendet.").format(path=path)
     return None
 
 
@@ -208,7 +211,7 @@ def fstab_remove(text: str, target: str) -> tuple:
 
 
 def fstab_targets(text: str) -> list:
-    return [target for _, target, _ in fstab_entries(text)]
+    return [target for _x, target, _x in fstab_entries(text)]
 
 
 # ---- Speicherplatz -----------------------------------------------------------
@@ -226,8 +229,7 @@ def percent_used(total: int, free: int) -> int:
 
 
 def usage_text(total: int, free: int) -> str:
-    return (f"{human_size(free)} frei von {human_size(total)} "
-            f"({percent_used(total, free)} % belegt)")
+    return (_("{human_size} frei von {human_size2} ({percent_used} % belegt)").format(human_size=human_size(free), human_size2=human_size(total), percent_used=percent_used(total, free)))
 
 
 def mount_of(path: str, mountpoints) -> str:

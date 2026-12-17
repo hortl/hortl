@@ -1,4 +1,6 @@
 """Tests der Datensicherung (restic/rclone) ohne echte Programme."""
+import os
+os.environ["HORTL_LANG"] = "de"  # Tests prüfen die deutschen Originaltexte
 import base64
 import io
 import json

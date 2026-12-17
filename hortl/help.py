@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Hilfetexte für alle Menüs (angezeigt über den Eintrag "? Hilfe").
 
 Zeilen höchstens 72 Zeichen, damit whiptail nichts abschneidet.
@@ -6,8 +7,9 @@ Zeilen höchstens 72 Zeichen, damit whiptail nichts abschneidet.
 MAIN = r"""
 HORTL
 
-hortl richtet Samba-Freigaben auf dem Raspberry Pi ein, sodass
-Windows-Rechner sie im Datei-Explorer nutzen können.
+hortl richtet Samba-Freigaben auf einem Debian-Server ein (z. B.
+einem Raspberry Pi), sodass Windows-, Mac- und Linux-Rechner sie im
+Netzwerk nutzen können.
 Gestartet wird es mit:  sudo hortl
 
 So arbeitet hortl
@@ -24,17 +26,19 @@ Die Menüs
   2 Benutzer  Konten, mit denen man sich unter Windows anmeldet.
   3 Gruppen   Mehrere Benutzer zusammenfassen (z. B. "familie").
   4 Global    Servername, Netzwerk, Sicherheit, Protokoll.
-  5 Windows   Pi im Explorer unter "Netzwerk" anzeigen (wsdd).
+  5 Windows   Server im Explorer unter "Netzwerk" anzeigen (wsdd).
   6 Status    Dienste, verbundene Rechner, Anmeldungen, Reparatur.
   7 Backup    Datensicherung (USB, Cloud), frühere Einstellungen.
   8 Datenträger  USB-Platten/SSDs einbinden, Speicherplatz, Belegung.
+  9 Sprache   Sprache der Oberfläche (Deutsch / English).
+  0 Über hortl  Version, Lizenz (GPL-3.0), Haftungsausschluss.
 
 Typischer Ablauf
   0. Datenplatte einbinden, z. B. unter /mnt/daten (Menü 8)
   1. Benutzer anlegen                        (Menü 2)
   2. optional Gruppe anlegen, Benutzer zuordnen (Menü 3)
   3. Share anlegen und Rechte vergeben       (Menü 1)
-  4. Windows: \\<pi-name>\<share> im Explorer öffnen und mit
+  4. Windows: \\<server>\<share> im Explorer öffnen und mit
      Benutzername + Samba-Passwort anmelden.
 
 Bedienung
@@ -53,7 +57,7 @@ SHARES = r"""
 SHARES (FREIGABEN)
 
 Ein Share ist ein Ordner auf dem Pi, der im Netzwerk freigegeben
-wird. Unter Windows erscheint er als \\<pi-name>\<share-name>.
+wird. Unter Windows erscheint er als \\<server>\<share-name>.
 
 Liste
   Jede Zeile zeigt Name, Pfad, Typ (privat/öffentlich) und die
@@ -149,7 +153,7 @@ Neue Benutzer haben noch auf keinen Share Zugriff. Rechte vergibst
 du unter 1 Shares -> <Share> -> Rechte (direkt oder über Gruppen).
 
 Unter Windows anmelden
-  Explorer: \\<pi-name>\<share>  ->  Benutzername und Passwort.
+  Explorer: \\<server>\<share>  ->  Benutzername und Passwort.
   "Anmeldedaten speichern" anhaken, damit Windows sie sich merkt.
 """
 
@@ -670,3 +674,24 @@ Samba kurz anhalten - verbundene Rechner werden dabei getrennt.
 
 Die Daten auf der Platte bleiben in jedem Fall unverändert.
 """
+
+
+# ---- Übersetzungen --------------------------------------------------------
+# Für andere Sprachen liegt je ein Modul help_<sprache>.py daneben, mit den
+# gleichen Namen. Fehlt dort ein Text, erscheint der deutsche.
+def _load_translation():
+    import importlib
+
+    from .i18n import language
+    if language() == "de":
+        return
+    try:
+        module = importlib.import_module(f"{__package__}.help_{language()}")
+    except ImportError:
+        return
+    for name, value in vars(module).items():
+        if name.isupper() and isinstance(value, str):
+            globals()[name] = value
+
+
+_load_translation()

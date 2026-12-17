@@ -1,179 +1,194 @@
 # hortl
 
-Samba auf Debian (Debian, Ubuntu, Raspberry Pi OS) im Stil von `raspi-config` einrichten –
-läuft auf jedem Server mit `apt`, besonders gut auf dem Raspberry Pi: Shares, Benutzer,
-Gruppen und Zugriffsrechte über Menüs anlegen, ändern und löschen. Die `smb.conf`
-wird automatisch erzeugt, geprüft, gesichert und Samba neu geladen.
+🇩🇪 [Deutsche Version](README.de.md)
 
-Befehl auf dem Server: `sudo hortl`. Website: <https://hortl.de>. Details zum Aufbau: [SPEC.md](SPEC.md)
+A lean Samba file server for Debian (Debian, Ubuntu, Raspberry Pi OS), configured through
+menus in the style of `raspi-config`. It runs on any server with `apt` and is especially at
+home on a Raspberry Pi: create, change and delete shares, users, groups and permissions,
+mount disks and set up encrypted backups. The `smb.conf` is generated automatically,
+checked, backed up and Samba is reloaded.
 
-Frühere Namen: `smb-config` (bis 1.4.0) und `filebox` (bis 2.0.1). `install.sh` erkennt eine
-solche Installation und zieht Einstellungen, Schlüssel, Sicherungs-Timer und fstab-Einträge nach
-Rückfrage auf `hortl` um.
+Command on the server: `sudo hortl`. Website: <https://hortl.de>.
+Languages: English and German (more can be added, see *Translating*).
+
+Former names: `smb-config` (up to 1.4.0) and `filebox` (up to 2.0.1). `install.sh` detects such
+an installation and, after asking, moves settings, keys, backup timers and fstab entries to `hortl`.
 
 ## Installation
 
-**One-Click** (auf dem Pi, braucht nur `curl`):
+**One-click** (on the server, needs only `curl`):
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/GITHUB-NAME/hortl/main/get.sh | sudo sh
 ```
 
-`get.sh` lädt den aktuellen Stand als Archiv, ruft `install.sh` auf und räumt danach auf.
-Ein Update ist derselbe Befehl. Optionen:
+`get.sh` downloads the current version as an archive, runs `install.sh` and cleans up afterwards.
+An update is the same command. Options:
 
-| Aufruf | Wirkung |
+| Call | Effect |
 |---|---|
-| `... \| sudo sh -s -- --yes` | ohne Rückfragen, fehlende Pakete werden installiert |
-| `... \| sudo HORTL_REF=v2.1.0 sh` | bestimmte Version (Tag oder Branch) |
-| `HORTL_REPO=name/hortl` | anderes GitHub-Repository (Fork) |
-| `HORTL_URL=https://.../hortl.tar.gz` | Archiv von einer eigenen Adresse |
+| `... \| sudo sh -s -- --yes` | no questions, missing packages are installed |
+| `... \| sudo HORTL_REF=v2.2.0 sh` | specific version (tag or branch) |
+| `HORTL_REPO=name/hortl` | different GitHub repository (fork) |
+| `HORTL_URL=https://.../hortl.tar.gz` | archive from your own address |
 
-**Mit git:**
+**With git:**
 
 ```sh
 git clone https://github.com/GITHUB-NAME/hortl.git
 cd hortl
-sudo ./install.sh          # --yes: ohne Rückfragen
+sudo ./install.sh          # --yes: no questions
 ```
 
-`install.sh` installiert bei Bedarf (nach Rückfrage) `samba`, `whiptail` und `wsdd`.
+If needed (after asking) `install.sh` installs `samba`, `whiptail` and `wsdd`.
 
-Die vollständige Benutzer-Dokumentation (HTML, z. B. für WordPress) liegt in
-[docs/hortl-dokumentation.html](docs/hortl-dokumentation.html).
+The complete user documentation (HTML, e.g. for WordPress) is in
+[docs/hortl-documentation.html](docs/hortl-documentation.html) (English) and
+[docs/hortl-dokumentation.html](docs/hortl-dokumentation.html) (German).
 
-### Entwicklung: Updates vom Windows-PC per Git über SSH
-
-Einmal einrichten (fragt einmal das Pi-Passwort und ggf. das sudo-Passwort):
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\setup-pi.ps1 -User <name-auf-dem-pi>
-```
-
-Danach bringt jedes Update den zuletzt **committeten** Stand auf den Pi und installiert ihn:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\deploy.ps1
-```
-
-Auf dem Pi liegt das Repository in `~/hortl`; `git push` aktualisiert die Dateien dort
-direkt (`receive.denyCurrentBranch updateInstead`).
-
-## Benutzung
+## Usage
 
 ```sh
 sudo hortl            # normal
-hortl --dry-run       # Probelauf: ändert nichts, zeigt die Befehle am Ende an
-sudo hortl apply      # smb.conf und Sicherungs-Timer ohne Menü neu erzeugen
+hortl --dry-run       # dry run: changes nothing, shows the commands at the end
+sudo hortl apply      # regenerate smb.conf and backup timers without the menu
 ```
 
-Typischer Ablauf:
+Typical procedure:
 
-1. **2 Benutzer** → `+` → z. B. `anna` mit Passwort anlegen
-2. **3 Gruppen** → `+` → z. B. `familie`, Mitglieder ankreuzen (optional)
-3. **1 Shares** → `+` → Name `daten`, Pfad `/srv/daten`, Rechte vergeben
-4. Unter Windows: `\\<pi-name>\daten`, Anmeldung mit `anna` und dem Samba-Passwort
+1. **2 Users** → `+` → e.g. create `anna` with a password
+2. **3 Groups** → `+` → e.g. `family`, tick the members (optional)
+3. **1 Shares** → `+` → name `data`, path `/srv/data`, grant permissions
+4. On Windows: `\\<server>\data`, sign in with `anna` and the Samba password
 
-Bedienung: Pfeiltasten, Enter = auswählen, Leertaste = ankreuzen, Tab = Buttons, ESC = zurück.
+Keys: arrow keys, Enter = select, Space = tick, Tab = buttons, ESC = back.
 
-**Hilfe:** Jedes Menü erklärt im Kopf kurz seine Aufgabe. Der letzte Eintrag **`? Hilfe`**
-beschreibt ausführlich alle Funktionen des Menüs und wie sie arbeiten.
+**Language:** chosen at the first start, later under **9 Language**.
 
-### Globale Einstellungen (Menü 4)
+**Help:** every menu briefly explains its purpose at the top. The last entry **`? Help`**
+describes all functions of the menu in detail.
 
-| Bereich | Einstellungen |
+### Global settings (menu 4)
+
+| Area | Settings |
 |---|---|
-| Name | Workgroup, Servername, Beschreibung |
-| Netzwerk | NetBIOS aus (`disable netbios`), nur bestimmte Schnittstellen, nur Heimnetz/eigene Adressen (`hosts allow`) |
-| Sicherheit | Mindestprotokoll (SMB2/SMB3/SMB3.1.1), Verschlüsselung, Signierung |
-| Kompatibilität | macOS-Optimierung (`vfs_fruit`), Hilfsdateien wie `.DS_Store`/`Thumbs.db` blockieren |
-| Protokoll | Log-Level, Anmeldungen protokollieren (anzeigen unter *6 Status → Anmeldungen*) |
-| Weitere | beliebige eigene `option = wert`-Zeilen für `[global]` |
+| Name | workgroup, server name, description |
+| Network | NetBIOS off (`disable netbios`), only certain interfaces, only home network/own addresses (`hosts allow`) |
+| Security | minimum protocol (SMB2/SMB3/SMB3.1.1), encryption, signing |
+| Compatibility | macOS optimization (`vfs_fruit`), block helper files such as `.DS_Store`/`Thumbs.db` |
+| Logging | log level, log sign-ins (shown under *6 Status → Sign-ins*) |
+| More | any own `option = value` lines for `[global]` |
 
-Empfehlung für ein typisches Heimnetz mit aktuellen Windows-Rechnern:
-NetBIOS **aus** + wsdd (Menü 5), Zugriff **nur Heimnetz**, Mindestprotokoll **SMB2**
-(SMB3, wenn keine alten Geräte zugreifen), Anmeldungen **protokollieren**.
+Recommendation for a typical home network with current Windows computers:
+NetBIOS **off** + wsdd (menu 5), access from the **home network only**, minimum protocol **SMB2**
+(SMB3 if no old devices need access), **log** sign-ins.
 
-### Datensicherung (Menü 7 Backup → Datensicherung)
+### Backup (menu 7 Backup → Backup)
 
-Automatische, **verschlüsselte** Sicherung der Shares mit [restic](https://restic.net):
+Automatic, **encrypted** backup of the shares with [restic](https://restic.net):
 
-- **USB-Platte**: Platte einhängen (z. B. unter `/mnt/backup`), dann `+` → *USB-Platte*.
-  Die Sicherung läuft nur, wenn genau diese Platte eingehängt ist.
-- **Cloud** (seit 2.0 jeder Dienst, den [rclone](https://rclone.org) kennt): `+` → *Cloud-Speicher*.
-  - Google Drive, Dropbox, pCloud: am Windows-PC [rclone](https://rclone.org/downloads/) entpacken,
-    `.\rclone.exe authorize "drive"` (bzw. `dropbox`, `pcloud`) ausführen, Block in hortl einfügen.
-  - Nextcloud/ownCloud/WebDAV und SFTP (NAS, Hetzner Storage Box): Adresse, Benutzer, Passwort.
-  - OneDrive und alle weiteren (S3, Backblaze B2, MEGA, Box, …): am PC mit `rclone config` einrichten
-    und die Ausgabe von `rclone config show <name>` einfügen – oder den rclone-Assistenten auf dem
-    Pi starten.
-  - Verbindungen testen/entfernen: *Datensicherung → Verbindungen*. Passwörter werden mit
-    `rclone obscure` (über stdin) verschleiert gespeichert.
+- **USB disk**: mount the disk (e.g. at `/mnt/backup`), then `+` → *USB disk*.
+  The backup only runs if exactly this disk is mounted.
+- **Cloud** (any service [rclone](https://rclone.org) knows): `+` → *Cloud storage*.
+  - Google Drive, Dropbox, pCloud: unpack [rclone](https://rclone.org/downloads/) on a PC,
+    run `.\rclone.exe authorize "drive"` (or `dropbox`, `pcloud`), paste the block into hortl.
+  - Nextcloud/ownCloud/WebDAV and SFTP (NAS, Hetzner Storage Box): address, user, password.
+  - OneDrive and all others (S3, Backblaze B2, MEGA, Box, …): set up with `rclone config` on a PC
+    and paste the output of `rclone config show <name>` – or start the rclone wizard on the server.
+  - Test/remove connections: *Backup → Connections*. Passwords are stored obscured with
+    `rclone obscure` (via stdin).
 
-Die Sicherung läuft täglich zur gewählten Uhrzeit (wird nachgeholt, wenn der Pi aus war),
-alte Stände werden nach der Aufbewahrungsregel entfernt (Standard: 7 Tage, 4 Wochen, 12 Monate).
-Wiederherstellen legt immer einen neuen Ordner `Wiederhergestellt_<datum>` im Share an.
+The backup runs daily at the chosen time (made up for if the server was off); old snapshots are
+removed according to the retention rule (default: 7 days, 4 weeks, 12 months). Restoring always
+creates a new folder `Restored_<date>` in the share.
 
-> **Den Schlüssel unbedingt getrennt vom Pi aufbewahren** (wird nach dem Einrichten angezeigt,
-> später unter *Schlüssel*). Ohne ihn sind die Sicherungen nicht lesbar.
+> **Keep the key separate from the server** (shown after setup, later under *Key*).
+> Without it the backups cannot be read.
 
-Auf der Kommandozeile:
+On the command line:
 
 ```sh
 sudo hortl backup status
 sudo hortl backup run usb
-journalctl -u hortl-backup@usb      # Log
+journalctl -u hortl-backup@usb      # log
 ```
 
-### Datenträger (Menü 8)
+### Disks (menu 8)
 
-- **Einbinden:** USB-Platte/SSD dauerhaft einhängen, z. B. unter `/mnt/daten` (Eintrag per UUID in
-  `/etc/fstab` mit `nofail` – der Pi startet auch ohne Platte). Danach direkt einen Share anlegen.
-- **Vorbereiten:** neue Platte als ext4 (empfohlen) oder exFAT formatieren – löscht alles, Bestätigung
-  durch Eintippen des Gerätenamens. Die Systemplatte wird nie angeboten.
-- **Aushängen:** sicher entfernen oder Einbindung dauerhaft aufheben.
-- **Übersicht / Belegung:** freier Platz pro Platte und Platz pro Share. Ab 90 % Belegung warnt das
-  Hauptmenü.
+- **Mount:** mount a USB disk/SSD permanently, e.g. at `/mnt/data` (entry by UUID in
+  `/etc/fstab` with `nofail` – the server also starts without the disk). Then create a share on it.
+- **Prepare:** format a new disk as ext4 (recommended) or exFAT – deletes everything, confirmed by
+  typing the device name. The system disk is never offered.
+- **Unmount:** remove safely or cancel the mounting permanently.
+- **Overview / Usage:** free space per disk and space per share. The main menu warns at 90 % usage.
 
-### Dienstkonten (Menü 2 → D)
+### Service accounts (menu 2 → D)
 
-Programme wie Paperless, Nextcloud oder Jellyfin bekommen Dateizugriff auf die Shares, indem ihr
-Linux-Konto in die Gruppe `smbdata` aufgenommen wird. Für Docker-Container zeigt der Eintrag
-*Docker* die GID von `smbdata` und Beispiele (`group_add`, `USERMAP_GID`).
+Programs such as Paperless, Nextcloud or Jellyfin get file access to the shares by adding their
+Linux account to the group `smbdata`. For Docker containers the entry *Docker* shows the GID of
+`smbdata` and examples (`group_add`, `USERMAP_GID`).
 
-## Wichtige Dateien
+## Important files
 
-| Datei | Zweck |
+| File | Purpose |
 |---|---|
-| `/etc/hortl/config.json` | Konfiguration von hortl (Quelle der Wahrheit) |
-| `/etc/samba/smb.conf` | wird erzeugt – nicht von Hand bearbeiten |
-| `/etc/samba/hortl.local.conf` | eigene Zusatzoptionen für `[global]` (optional, wird eingebunden) |
-| `/var/backups/hortl/` | Sicherungen der Konfiguration (letzte 10) + `smb.conf.original` |
-| `/etc/hortl/backup/<job>.key` | Schlüssel der Datensicherung – **zusätzlich extern aufbewahren!** |
-| `/etc/hortl/rclone.conf` | Cloud-Verbindungen (rclone) |
-| `/var/lib/hortl/backup-<job>.json` | Ergebnis des letzten Sicherungslaufs |
-| `/etc/fstab.hortl.bak` | Stand der fstab vor der letzten Änderung durch Menü 8 |
+| `/etc/hortl/config.json` | configuration of hortl (single source of truth) |
+| `/etc/samba/smb.conf` | generated – do not edit by hand |
+| `/etc/samba/hortl.local.conf` | own additional options for `[global]` (optional, included) |
+| `/var/backups/hortl/` | backups of the configuration (last 10) + `smb.conf.original` |
+| `/etc/hortl/backup/<job>.key` | backup key – **also keep it somewhere else!** |
+| `/etc/hortl/rclone.conf` | cloud connections (rclone) |
+| `/var/lib/hortl/backup-<job>.json` | result of the last backup run |
+| `/etc/fstab.hortl.bak` | fstab before the last change by menu 8 |
 
-## Rechte-Modell
+## Permission model
 
-Alle Samba-Benutzer sind Mitglied der Linux-Gruppe `smbdata`. Share-Ordner gehören
-`root:smbdata` (privat `2770`, öffentlich `2775`). Wer was darf, regelt
-ausschließlich Samba (`valid users`, `write list`). Gibt es Probleme mit Rechten
-in bestehenden Ordnern: **6 Status → Reparieren**.
+All Samba users are members of the Linux group `smbdata`. Share folders belong to
+`root:smbdata` (private `2770`, public `2775`). Who may do what is controlled by Samba
+alone (`valid users`, `write list`). If there are permission problems in existing folders:
+**6 Status → Repair**.
 
-## Entwicklung / Tests
+## Development / tests
 
-Die Tests laufen ohne Pi und ohne root (auch unter Windows):
+The tests run without a server and without root (also on Windows):
 
 ```powershell
 python -m unittest discover -s tests -v
 ```
 
-## Deinstallation
+## Translating
+
+The source texts in the code are German and marked as `_("...")`. Translations are stored in
+gettext format in `hortl/locale/<language>.po` (editable e.g. with [Poedit](https://poedit.net)),
+the help texts of the menus in `hortl/help_<language>.py`.
+
+```sh
+python tools/i18n.py new fr      # create a new language
+python tools/i18n.py update      # add new texts from the code to all .po files
+python tools/i18n.py check       # check completeness and placeholders
+```
+
+If a translation is missing, the German text is shown. Placeholders such as `{name}` must be kept.
+
+## Uninstall
 
 ```sh
 sudo /opt/hortl/uninstall.sh
 ```
 
-Samba läuft mit der zuletzt erzeugten `smb.conf` weiter; Benutzer, Shares und
-Sicherungen bleiben erhalten.
+Samba keeps running with the last generated `smb.conf`; users, shares and backups are kept.
+
+## License and disclaimer
+
+hortl is free software under the **GNU General Public License, version 3 or later**
+(`GPL-3.0-or-later`, see [LICENSE](LICENSE)). You may use, modify and redistribute it;
+modified versions must remain open under the same license.
+
+**hortl is provided WITHOUT ANY WARRANTY**, without even the implied warranty of
+merchantability or fitness for a particular purpose. You use it at your own risk. hortl
+changes system files (`smb.conf`, `/etc/fstab`, user accounts), formats disks on request and
+sets up backups – errors can lead to data loss. Back up your data before you mount or format
+disks, and check regularly that your backups can be restored. This notice must be accepted at
+the first start and can be read at any time under **0 About hortl**.
+
+Copyright © the hortl authors

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Datensicherung mit restic.
 
 - USB-Platte: restic-Repository direkt auf der Platte.
@@ -12,6 +13,8 @@ aufbewahrt werden. Gestartet wird die Sicherung über systemd-Timer, die
 """
 from __future__ import annotations
 
+from .i18n import _
+
 import base64
 import binascii
 import configparser
@@ -24,7 +27,7 @@ from datetime import datetime
 
 from .model import BackupJob, Config
 
-KIND_LABEL = {"usb": "USB-Platte", "cloud": "Cloud", "pcloud": "Cloud"}
+KIND_LABEL = {"usb": _("USB-Platte"), "cloud": "Cloud", "pcloud": "Cloud"}
 
 # Anzeigenamen der rclone-Typen (Typen ohne Eintrag werden wie in rclone angezeigt)
 PROVIDERS = {
@@ -131,7 +134,7 @@ def backup_sources(cfg: Config, job: BackupJob) -> tuple:
     for name in names:
         share = cfg.find_share(name)
         if share is None:
-            warnings.append(f"Share '{name}' existiert nicht mehr und wird übersprungen.")
+            warnings.append(_("Share '{name}' existiert nicht mehr und wird übersprungen.").format(name=name))
         else:
             sources.append(share.path)
     if job.include_config:
@@ -193,10 +196,7 @@ def human_bytes(n) -> str:
 def summary_text(summary: dict) -> str:
     if not summary:
         return ""
-    return (f"{summary.get('files_new', 0)} neue, {summary.get('files_changed', 0)} geänderte "
-            f"Dateien, +{human_bytes(summary.get('data_added', 0))} "
-            f"(gesamt {summary.get('total_files_processed', 0)} Dateien, "
-            f"{human_bytes(summary.get('total_bytes_processed', 0))})")
+    return (_("{get} neue, {get2} geänderte Dateien, +{human_bytes} (gesamt {get3} Dateien, {human_bytes2})").format(get=summary.get('files_new', 0), get2=summary.get('files_changed', 0), human_bytes=human_bytes(summary.get('data_added', 0)), get3=summary.get('total_files_processed', 0), human_bytes2=human_bytes(summary.get('total_bytes_processed', 0))))
 
 
 # ---------------------------------------------------------------------------
@@ -300,7 +300,7 @@ def init_repository(job: BackupJob, bp: BackupPaths, system) -> tuple:
 def list_snapshots(job: BackupJob, bp: BackupPaths, system) -> list:
     proc = system.run(snapshots_cmd(job), env=restic_env(job, bp), mutating=False)
     if proc.returncode != 0:
-        raise RuntimeError((proc.stderr or "").strip() or "restic snapshots fehlgeschlagen")
+        raise RuntimeError((proc.stderr or "").strip() or _("restic snapshots fehlgeschlagen"))
     try:
         snaps = json.loads(proc.stdout or "[]") or []
     except ValueError:
@@ -329,16 +329,16 @@ def restore(job: BackupJob, bp: BackupPaths, system, snapshot_id: str, include: 
     proc = system.run(restore_cmd(snapshot_id, tmp, include), env=restic_env(job, bp))
     if proc.returncode != 0:
         system.run(["rm", "-rf", tmp])
-        return False, _tail(proc.stderr) or "restic restore fehlgeschlagen"
+        return False, _tail(proc.stderr) or _("restic restore fehlgeschlagen")
     src = tmp + include
     if not system.dry_run and not os.path.exists(src):
         system.run(["rm", "-rf", tmp])
-        return False, f"'{include}' ist in diesem Stand nicht enthalten."
+        return False, _("'{include}' ist in diesem Stand nicht enthalten.").format(include=include)
     system.run(["mkdir", "-p", final_dir])
     proc = system.run(["mv", src, final_dir + "/"])
     system.run(["rm", "-rf", tmp])
     if proc.returncode != 0:
-        return False, _tail(proc.stderr) or "Verschieben fehlgeschlagen"
+        return False, _tail(proc.stderr) or _("Verschieben fehlgeschlagen")
     return True, os.path.join(final_dir, os.path.basename(include.rstrip("/")))
 
 
@@ -358,17 +358,17 @@ def parse_token(text: str) -> tuple:
         text = text.split("<---", 1)[0]
     text = text.strip()
     if not text:
-        raise ValueError("Kein Token eingegeben.")
+        raise ValueError(_("Kein Token eingegeben."))
     if not text.startswith("{"):
         try:
             padded = text + "=" * (-len(text) % 4)
             text = base64.urlsafe_b64decode(padded).decode("utf-8")
         except (binascii.Error, UnicodeDecodeError, ValueError) as exc:
-            raise ValueError("Der Token ist weder JSON noch gültiges Base64.") from exc
+            raise ValueError(_("Der Token ist weder JSON noch gültiges Base64.")) from exc
     try:
         data = json.loads(text)
     except ValueError as exc:
-        raise ValueError("Der Token ist kein gültiges JSON.") from exc
+        raise ValueError(_("Der Token ist kein gültiges JSON.")) from exc
     hostname = None
     if "access_token" not in data:
         # Neuere rclone-Versionen: {"token": "<json>", "hostname": "..."} o. ä.
@@ -378,9 +378,9 @@ def parse_token(text: str) -> tuple:
             try:
                 inner = json.loads(inner)
             except ValueError as exc:
-                raise ValueError("Der enthaltene Token ist kein gültiges JSON.") from exc
+                raise ValueError(_("Der enthaltene Token ist kein gültiges JSON.")) from exc
         if not isinstance(inner, dict) or "access_token" not in inner:
-            raise ValueError("Im Token fehlt 'access_token'.")
+            raise ValueError(_("Im Token fehlt 'access_token'."))
         data = inner
     return json.dumps(data, separators=(",", ":")), hostname
 
@@ -407,9 +407,9 @@ def pcloud_remotes(bp: BackupPaths) -> list:
 def add_remote(bp: BackupPaths, system, name: str, options: dict) -> None:
     """Hängt einen Abschnitt [name] an die rclone.conf an (Datei bleibt 0600)."""
     if "type" not in options:
-        raise ValueError("Der Verbindung fehlt der Eintrag 'type'.")
+        raise ValueError(_("Der Verbindung fehlt der Eintrag 'type'."))
     if name in dict(remotes(bp)):
-        raise ValueError(f"Eine Verbindung '{name}' existiert bereits.")
+        raise ValueError(_("Eine Verbindung '{name}' existiert bereits.").format(name=name))
     existing = ""
     if os.path.exists(bp.rclone_conf):
         with open(bp.rclone_conf, encoding="utf-8") as fh:
@@ -455,16 +455,16 @@ def parse_remote_block(text: str) -> tuple:
     try:
         parser.read_string(text.strip() + "\n")
     except configparser.Error as exc:
-        raise ValueError("Das ist kein gültiger Abschnitt einer rclone.conf.") from exc
+        raise ValueError(_("Das ist kein gültiger Abschnitt einer rclone.conf.")) from exc
     sections = parser.sections()
     if len(sections) != 1:
-        raise ValueError("Bitte genau EINE Verbindung einfügen (beginnt mit [name]).")
+        raise ValueError(_("Bitte genau EINE Verbindung einfügen (beginnt mit [name])."))
     name = sections[0]
     options = dict(parser.items(name))
     if not options.get("type"):
-        raise ValueError(f"In [{name}] fehlt die Zeile 'type = ...'.")
+        raise ValueError(_("In [{name}] fehlt die Zeile 'type = ...'.").format(name=name))
     if any("\n" in v for v in options.values()):
-        raise ValueError("Werte dürfen nicht über mehrere Zeilen gehen.")
+        raise ValueError(_("Werte dürfen nicht über mehrere Zeilen gehen."))
     return name, options
 
 
@@ -473,7 +473,7 @@ def obscure(system, secret: str) -> str:
     proc = system.run_input(["rclone", "obscure", "-"], secret)
     value = (proc.stdout or "").strip()
     if proc.returncode != 0 or not value:
-        raise RuntimeError((proc.stderr or "").strip() or "rclone obscure fehlgeschlagen")
+        raise RuntimeError((proc.stderr or "").strip() or _("rclone obscure fehlgeschlagen"))
     return value
 
 
@@ -499,13 +499,11 @@ def mount_root(path: str) -> str:
 def check_usb(job: BackupJob, system) -> str | None:
     root = mount_root(job.location)
     if root == "/":
-        return (f"Die USB-Platte ist nicht eingehängt ({job.location} läge auf der SD-Karte). "
-                "Sicherung abgebrochen.")
+        return (_("Die USB-Platte ist nicht eingehängt ({location} läge auf der SD-Karte). Sicherung abgebrochen.").format(location=job.location))
     if job.disk_uuid:
         uuid = system.fs_uuid(root)
         if uuid and uuid != job.disk_uuid:
-            return (f"Unter {root} ist eine andere Platte eingehängt "
-                    f"(UUID {uuid}, erwartet {job.disk_uuid}). Sicherung abgebrochen.")
+            return (_("Unter {root} ist eine andere Platte eingehängt (UUID {uuid}, erwartet {disk_uuid}). Sicherung abgebrochen.").format(root=root, uuid=uuid, disk_uuid=job.disk_uuid))
     return None
 
 
@@ -556,15 +554,15 @@ def run_job(cfg: Config, job: BackupJob, bp: BackupPaths, system, now=None,
         status["message"] = message
         status["finished"] = datetime.now().isoformat(timespec="seconds")
         save_status(bp, job.name, status)
-        log(("OK: " if ok else "FEHLER: ") + message)
+        log(("OK: " if ok else _("FEHLER: ")) + message)
         return ok, message
 
     if not system.which("restic"):
-        return finish(False, "restic ist nicht installiert (sudo apt install restic).")
+        return finish(False, _("restic ist nicht installiert (sudo apt install restic)."))
     if is_cloud(job) and not system.which("rclone"):
-        return finish(False, "rclone ist nicht installiert (sudo apt install rclone).")
+        return finish(False, _("rclone ist nicht installiert (sudo apt install rclone)."))
     if not os.path.exists(bp.key_file(job.name)):
-        return finish(False, f"Schlüsseldatei fehlt: {bp.key_file(job.name)}")
+        return finish(False, _("Schlüsseldatei fehlt: {key_file}").format(key_file=bp.key_file(job.name)))
     if job.kind == "usb":
         error = check_usb(job, system)
         if error:
@@ -573,32 +571,32 @@ def run_job(cfg: Config, job: BackupJob, bp: BackupPaths, system, now=None,
     sources, warnings = backup_sources(cfg, job)
     sources = [s for s in sources if os.path.exists(s)]
     for w in warnings:
-        log("Warnung: " + w)
+        log(_("Warnung: ") + w)
     if not sources:
-        return finish(False, "Es gibt nichts zu sichern (keine vorhandenen Ordner).")
+        return finish(False, _("Es gibt nichts zu sichern (keine vorhandenen Ordner)."))
 
     env = restic_env(job, bp)
-    log(f"Sichere {len(sources)} Ordner nach {repository(job)} ...")
+    log(_("Sichere {n_sources} Ordner nach {repository} ...").format(n_sources=len(sources), repository=repository(job)))
     proc = system.run(backup_cmd(job, sources), env=env)
     status["summary"] = parse_summary(proc.stdout or "")
     if proc.returncode not in (RC_OK, RC_PARTIAL):
-        return finish(False, "restic backup fehlgeschlagen:\n" + _tail(proc.stderr))
+        return finish(False, _("restic backup fehlgeschlagen:\n") + _tail(proc.stderr))
     notes = list(warnings)
     if proc.returncode == RC_PARTIAL:
-        notes.append("Einige Dateien konnten nicht gelesen werden (siehe Log).")
+        notes.append(_("Einige Dateien konnten nicht gelesen werden (siehe Log)."))
 
     prune = now.weekday() == 6  # sonntags alte Daten wirklich entfernen
     proc = system.run(forget_cmd(job, prune), env=env)
     if proc.returncode != 0:
-        notes.append("Aufräumen alter Stände fehlgeschlagen: " + _tail(proc.stderr, 3))
+        notes.append(_("Aufräumen alter Stände fehlgeschlagen: ") + _tail(proc.stderr, 3))
 
     if now.day == 1:  # monatlich Repository prüfen
         proc = system.run(["restic", "check"], env=env)
         if proc.returncode != 0:
-            return finish(False, "Prüfung des Repositorys (restic check) meldet Fehler:\n"
+            return finish(False, _("Prüfung des Repositorys (restic check) meldet Fehler:\n")
                           + _tail(proc.stderr))
 
-    message = summary_text(status["summary"]) or "Sicherung abgeschlossen."
+    message = summary_text(status["summary"]) or _("Sicherung abgeschlossen.")
     if notes:
         message += "\n" + "\n".join(notes)
     return finish(True, message)

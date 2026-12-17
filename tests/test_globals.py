@@ -1,5 +1,7 @@
 """Tests für die erweiterten globalen Einstellungen, Netz-Hilfen und den Titel."""
 import os
+os.environ["HORTL_LANG"] = "de"  # Tests prüfen die deutschen Originaltexte
+import os
 import tempfile
 import unittest
 

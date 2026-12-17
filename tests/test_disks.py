@@ -1,4 +1,6 @@
 """Tests für Datenträger (Menü 8) und Dienstkonten (Menü 2 -> D)."""
+import os
+os.environ["HORTL_LANG"] = "de"  # Tests prüfen die deutschen Originaltexte
 import json
 import os
 import subprocess

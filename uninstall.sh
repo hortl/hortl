@@ -1,11 +1,19 @@
 #!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Entfernt das Programm hortl. Samba, die erzeugte smb.conf, Benutzer,
 # Gruppen, Shares, Sicherungen und Schlüssel bleiben unverändert.
-# Aufruf: sudo /opt/hortl/uninstall.sh  (oder sudo ./uninstall.sh im Quellordner)
+# Removes the hortl program; Samba, users, shares, backups and keys stay.
+# Aufruf / usage: sudo /opt/hortl/uninstall.sh  (oder sudo ./uninstall.sh im Quellordner)
 set -e
 
+case "${HORTL_LANG:-${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}}" in
+    de*) L=de ;;
+    *) L=en ;;
+esac
+t() { if [ "$L" = de ]; then printf '%s\n' "$1"; else printf '%s\n' "$2"; fi; }
+
 if [ "$(id -u)" -ne 0 ]; then
-    echo "Bitte mit Root-Rechten starten:  sudo $0"
+    t "Bitte mit Root-Rechten starten:  sudo $0" "Please run as root:  sudo $0"
     exit 1
 fi
 
@@ -23,10 +31,15 @@ systemctl daemon-reload || true
 rm -f /usr/local/sbin/hortl
 rm -rf /opt/hortl
 
-echo "hortl wurde entfernt."
-[ "$found_timer" -eq 1 ] && echo "Die automatischen Datensicherungen wurden abgeschaltet."
-echo "Unverändert geblieben sind:"
-echo "  /etc/samba/smb.conf      (läuft weiter wie bisher)"
-echo "  /etc/hortl/              (Konfiguration, rclone-Zugang, Sicherungs-SCHLÜSSEL)"
-echo "  /var/backups/hortl/      (Konfigurations-Sicherungen inkl. smb.conf.original)"
-echo "  gesicherte Daten auf USB-Platte / in der Cloud"
+t "hortl wurde entfernt." "hortl has been removed."
+[ "$found_timer" -eq 1 ] && t "Die automatischen Datensicherungen wurden abgeschaltet." \
+                              "The automatic backups have been switched off."
+t "Unverändert geblieben sind:" "Left unchanged:"
+t "  /etc/samba/smb.conf    (läuft weiter wie bisher)" \
+  "  /etc/samba/smb.conf    (keeps working as before)"
+t "  /etc/hortl/            (Konfiguration, rclone-Zugang, Sicherungs-SCHLÜSSEL)" \
+  "  /etc/hortl/            (configuration, rclone access, backup KEYS)"
+t "  /var/backups/hortl/    (Konfigurations-Sicherungen inkl. smb.conf.original)" \
+  "  /var/backups/hortl/    (configuration backups incl. smb.conf.original)"
+t "  gesicherte Daten auf USB-Platte / in der Cloud" \
+  "  backed-up data on the USB disk / in the cloud"

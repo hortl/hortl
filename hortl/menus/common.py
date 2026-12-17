@@ -1,11 +1,14 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Gemeinsame Hilfen für die Menüs."""
 from __future__ import annotations
+
+from ..i18n import _
 
 import os
 
 from ..model import ALL_USERS, READ, WRITE
 
-LEVEL_LABEL = {None: "–  kein Zugriff", READ: "lesen", WRITE: "lesen + schreiben"}
+LEVEL_LABEL = {None: _("–  kein Zugriff"), READ: _("lesen"), WRITE: _("lesen + schreiben")}
 ALL_TAG = "*"
 
 
@@ -19,19 +22,19 @@ def tag_principal(tag: str) -> str:
 
 def principal_label(principal: str) -> str:
     if principal == ALL_USERS:
-        return "Alle Samba-Benutzer"
+        return _("Alle Samba-Benutzer")
     if principal.startswith("@"):
-        return f"Gruppe {principal[1:]}"
-    return f"Benutzer {principal}"
+        return _("Gruppe {principal}").format(principal=principal[1:])
+    return _("Benutzer {principal}").format(principal=principal)
 
 
 def share_summary(share) -> str:
     if share.guest:
-        kind = "öffentlich, Gäste " + ("schreiben" if share.guest_write else "lesen")
+        kind = _("öffentlich, Gäste ") + (_("schreiben") if share.guest_write else _("lesen"))
     else:
-        kind = "privat"
+        kind = _("privat")
     n = len(share.access)
-    return f"{share.path}  ({kind}, {n} Berechtigte)"
+    return _("{path}  ({kind}, {n} Berechtigte)").format(path=share.path, kind=kind, n=n)
 
 
 def edit_options(app, options: dict, title: str, managed_keys=()) -> dict | None:
@@ -45,10 +48,10 @@ def edit_options(app, options: dict, title: str, managed_keys=()) -> dict | None
     last = None
     while True:
         items = [(k, v) for k, v in opts.items()]
-        items += [(add, "Option hinzufügen"), (save, ">> Speichern")]
-        choice = ui.menu(f"{title}: zusätzliche smb.conf-Zeilen (option = wert).\n"
-                         "Werden beim Speichern mit testparm geprüft.",
-                         items, default=last, cancel="Abbrechen", title=title,
+        items += [(add, _("Option hinzufügen")), (save, _(">> Speichern"))]
+        choice = ui.menu(_("{title}: zusätzliche smb.conf-Zeilen (option = wert).\n"
+                           "Werden beim Speichern mit testparm geprüft.").format(title=title),
+                         items, default=last, cancel=_("Abbrechen"), title=title,
                          help=HELP.OPTIONS)
         if choice is None:
             return None
@@ -56,27 +59,29 @@ def edit_options(app, options: dict, title: str, managed_keys=()) -> dict | None
             return opts
         last = choice
         if choice == add:
-            line = ui.ask_valid("Neue Option im Format  option = wert\n"
-                                "z. B.  disable netbios = yes", validate.option_line)
+            line = ui.ask_valid(_("Neue Option im Format  option = wert\n"
+                                "z. B.  disable netbios = yes"), validate.option_line)
             if line is None:
                 continue
             key, value = validate.parse_option_line(line)
             if key in managed_keys and not ui.yesno(
-                    f"'{key}' wird bereits von hortl gesetzt.\n\n"
-                    "Dein Wert überschreibt diese Einstellung. Trotzdem hinzufügen?",
+                    _("'{key}' wird bereits von hortl gesetzt.\n"
+                      "\n"
+                      "Dein Wert überschreibt diese Einstellung. Trotzdem hinzufügen?").format(key=key),
                     default_no=True):
                 continue
             opts[key] = value
             last = key
         else:
-            action = ui.menu(f"{choice} = {opts[choice]}\nWert ändern oder Option entfernen.",
-                             [("Ändern", "Wert ändern"), ("Löschen", "Option entfernen")],
+            action = ui.menu(_("{choice} = {opts}\n"
+                               "Wert ändern oder Option entfernen.").format(choice=choice, opts=opts[choice]),
+                             [(_("Ändern"), _("Wert ändern")), (_("Löschen"), _("Option entfernen"))],
                              title=title, help=HELP.OPTIONS)
-            if action == "Ändern":
-                value = ui.inputbox(f"Neuer Wert für '{choice}':", opts[choice])
+            if action == _("Ändern"):
+                value = ui.inputbox(_("Neuer Wert für '{choice}':").format(choice=choice), opts[choice])
                 if value is not None and value.isprintable():
                     opts[choice] = value.strip()
-            elif action == "Löschen":
+            elif action == _("Löschen"):
                 del opts[choice]
                 last = None
 

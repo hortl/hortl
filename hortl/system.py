@@ -1,9 +1,12 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Einzige Stelle, an der Systembefehle ausgeführt werden.
 
 Im Probelauf (dry_run) werden ändernde Befehle nur protokolliert;
 lesende Abfragen laufen normal.
 """
 from __future__ import annotations
+
+from .i18n import _
 
 import glob
 import os
@@ -43,7 +46,7 @@ def _shorten_auth(line: str) -> str:
     addr = host.group(1) if host else "?"
     if addr.startswith(("ipv4:", "ipv6:")):
         addr = addr[5:].rsplit(":", 1)[0]
-    return f"{status.group(1).replace('NT_STATUS_', ''):<16} {user.group(1):<16} von {addr}"
+    return _("{replace:<16} {group:<16} von {addr}").format(replace=status.group(1).replace('NT_STATUS_', ''), group=user.group(1), addr=addr)
 
 
 class CommandError(Exception):
@@ -51,7 +54,8 @@ class CommandError(Exception):
         self.cmd = cmd
         self.returncode = returncode
         self.output = (output or "").strip()
-        super().__init__(f"{shlex.join(cmd)} (Rückgabewert {returncode})\n{self.output}")
+        super().__init__(_("{join} (Rückgabewert {returncode})\n"
+                           "{output}").format(join=shlex.join(cmd), returncode=returncode, output=self.output))
 
 
 class System:
@@ -70,7 +74,7 @@ class System:
                 env={**os.environ, **env} if env else None,
             )
         except FileNotFoundError as exc:
-            raise CommandError(cmd, 127, f"Programm nicht gefunden: {cmd[0]}") from exc
+            raise CommandError(cmd, 127, _("Programm nicht gefunden: {cmd}").format(cmd=cmd[0])) from exc
         if check and proc.returncode != 0:
             raise CommandError(cmd, proc.returncode, proc.stderr or proc.stdout)
         return proc
@@ -94,7 +98,7 @@ class System:
         try:
             return subprocess.call(cmd, env={**os.environ, **env} if env else None)
         except FileNotFoundError as exc:
-            raise CommandError(cmd, 127, f"Programm nicht gefunden: {cmd[0]}") from exc
+            raise CommandError(cmd, 127, _("Programm nicht gefunden: {cmd}").format(cmd=cmd[0])) from exc
 
     @staticmethod
     def which(name: str):
@@ -107,7 +111,7 @@ class System:
     # ---- Dateien --------------------------------------------------------
     def write_file(self, path: str, content: str, mode: int = 0o644) -> None:
         if self.dry_run:
-            self.log.append(f"# Datei schreiben: {path} (Modus {mode:o})")
+            self.log.append(_("# Datei schreiben: {path} (Modus {mode:o})").format(path=path, mode=mode))
             return
         directory = os.path.dirname(path) or "."
         os.makedirs(directory, mode=0o700, exist_ok=True)
@@ -120,7 +124,7 @@ class System:
 
     def remove_file(self, path: str) -> None:
         if self.dry_run:
-            self.log.append(f"# Datei löschen: {path}")
+            self.log.append(_("# Datei löschen: {path}").format(path=path))
         elif os.path.exists(path):
             os.remove(path)
 
@@ -170,7 +174,7 @@ class System:
                 "defaults,nofail,x-systemd.device-timeout=10s  0  2\n")
         self._run(["cp", "-a", "/etc/fstab", "/etc/fstab.hortl.bak"])
         if self.dry_run:
-            self.log.append(f"# /etc/fstab ergänzen: {line.strip()}")
+            self.log.append(_("# /etc/fstab ergänzen: {strip}").format(strip=line.strip()))
             return
         with open("/etc/fstab", "a", encoding="utf-8") as fh:
             fh.write(f"# hortl: Sicherungsplatte\n{line}")
@@ -235,7 +239,7 @@ class System:
         elif fstype == "exfat":
             self._run(["mkfs.exfat", "-n", label, device])
         else:
-            raise CommandError(["mkfs", fstype], 1, f"Dateisystem {fstype} nicht unterstützt")
+            raise CommandError(["mkfs", fstype], 1, _("Dateisystem {fstype} nicht unterstützt").format(fstype=fstype))
         self._run(["udevadm", "settle"], check=False)
 
     def fstype_of(self, path: str) -> str:

@@ -1,5 +1,8 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Menü 7 Backup -> Datensicherung (restic auf USB-Platte bzw. über rclone in die Cloud)."""
 from __future__ import annotations
+
+from ..i18n import _
 
 import os
 import posixpath
@@ -12,10 +15,10 @@ from ..system import CommandError
 from ..validate import NAME_RE
 
 NEW = "+"
-TOOLS = "Programme"
+TOOLS = _("Programme")
 FSTAB_TYPES = ("ext4", "ext3", "ext2", "btrfs", "xfs", "exfat", "vfat", "ntfs3")
 
-REMOTES = "Verbindungen"
+REMOTES = _("Verbindungen")
 OTHER = "andere"
 
 # Auswahl beim Einrichten einer neuen Cloud-Verbindung
@@ -25,11 +28,11 @@ PROVIDER_MENU = [
     ("dropbox", "Dropbox"),
     ("pcloud", "pCloud"),
     ("webdav", "Nextcloud / ownCloud / WebDAV"),
-    ("sftp", "SFTP-Server (NAS, Hetzner Storage Box, eigener Server)"),
-    (OTHER, "Alle weiteren Dienste (S3, Backblaze B2, MEGA, Box, ...)"),
+    ("sftp", _("SFTP-Server (NAS, Hetzner Storage Box, eigener Server)")),
+    (OTHER, _("Alle weiteren Dienste (S3, Backblaze B2, MEGA, Box, ...)")),
 ]
 
-AUTHORIZE_HELP = """\
+AUTHORIZE_HELP = _("""\
 {name}-Verbindung einrichten (einmalig)
 
 Der Pi hat keinen Browser, deshalb erfolgt die Anmeldung an deinem PC:
@@ -43,9 +46,9 @@ Der Pi hat keinen Browser, deshalb erfolgt die Anmeldung an deinem PC:
     Diesen Block kopieren.
 
 Danach fügst du ihn hier im Terminal ein (im SSH-Fenster meist mit
-Rechtsklick oder Strg+Umschalt+V)."""
+Rechtsklick oder Strg+Umschalt+V).""")
 
-PC_HELP = """\
+PC_HELP = _("""\
 Verbindung am PC einrichten und übernehmen
 
 rclone kennt über 70 Dienste. Am PC mit Browser geht die Anmeldung
@@ -62,9 +65,9 @@ am einfachsten:
        .\\rclone.exe config show <name>
  4. Die Ausgabe ab der Zeile [<name>] kopieren.
 
-Danach fügst du sie hier im Terminal ein."""
+Danach fügst du sie hier im Terminal ein.""")
 
-WIZARD_HELP = """\
+WIZARD_HELP = _("""\
 Der Einrichtungs-Assistent von rclone startet jetzt im Terminal.
 
   n            neue Verbindung anlegen
@@ -76,7 +79,7 @@ Der Einrichtungs-Assistent von rclone startet jetzt im Terminal.
                den du am PC ausführst; das Ergebnis hier einfügen.
   q            Assistent beenden, zurück zu hortl
 
-Die Verbindung wird in der rclone.conf von hortl gespeichert."""
+Die Verbindung wird in der rclone.conf von hortl gespeichert.""")
 
 
 def _fmt_time(iso: str | None) -> str:
@@ -89,19 +92,19 @@ def _fmt_time(iso: str | None) -> str:
 def _last(app, job: BackupJob) -> str:
     st = bk.load_status(app.bpaths, job.name)
     if not st:
-        return "noch nie gelaufen"
-    return ("OK " if st.get("ok") else "FEHLER ") + _fmt_time(st.get("finished") or st.get("started"))
+        return _("noch nie gelaufen")
+    return ("OK " if st.get("ok") else _("FEHLER ")) + _fmt_time(st.get("finished") or st.get("started"))
 
 
 def _schedule(job: BackupJob) -> str:
-    return f"täglich {job.time}" if job.enabled else "pausiert"
+    return _("täglich {time}").format(time=job.time) if job.enabled else "pausiert"
 
 
 def _shares_label(app, job: BackupJob) -> str:
     if job.shares:
         return ", ".join(job.shares)
-    names = ", ".join(s.name for s in app.cfg.shares) or "noch keine"
-    return f"alle ({names})"
+    names = ", ".join(s.name for s in app.cfg.shares) or _("noch keine")
+    return _("alle ({names})").format(names=names)
 
 
 # ---------------------------------------------------------------------------
@@ -110,12 +113,12 @@ def menu(app) -> None:
     while True:
         items = [(j.name, f"{bk.job_label(j, app.bpaths):<14} {_schedule(j):<15} {_last(app, j)}")
                  for j in app.cfg.backup_jobs]
-        items += [(NEW, "Neue Sicherung einrichten"),
-                  (REMOTES, "Cloud-Verbindungen anzeigen / entfernen"),
-                  (TOOLS, "restic / rclone prüfen und installieren")]
-        choice = app.ui.menu("Automatische, verschlüsselte Sicherung der Shares (restic).\n"
-                             "Sicherung wählen = bedienen, '+' = neue einrichten.",
-                             items, default=last, title="Datensicherung", help=HELP.DATABACKUP)
+        items += [(NEW, _("Neue Sicherung einrichten")),
+                  (REMOTES, _("Cloud-Verbindungen anzeigen / entfernen")),
+                  (TOOLS, _("restic / rclone prüfen und installieren"))]
+        choice = app.ui.menu(_("Automatische, verschlüsselte Sicherung der Shares (restic).\n"
+                             "Sicherung wählen = bedienen, '+' = neue einrichten."),
+                             items, default=last, title=_("Datensicherung"), help=HELP.DATABACKUP)
         if choice is None:
             return
         last = choice
@@ -137,32 +140,32 @@ def ensure_tools(app, kind: str) -> bool:
     missing = [t for t in needed if not app.system.which(t)]
     if not missing:
         return True
-    if not app.ui.yesno("Für diese Sicherung werden benötigt: " + ", ".join(missing)
-                        + "\n\nJetzt installieren (apt)?"):
+    if not app.ui.yesno(_("Für diese Sicherung werden benötigt: ") + ", ".join(missing)
+                        + _("\n\nJetzt installieren (apt)?")):
         return False
-    app.ui.infobox("Installiere " + ", ".join(missing) + " … bitte warten")
+    app.ui.infobox(_("Installiere ") + ", ".join(missing) + _(" … bitte warten"))
     return app.run_cmd(app.system.apt_install, *missing)
 
 
 def _version(app, tool: str) -> str:
     if not app.system.which(tool):
-        return "nicht installiert"
+        return _("nicht installiert")
     proc = app.system.run([tool, "version"], mutating=False)
     first = (proc.stdout or "").strip().splitlines()
     return first[0] if first else "installiert"
 
 
 def tools_menu(app) -> None:
-    text = (f"restic: {_version(app, 'restic')}\n"
-            f"rclone: {_version(app, 'rclone')}\n\n"
-            "restic sichert und verschlüsselt, rclone stellt die Verbindung zum "
-            "Cloud-Dienst her (Google Drive, OneDrive, Dropbox, pCloud, Nextcloud, ...).")
+    text = (_("restic: {version}\n"
+              "rclone: {version2}\n"
+              "\n"
+              "restic sichert und verschlüsselt, rclone stellt die Verbindung zum Cloud-Dienst her (Google Drive, OneDrive, Dropbox, pCloud, Nextcloud, ...).").format(version=_version(app, 'restic'), version2=_version(app, 'rclone')))
     missing = [t for t in ("restic", "rclone") if not app.system.which(t)]
     if not missing:
-        app.ui.msgbox(text, title="Programme")
+        app.ui.msgbox(text, title=_("Programme"))
         return
-    if app.ui.yesno(text + "\n\nFehlende Programme jetzt installieren?", title="Programme"):
-        app.ui.infobox("Installiere " + ", ".join(missing) + " … bitte warten")
+    if app.ui.yesno(text + _("\n\nFehlende Programme jetzt installieren?"), title=_("Programme")):
+        app.ui.infobox(_("Installiere ") + ", ".join(missing) + _(" … bitte warten"))
         app.run_cmd(app.system.apt_install, *missing)
 
 
@@ -171,24 +174,24 @@ def tools_menu(app) -> None:
 # ---------------------------------------------------------------------------
 def _validate_job_name(app, name: str) -> str | None:
     if not NAME_RE.match(name or ""):
-        return "Erlaubt: Kleinbuchstaben, Ziffern, '_' und '-', beginnend mit einem Buchstaben."
+        return _("Erlaubt: Kleinbuchstaben, Ziffern, '_' und '-', beginnend mit einem Buchstaben.")
     if app.cfg.find_job(name):
-        return f"Eine Sicherung '{name}' existiert bereits."
+        return _("Eine Sicherung '{name}' existiert bereits.").format(name=name)
     return None
 
 
 def create(app) -> None:
     ui = app.ui
-    kind = ui.radiolist("Wohin soll gesichert werden?",
-                        [("usb", "USB-Platte am Pi", True),
-                         ("cloud", "Cloud-Speicher (Google Drive, OneDrive, Dropbox, "
-                                   "pCloud, Nextcloud, ...)", False)],
-                        title="Neue Sicherung")
+    kind = ui.radiolist(_("Wohin soll gesichert werden?"),
+                        [("usb", _("USB-Platte am Pi"), True),
+                         ("cloud", _("Cloud-Speicher (Google Drive, OneDrive, Dropbox, "
+                                   "pCloud, Nextcloud, ...)"), False)],
+                        title=_("Neue Sicherung"))
     if kind is None or not ensure_tools(app, kind):
         return
-    name = ui.ask_valid("Name der Sicherung (z. B. usb oder cloud):",
+    name = ui.ask_valid(_("Name der Sicherung (z. B. usb oder cloud):"),
                         lambda n: _validate_job_name(app, n),
-                        "" if app.cfg.find_job(kind) else kind, title="Neue Sicherung")
+                        "" if app.cfg.find_job(kind) else kind, title=_("Neue Sicherung"))
     if name is None:
         return
     job = BackupJob(name=name, kind=kind, location="",
@@ -208,9 +211,9 @@ def create(app) -> None:
         app.reload()
         return
     show_key(app, job, first=True)
-    if ui.yesno(f"Sicherung '{job.name}' ist eingerichtet (täglich {job.time}).\n\n"
-                "Erste Sicherung jetzt starten? Sie läuft im Hintergrund; "
-                "die erste kann je nach Datenmenge Stunden dauern."):
+    if ui.yesno(_("Sicherung '{name}' ist eingerichtet (täglich {time}).\n"
+                  "\n"
+                  "Erste Sicherung jetzt starten? Sie läuft im Hintergrund; die erste kann je nach Datenmenge Stunden dauern.").format(name=job.name, time=job.time)):
         run_now(app, job)
 
 
@@ -218,18 +221,17 @@ def setup_usb(app, job: BackupJob) -> bool:
     ui = app.ui
     mounts = app.system.mounts()
     if not mounts:
-        ui.msgbox("Es ist keine USB-Platte eingehängt.\n\n"
+        ui.msgbox(_("Es ist keine USB-Platte eingehängt.\n\n"
                   "Platte anschließen und einhängen, z. B.:\n"
                   "   sudo mkdir -p /mnt/backup\n"
                   "   sudo mount /dev/sda1 /mnt/backup\n\n"
-                  "Danach die Sicherung erneut einrichten.", title="USB-Platte")
+                  "Danach die Sicherung erneut einrichten."), title=_("USB-Platte"))
         return False
-    items = [(m["target"], f"{m['source']}  {m['fstype']}  frei "
-                          f"{bk.human_bytes(app.system.free_space(m['target']))}")
+    items = [(m["target"], _("{m}  {m2}  frei {human_bytes}").format(m=m['source'], m2=m['fstype'], human_bytes=bk.human_bytes(app.system.free_space(m['target']))))
              for m in mounts]
-    target = ui.menu("Auf welche Platte soll gesichert werden?\n"
-                     "(Die Sicherung landet im Ordner hortl-backup.)", items,
-                     title="USB-Platte", help=HELP.USB_SELECT)
+    target = ui.menu(_("Auf welche Platte soll gesichert werden?\n"
+                     "(Die Sicherung landet im Ordner hortl-backup.)"), items,
+                     title=_("USB-Platte"), help=HELP.USB_SELECT)
     if target is None:
         return False
     mount = next(m for m in mounts if m["target"] == target)
@@ -237,15 +239,13 @@ def setup_usb(app, job: BackupJob) -> bool:
     job.disk_uuid = mount["uuid"]
     if not app.system.in_fstab(target, mount["uuid"]):
         if mount["uuid"] and mount["fstype"] in FSTAB_TYPES:
-            if ui.yesno(f"{target} wird nach einem Neustart nicht automatisch eingehängt.\n\n"
-                        "Eintrag in /etc/fstab anlegen? Mit der Option 'nofail' startet der Pi "
-                        "auch dann normal, wenn die Platte einmal fehlt.\n"
-                        "(Sicherung der alten Datei: /etc/fstab.hortl.bak)"):
+            if ui.yesno(_("{target} wird nach einem Neustart nicht automatisch eingehängt.\n"
+                          "\n"
+                          "Eintrag in /etc/fstab anlegen? Mit der Option 'nofail' startet der Pi auch dann normal, wenn die Platte einmal fehlt.\n"
+                          "(Sicherung der alten Datei: /etc/fstab.hortl.bak)").format(target=target)):
                 app.run_cmd(app.system.add_fstab, target, mount["uuid"], mount["fstype"])
         else:
-            ui.msgbox(f"Hinweis: {target} steht nicht in /etc/fstab und wird nach einem Neustart "
-                      "eventuell nicht eingehängt. Die Sicherung bricht dann mit einer Meldung ab "
-                      "(sie schreibt nie auf die SD-Karte).")
+            ui.msgbox(_("Hinweis: {target} steht nicht in /etc/fstab und wird nach einem Neustart eventuell nicht eingehängt. Die Sicherung bricht dann mit einer Meldung ab (sie schreibt nie auf die SD-Karte).").format(target=target))
     return True
 
 
@@ -260,17 +260,18 @@ def _ask_remote_name(app, suggestion: str) -> str | None:
     existing = dict(bk.remotes(app.bpaths))
     name = suggestion if suggestion not in existing else ""
     return app.ui.ask_valid(
-        "Name für diese Verbindung (Kleinbuchstaben, z. B. gdrive):",
+        _("Name für diese Verbindung (Kleinbuchstaben, z. B. gdrive):"),
         lambda n: None if NAME_RE.match(n or "") and n not in existing
-        else "Ungültiger oder bereits vergebener Name.",
-        name, title="Neue Verbindung")
+        else _("Ungültiger oder bereits vergebener Name."),
+        name, title=_("Neue Verbindung"))
 
 
 def _save_remote(app, name: str, options: dict) -> str | None:
     try:
         bk.add_remote(app.bpaths, app.system, name, options)
     except (OSError, ValueError) as exc:
-        app.ui.msgbox(f"Die Verbindung konnte nicht gespeichert werden:\n{exc}")
+        app.ui.msgbox(_("Die Verbindung konnte nicht gespeichert werden:\n"
+                        "{exc}").format(exc=exc))
         return None
     return name
 
@@ -284,19 +285,20 @@ def add_token_remote(app, rclone_type: str) -> str | None:
     if name is None:
         return None
     while True:
-        text = ui.paste(f"Ausgabe von  rclone authorize \"{rclone_type}\"  einfügen "
-                        "(der Block zwischen ---> und <---End paste):", title=label)
+        text = ui.paste(_("Ausgabe von  rclone authorize \"{rclone_type}\"  einfügen (der Block zwischen ---> und <---End paste):").format(rclone_type=rclone_type), title=label)
         if text is None:
             return None
         try:
             token, hostname = bk.parse_token(text)
             break
         except ValueError as exc:
-            ui.msgbox(f"{exc}\n\nBitte den kompletten Block zwischen ---> und <--- einfügen.")
+            ui.msgbox(_("{exc}\n"
+                        "\n"
+                        "Bitte den kompletten Block zwischen ---> und <--- einfügen.").format(exc=exc))
     if rclone_type == "pcloud" and not hostname:
-        region = ui.radiolist("In welcher Region liegt dein pCloud-Konto?\n"
-                              "(Bei der Registrierung gewählt; steht in den pCloud-Einstellungen.)",
-                              [("eu", "Europa (Luxemburg)", True), ("us", "USA", False)],
+        region = ui.radiolist(_("In welcher Region liegt dein pCloud-Konto?\n"
+                              "(Bei der Registrierung gewählt; steht in den pCloud-Einstellungen.)"),
+                              [("eu", _("Europa (Luxemburg)"), True), ("us", "USA", False)],
                               title="pCloud")
         if region is None:
             return None
@@ -312,32 +314,33 @@ def _ask_secret(app, text: str, title: str) -> str | None:
     try:
         return bk.obscure(app.system, password)
     except (RuntimeError, CommandError) as exc:
-        app.ui.msgbox(f"Passwort konnte nicht gespeichert werden:\n{exc}", title="Fehler")
+        app.ui.msgbox(_("Passwort konnte nicht gespeichert werden:\n"
+                        "{exc}").format(exc=exc), title=_("Fehler"))
         return None
 
 
 def add_webdav_remote(app) -> str | None:
     ui = app.ui
     title = "Nextcloud / WebDAV"
-    vendor = ui.radiolist("Welcher Server?",
+    vendor = ui.radiolist(_("Welcher Server?"),
                           [("nextcloud", "Nextcloud", True), ("owncloud", "ownCloud", False),
-                           ("other", "anderer WebDAV-Server", False)], title=title)
+                           ("other", _("anderer WebDAV-Server"), False)], title=title)
     if vendor is None:
         return None
-    hint = ("Nextcloud: https://cloud.example.de/remote.php/dav/files/<benutzer>/\n"
-            "(steht in Nextcloud unter Dateien -> Einstellungen -> WebDAV)"
-            if vendor == "nextcloud" else "z. B. https://server.example.de/webdav/")
-    url = ui.ask_valid(f"WebDAV-Adresse:\n{hint}",
+    hint = (_("Nextcloud: https://cloud.example.de/remote.php/dav/files/<benutzer>/\n"
+            "(steht in Nextcloud unter Dateien -> Einstellungen -> WebDAV)")
+            if vendor == "nextcloud" else _("z. B. https://server.example.de/webdav/"))
+    url = ui.ask_valid(_("WebDAV-Adresse:") + "\n" + hint,
                        lambda u: None if u.startswith(("https://", "http://")) and " " not in u
-                       else "Bitte eine Adresse mit https:// angeben.", "", title=title)
+                       else _("Bitte eine Adresse mit https:// angeben."), "", title=title)
     if url is None:
         return None
-    user = ui.ask_valid("Benutzername:", lambda u: None if u.strip() else "Bitte angeben.",
+    user = ui.ask_valid(_("Benutzername:"), lambda u: None if u.strip() else _("Bitte angeben."),
                         "", title=title)
     if user is None:
         return None
-    secret = _ask_secret(app, "Passwort (bei Nextcloud am besten ein App-Passwort:\n"
-                         "Einstellungen -> Sicherheit -> Neues App-Passwort):", title)
+    secret = _ask_secret(app, _("Passwort (bei Nextcloud am besten ein App-Passwort:\n"
+                         "Einstellungen -> Sicherheit -> Neues App-Passwort):"), title)
     if secret is None:
         return None
     name = _ask_remote_name(app, vendor if vendor != "other" else "webdav")
@@ -350,21 +353,21 @@ def add_webdav_remote(app) -> str | None:
 def add_sftp_remote(app) -> str | None:
     ui = app.ui
     title = "SFTP-Server"
-    host = ui.ask_valid("Adresse des Servers (z. B. u12345.your-storagebox.de oder 192.168.1.20):",
+    host = ui.ask_valid(_("Adresse des Servers (z. B. u12345.your-storagebox.de oder 192.168.1.20):"),
                         lambda h: None if h.strip() and " " not in h.strip()
-                        else "Bitte eine Adresse angeben.", "", title=title)
+                        else _("Bitte eine Adresse angeben."), "", title=title)
     if host is None:
         return None
-    port = ui.ask_valid("Port (Standard 22, Hetzner Storage Box: 23):",
+    port = ui.ask_valid(_("Port (Standard 22, Hetzner Storage Box: 23):"),
                         lambda p: None if p.isdigit() and 0 < int(p) < 65536
-                        else "Bitte eine Zahl zwischen 1 und 65535.", "22", title=title)
+                        else _("Bitte eine Zahl zwischen 1 und 65535."), "22", title=title)
     if port is None:
         return None
-    user = ui.ask_valid("Benutzername:", lambda u: None if u.strip() else "Bitte angeben.",
+    user = ui.ask_valid(_("Benutzername:"), lambda u: None if u.strip() else _("Bitte angeben."),
                         "", title=title)
     if user is None:
         return None
-    secret = _ask_secret(app, "Passwort:", title)
+    secret = _ask_secret(app, _("Passwort:"), title)
     if secret is None:
         return None
     name = _ask_remote_name(app, "sftp")
@@ -377,10 +380,10 @@ def add_sftp_remote(app) -> str | None:
 def add_pasted_remote(app) -> str | None:
     """Beliebiger Dienst: am PC mit `rclone config` eingerichtet, Abschnitt einfügen."""
     ui = app.ui
-    ui.msgbox(PC_HELP, title="Verbindung vom PC")
+    ui.msgbox(PC_HELP, title=_("Verbindung vom PC"))
     while True:
-        text = ui.paste("Ausgabe von  rclone config show <name>  einfügen "
-                        "(beginnt mit [name]):", title="Verbindung vom PC")
+        text = ui.paste(_("Ausgabe von  rclone config show <name>  einfügen "
+                        "(beginnt mit [name]):"), title=_("Verbindung vom PC"))
         if text is None:
             return None
         try:
@@ -398,32 +401,32 @@ def add_pasted_remote(app) -> str | None:
 
 def add_wizard_remote(app) -> str | None:
     """Beliebiger Dienst: Assistent von rclone direkt im Terminal."""
-    app.ui.msgbox(WIZARD_HELP, title="rclone-Assistent")
+    app.ui.msgbox(WIZARD_HELP, title=_("rclone-Assistent"))
     before = dict(bk.remotes(app.bpaths))
     try:
         app.system.run_interactive(["rclone", "config", "--config", app.bpaths.rclone_conf])
     except CommandError as exc:
-        app.ui.msgbox(str(exc), title="Fehler")
+        app.ui.msgbox(str(exc), title=_("Fehler"))
         return None
     if not app.system.dry_run and os.path.exists(app.bpaths.rclone_conf):
         os.chmod(app.bpaths.rclone_conf, 0o600)
     new = [name for name, _kind in bk.remotes(app.bpaths) if name not in before]
     if not new:
-        app.ui.msgbox("Es wurde keine neue Verbindung angelegt.")
+        app.ui.msgbox(_("Es wurde keine neue Verbindung angelegt."))
         return None
     if len(new) == 1:
         return new[0]
-    return app.ui.menu("Welche der neuen Verbindungen verwenden?",
+    return app.ui.menu(_("Welche der neuen Verbindungen verwenden?"),
                        [(n, bk.provider_name(dict(bk.remotes(app.bpaths))[n])) for n in new],
-                       title="rclone-Assistent", help=HELP.CLOUD_SELECT)
+                       title=_("rclone-Assistent"), help=HELP.CLOUD_SELECT)
 
 
 def add_other_remote(app, hint: str = "") -> str | None:
     ui = app.ui
-    head = (f"{hint}\n\n" if hint else "") + "Wie möchtest du die Verbindung einrichten?"
-    how = ui.menu(head, [("PC", "Am PC einrichten und hier einfügen (empfohlen)"),
-                         ("Assistent", "Assistent von rclone hier im Terminal")],
-                  title="Neue Verbindung", help=HELP.CLOUD_SELECT)
+    head = (f"{hint}\n\n" if hint else "") + _("Wie möchtest du die Verbindung einrichten?")
+    how = ui.menu(head, [("PC", _("Am PC einrichten und hier einfügen (empfohlen)")),
+                         (_("Assistent"), _("Assistent von rclone hier im Terminal"))],
+                  title=_("Neue Verbindung"), help=HELP.CLOUD_SELECT)
     if how is None:
         return None
     return add_pasted_remote(app) if how == "PC" else add_wizard_remote(app)
@@ -431,10 +434,10 @@ def add_other_remote(app, hint: str = "") -> str | None:
 
 def add_remote(app) -> str | None:
     """Neue Cloud-Verbindung einrichten. Liefert ihren Namen oder None."""
-    provider = app.ui.menu("Welchen Dienst möchtest du verwenden?\n"
+    provider = app.ui.menu(_("Welchen Dienst möchtest du verwenden?\n"
                            "Die Daten werden schon auf dem Pi verschlüsselt - der Dienst "
-                           "sieht nur unlesbare Dateien.", PROVIDER_MENU,
-                           title="Neue Verbindung", help=HELP.CLOUD_SELECT)
+                           "sieht nur unlesbare Dateien."), PROVIDER_MENU,
+                           title=_("Neue Verbindung"), help=HELP.CLOUD_SELECT)
     if provider is None:
         return None
     if provider in bk.TOKEN_PROVIDERS:
@@ -444,8 +447,8 @@ def add_remote(app) -> str | None:
     if provider == "sftp":
         return add_sftp_remote(app)
     if provider == "onedrive":
-        return add_other_remote(app, "OneDrive braucht bei der Einrichtung eine Auswahl des "
-                                     "Laufwerks, die rclone selbst abfragt.")
+        return add_other_remote(app, _("OneDrive braucht bei der Einrichtung eine Auswahl des "
+                                     "Laufwerks, die rclone selbst abfragt."))
     return add_other_remote(app)
 
 
@@ -454,9 +457,9 @@ def setup_cloud(app, job: BackupJob) -> bool:
     items = _remote_items(app)
     choice = NEW
     if items:
-        choice = ui.menu("Welche Cloud-Verbindung verwenden?\n"
-                         "Eine Verbindung kann von mehreren Sicherungen genutzt werden.",
-                         items + [(NEW, "Neue Verbindung einrichten")], title="Cloud",
+        choice = ui.menu(_("Welche Cloud-Verbindung verwenden?\n"
+                         "Eine Verbindung kann von mehreren Sicherungen genutzt werden."),
+                         items + [(NEW, _("Neue Verbindung einrichten"))], title="Cloud",
                          help=HELP.CLOUD_SELECT)
         if choice is None:
             return False
@@ -466,18 +469,20 @@ def setup_cloud(app, job: BackupJob) -> bool:
     job.remote = remote
     label = bk.provider_name(dict(bk.remotes(app.bpaths)).get(remote, ""))
     if not app.system.dry_run:
-        ui.infobox(f"Teste die Verbindung zu {label} …")
+        ui.infobox(_("Teste die Verbindung zu {label} …").format(label=label))
         ok, err = bk.check_remote(app.bpaths, app.system, remote)
         if not ok:
-            ui.msgbox(f"Die Verbindung zu {label} funktioniert nicht:\n\n{err}\n\n"
-                      "Zugangsdaten prüfen; ggf. unter 'Verbindungen' entfernen und neu "
-                      "einrichten.", title=label)
+            ui.msgbox(_("Die Verbindung zu {label} funktioniert nicht:\n"
+                        "\n"
+                        "{err}\n"
+                        "\n"
+                        "Zugangsdaten prüfen; ggf. unter 'Verbindungen' entfernen und neu einrichten.").format(label=label, err=err), title=label)
             return False
     location = ui.ask_valid(
-        f"Ordner bei {label} für diese Sicherung:\n"
-        "(Der Inhalt ist verschlüsselt; dort siehst du nur unlesbare Dateien.)",
+        _("Ordner bei {label} für diese Sicherung:\n"
+          "(Der Inhalt ist verschlüsselt; dort siehst du nur unlesbare Dateien.)").format(label=label),
         lambda p: None if p.strip().strip("/") and p.isprintable()
-        else "Bitte einen Ordnernamen angeben.",
+        else _("Bitte einen Ordnernamen angeben."),
         f"Backups/{app.system.hostname()}-hortl", title=label)
     if location is None:
         return False
@@ -491,12 +496,12 @@ def remotes_menu(app) -> None:
         items = []
         for name, label in _remote_items(app):
             used = [j.name for j in app.cfg.backup_jobs if bk.is_cloud(j) and j.remote == name]
-            items.append((name, f"{label:<18} " + (f"genutzt von: {', '.join(used)}"
-                                                   if used else "nicht genutzt")))
-        items.append((NEW, "Neue Verbindung einrichten"))
-        choice = ui.menu("Cloud-Verbindungen (gespeichert in "
-                         f"{app.bpaths.rclone_conf}).\nVerbindung wählen = testen oder entfernen.",
-                         items, title="Verbindungen", help=HELP.CLOUD_SELECT)
+            items.append((name, f"{label:<18} " + (_("genutzt von: {join}").format(join=', '.join(used))
+                                                   if used else _("nicht genutzt"))))
+        items.append((NEW, _("Neue Verbindung einrichten")))
+        choice = ui.menu(_("Cloud-Verbindungen (gespeichert in {rclone_conf}).\n"
+                           "Verbindung wählen = testen oder entfernen.").format(rclone_conf=app.bpaths.rclone_conf),
+                         items, title=_("Verbindungen"), help=HELP.CLOUD_SELECT)
         if choice is None:
             return
         if choice == NEW:
@@ -504,65 +509,67 @@ def remotes_menu(app) -> None:
                 continue
             remote = add_remote(app)
             if remote:
-                ui.msgbox(f"Verbindung '{remote}' gespeichert. Du kannst sie jetzt bei "
-                          "einer neuen Sicherung auswählen.")
+                ui.msgbox(_("Verbindung '{remote}' gespeichert. Du kannst sie jetzt bei einer neuen Sicherung auswählen.").format(remote=remote))
             continue
         used = [j.name for j in app.cfg.backup_jobs if bk.is_cloud(j) and j.remote == choice]
-        action = ui.menu(f"Verbindung '{choice}'", [("Testen", "Verbindung prüfen"),
-                                                     ("Entfernen", "Zugangsdaten löschen")],
-                         title="Verbindungen", help=HELP.CLOUD_SELECT)
-        if action == "Testen":
-            ui.infobox("Teste die Verbindung …")
+        action = ui.menu(_("Verbindung '{choice}'").format(choice=choice), [(_("Testen"), _("Verbindung prüfen")),
+                                                     (_("Entfernen"), _("Zugangsdaten löschen"))],
+                         title=_("Verbindungen"), help=HELP.CLOUD_SELECT)
+        if action == _("Testen"):
+            ui.infobox(_("Teste die Verbindung …"))
             ok, err = bk.check_remote(app.bpaths, app.system, choice)
-            ui.msgbox("Die Verbindung funktioniert." if ok
-                      else f"Die Verbindung funktioniert nicht:\n\n{err}")
-        elif action == "Entfernen":
+            ui.msgbox(_("Die Verbindung funktioniert.") if ok
+                      else _("Die Verbindung funktioniert nicht:\n"
+                             "\n"
+                             "{err}").format(err=err))
+        elif action == _("Entfernen"):
             if used:
-                ui.msgbox(f"'{choice}' wird noch von diesen Sicherungen genutzt: "
-                          f"{', '.join(used)}.\nZuerst die Sicherungen löschen.")
-            elif ui.yesno(f"Zugangsdaten für '{choice}' entfernen?\n\n"
-                          "Die gesicherten Daten beim Dienst bleiben erhalten.", default_no=True):
+                ui.msgbox(_("'{choice}' wird noch von diesen Sicherungen genutzt: {join}.\n"
+                            "Zuerst die Sicherungen löschen.").format(choice=choice, join=', '.join(used)))
+            elif ui.yesno(_("Zugangsdaten für '{choice}' entfernen?\n"
+                            "\n"
+                            "Die gesicherten Daten beim Dienst bleiben erhalten.").format(choice=choice), default_no=True):
                 bk.remove_remote(app.bpaths, app.system, choice)
 
 
 def choose_shares(app, job: BackupJob) -> bool:
     ui = app.ui
     if app.cfg.shares:
-        mode = ui.radiolist("Welche Shares sollen gesichert werden?",
-                            [("alle", "Alle Shares (auch später angelegte)", not job.shares),
-                             ("auswahl", "Nur ausgewählte Shares", bool(job.shares))],
-                            title="Umfang")
+        mode = ui.radiolist(_("Welche Shares sollen gesichert werden?"),
+                            [(_("alle"), _("Alle Shares (auch später angelegte)"), not job.shares),
+                             ("auswahl", _("Nur ausgewählte Shares"), bool(job.shares))],
+                            title=_("Umfang"))
         if mode is None:
             return False
-        if mode == "alle":
+        if mode == _("alle"):
             job.shares = []
         else:
             while True:
-                chosen = ui.checklist("Shares auswählen (Leertaste = an/aus):",
+                chosen = ui.checklist(_("Shares auswählen (Leertaste = an/aus):"),
                                       [(s.name, s.path, s.name in job.shares)
-                                       for s in app.cfg.shares], title="Umfang")
+                                       for s in app.cfg.shares], title=_("Umfang"))
                 if chosen is None:
                     return False
                 if chosen:
                     job.shares = chosen
                     break
-                ui.msgbox("Bitte mindestens einen Share auswählen.")
+                ui.msgbox(_("Bitte mindestens einen Share auswählen."))
     else:
         job.shares = []
-        ui.msgbox("Es gibt noch keine Shares. Die Sicherung umfasst automatisch alle Shares, "
-                  "sobald du welche anlegst.")
+        ui.msgbox(_("Es gibt noch keine Shares. Die Sicherung umfasst automatisch alle Shares, "
+                  "sobald du welche anlegst."))
     job.include_config = ui.yesno(
-        "Zusätzlich die Konfiguration sichern?\n\n"
+        _("Zusätzlich die Konfiguration sichern?\n\n"
         "hortl, Samba und die Samba-Benutzerdatenbank. Damit lässt sich ein "
-        "ausgefallener Pi komplett wiederherstellen. (Empfohlen)", title="Umfang")
+        "ausgefallener Pi komplett wiederherstellen. (Empfohlen)"), title=_("Umfang"))
     return True
 
 
 def ask_time(app, current: str) -> str | None:
-    return app.ui.ask_valid("Tägliche Startzeit (HH:MM, z. B. 03:00):\n"
-                            "Ist der Pi zu dieser Zeit aus, wird die Sicherung nachgeholt.",
-                            lambda t: None if bk.TIME_RE.match(t) else "Format: HH:MM, z. B. 03:00",
-                            current, title="Zeitplan")
+    return app.ui.ask_valid(_("Tägliche Startzeit (HH:MM, z. B. 03:00):\n"
+                            "Ist der Pi zu dieser Zeit aus, wird die Sicherung nachgeholt."),
+                            lambda t: None if bk.TIME_RE.match(t) else _("Format: HH:MM, z. B. 03:00"),
+                            current, title=_("Zeitplan"))
 
 
 def init_repo(app, job: BackupJob) -> bool:
@@ -570,47 +577,54 @@ def init_repo(app, job: BackupJob) -> bool:
     for _attempt in range(3):
         try:
             bk.ensure_key(job, app.bpaths, app.system)
-            ui.infobox("Richte die verschlüsselte Sicherung ein … bitte warten")
+            ui.infobox(_("Richte die verschlüsselte Sicherung ein … bitte warten"))
             state, message = bk.init_repository(job, app.bpaths, app.system)
         except (CommandError, OSError) as exc:
-            ui.msgbox(f"Einrichten fehlgeschlagen:\n\n{exc}", title="Fehler")
+            ui.msgbox(_("Einrichten fehlgeschlagen:\n"
+                        "\n"
+                        "{exc}").format(exc=exc), title=_("Fehler"))
             return False
         if state == "created":
             return True
         if state == "exists":
-            ui.msgbox("An diesem Ort gibt es bereits eine Sicherung mit passendem Schlüssel.\n"
-                      "Sie wird weiterverwendet.")
+            ui.msgbox(_("An diesem Ort gibt es bereits eine Sicherung mit passendem Schlüssel.\n"
+                      "Sie wird weiterverwendet."))
             return True
         if state == "error":
-            ui.msgbox(f"Einrichten fehlgeschlagen:\n\n{message}", title="Fehler")
+            ui.msgbox(_("Einrichten fehlgeschlagen:\n"
+                        "\n"
+                        "{message}").format(message=message), title=_("Fehler"))
             return False
         # wrong_key: Repository existiert mit anderem Schlüssel
-        key = ui.passwordbox("An diesem Ort liegt bereits eine Sicherung mit einem anderen "
+        key = ui.passwordbox(_("An diesem Ort liegt bereits eine Sicherung mit einem anderen "
                              "Schlüssel.\n\nSchlüssel der vorhandenen Sicherung eingeben "
-                             "(Abbrechen = anderen Ort wählen):")
+                             "(Abbrechen = anderen Ort wählen):"))
         if not key:
             return False
         bk.set_key(job, app.bpaths, app.system, key)
-    ui.msgbox("Der Schlüssel passt nicht. Abgebrochen.")
+    ui.msgbox(_("Der Schlüssel passt nicht. Abgebrochen."))
     return False
 
 
 def show_key(app, job: BackupJob, first: bool = False) -> None:
-    key = bk.read_key(job, app.bpaths) or "(im Probelauf nicht erzeugt)"
-    head = "Neue Sicherung eingerichtet.\n\n" if first else ""
+    key = bk.read_key(job, app.bpaths) or _("(im Probelauf nicht erzeugt)")
+    head = _("Neue Sicherung eingerichtet.\n\n") if first else ""
     app.ui.msgbox(
-        f"{head}WICHTIG - Schlüssel der Sicherung '{job.name}':\n\n    {key}\n\n"
-        "Ohne diesen Schlüssel lassen sich die Daten NICHT wiederherstellen - auch nicht, "
-        "wenn die SD-Karte des Pi defekt ist.\n"
-        "Bewahre ihn getrennt vom Pi auf (Passwort-Manager oder ausgedruckt).\n\n"
-        f"Auf dem Pi gespeichert in: {app.bpaths.key_file(job.name)}",
-        title="Schlüssel")
+        _("{head}WICHTIG - Schlüssel der Sicherung '{name}':\n"
+          "\n"
+          "    {key}\n"
+          "\n"
+          "Ohne diesen Schlüssel lassen sich die Daten NICHT wiederherstellen - auch nicht, wenn die SD-Karte des Pi defekt ist.\n"
+          "Bewahre ihn getrennt vom Pi auf (Passwort-Manager oder ausgedruckt).\n"
+          "\n"
+          "Auf dem Pi gespeichert in: {key_file}").format(head=head, name=job.name, key=key, key_file=app.bpaths.key_file(job.name)),
+        title=_("Schlüssel"))
 
 
 def run_now(app, job: BackupJob) -> None:
     if app.run_cmd(app.system.start_unit_nowait, bk.service_name(job.name)):
-        app.ui.msgbox("Die Sicherung läuft im Hintergrund.\n\n"
-                      "Fortschritt: 'Log', Ergebnis: 'Status'.", title=job.name)
+        app.ui.msgbox(_("Die Sicherung läuft im Hintergrund.\n\n"
+                      "Fortschritt: 'Log', Ergebnis: 'Status'."), title=job.name)
 
 
 # ---------------------------------------------------------------------------
@@ -623,24 +637,24 @@ def status_text(app, job: BackupJob) -> str:
     label = bk.job_label(job, app.bpaths)
     where = job.location if not bk.is_cloud(job) else f"{label} ({job.remote}): {job.location}"
     lines = [
-        f"Sicherung:     {job.name} ({label}, verschlüsselt)",
-        f"Ziel:          {where}",
-        f"Shares:        {_shares_label(app, job)}",
-        f"Konfiguration: {'wird mitgesichert' if job.include_config else 'nein'}",
-        f"Zeitplan:      {_schedule(job)}",
-        f"Nächster Lauf: {next_run or '-'}",
-        f"Aufbewahrung:  {job.keep_daily} Tage, {job.keep_weekly} Wochen, "
-        f"{job.keep_monthly} Monate",
+        _("Sicherung:     {name} ({label}, verschlüsselt)").format(name=job.name, label=label),
+        _("Ziel:          {where}").format(where=where),
+        "Shares:        " + _shares_label(app, job),
+        _("Konfiguration: {value}").format(value=_('wird mitgesichert') if job.include_config else _('nein')),
+        _("Zeitplan:      {value}").format(value=_schedule(job)),
+        _("Nächster Lauf: {value}").format(value=next_run or '-'),
+        _("Aufbewahrung:  {keep_daily} Tage, {keep_weekly} Wochen, {keep_monthly} Monate").format(keep_daily=job.keep_daily, keep_weekly=job.keep_weekly, keep_monthly=job.keep_monthly),
     ]
     if bk.is_cloud(job):
-        lines.append(f"Upload-Limit:  {f'{job.upload_limit} KB/s' if job.upload_limit else 'keins'}")
+        lines.append(_("Upload-Limit:  {value}").format(
+            value=f"{job.upload_limit} KB/s" if job.upload_limit else _("keins")))
     lines.append("")
     if st:
-        lines.append(f"Letzter Lauf:  {_fmt_time(st.get('started'))} - "
-                     f"{'OK' if st.get('ok') else 'FEHLER'}")
+        lines.append(_("Letzter Lauf:  {time} - {result}").format(
+            time=_fmt_time(st.get("started")), result="OK" if st.get("ok") else _("FEHLER")))
         lines += ["", st.get("message", "")]
     else:
-        lines.append("Letzter Lauf:  noch nie")
+        lines.append(_("Letzter Lauf:  noch nie"))
     return "\n".join(lines)
 
 
@@ -648,15 +662,15 @@ def _retention(app, job: BackupJob) -> bool:
     def check(text):
         parts = text.split()
         if len(parts) != 3 or not all(p.isdigit() and int(p) <= 999 for p in parts):
-            return "Bitte drei Zahlen angeben: Tage Wochen Monate (z. B. 7 4 12)."
+            return _("Bitte drei Zahlen angeben: Tage Wochen Monate (z. B. 7 4 12).")
         if not any(int(p) for p in parts):
-            return "Mindestens ein Wert muss größer als 0 sein."
+            return _("Mindestens ein Wert muss größer als 0 sein.")
         return None
     text = app.ui.ask_valid(
-        "Wie viele Stände sollen aufbewahrt werden?\n"
+        _("Wie viele Stände sollen aufbewahrt werden?\n"
         "Format: Tage Wochen Monate  (z. B. 7 4 12 = je ein Stand der letzten 7 Tage,\n"
-        "4 Wochen und 12 Monate). Ältere Stände werden sonntags entfernt.",
-        check, f"{job.keep_daily} {job.keep_weekly} {job.keep_monthly}", title="Aufbewahrung")
+        "4 Wochen und 12 Monate). Ältere Stände werden sonntags entfernt."),
+        check, f"{job.keep_daily} {job.keep_weekly} {job.keep_monthly}", title=_("Aufbewahrung"))
     if text is None:
         return False
     job.keep_daily, job.keep_weekly, job.keep_monthly = (int(p) for p in text.split())
@@ -665,10 +679,10 @@ def _retention(app, job: BackupJob) -> bool:
 
 def _upload_limit(app, job: BackupJob) -> bool:
     text = app.ui.ask_valid(
-        "Upload-Limit in KB/s (0 = unbegrenzt).\n"
-        "Beispiel: 1000 ≈ 8 Mbit/s - lässt bei 10 Mbit/s Upload noch Luft fürs Internet.",
-        lambda t: None if t.isdigit() else "Bitte eine Zahl angeben (0 = unbegrenzt).",
-        str(job.upload_limit), title="Upload-Limit")
+        _("Upload-Limit in KB/s (0 = unbegrenzt).\n"
+        "Beispiel: 1000 ≈ 8 Mbit/s - lässt bei 10 Mbit/s Upload noch Luft fürs Internet."),
+        lambda t: None if t.isdigit() else _("Bitte eine Zahl angeben (0 = unbegrenzt)."),
+        str(job.upload_limit), title=_("Upload-Limit"))
     if text is None:
         return False
     job.upload_limit = int(text)
@@ -683,65 +697,63 @@ def edit(app, name: str) -> None:
         if job is None:
             return
         items = [
-            ("Jetzt sichern", "Sicherung sofort im Hintergrund starten"),
-            ("Status", _last(app, job)),
-            ("Wiederherstellen", "Dateien aus einem früheren Stand zurückholen"),
+            (_("Jetzt sichern"), _("Sicherung sofort im Hintergrund starten")),
+            (_("Status"), _last(app, job)),
+            (_("Wiederherstellen"), _("Dateien aus einem früheren Stand zurückholen")),
             ("Shares", _shares_label(app, job)),
-            ("Zeitplan", _schedule(job)),
-            ("Aufbewahrung", f"{job.keep_daily} Tage, {job.keep_weekly} Wochen, "
-                             f"{job.keep_monthly} Monate"),
+            (_("Zeitplan"), _schedule(job)),
+            (_("Aufbewahrung"), _("{keep_daily} Tage, {keep_weekly} Wochen, {keep_monthly} Monate").format(keep_daily=job.keep_daily, keep_weekly=job.keep_weekly, keep_monthly=job.keep_monthly)),
         ]
         if bk.is_cloud(job):
-            items.append(("Upload-Limit", f"{job.upload_limit} KB/s" if job.upload_limit
+            items.append((_("Upload-Limit"), f"{job.upload_limit} KB/s" if job.upload_limit
                           else "unbegrenzt"))
         items += [
-            ("Pausieren" if job.enabled else "Fortsetzen",
-             "Automatische Sicherung anhalten" if job.enabled else "Automatik wieder einschalten"),
-            ("Schlüssel", "Schlüssel anzeigen"),
-            ("Log", "Ausgabe der letzten Läufe"),
-            ("Löschen", "Sicherung entfernen (gesicherte Daten bleiben erhalten)"),
+            (_("Pausieren") if job.enabled else _("Fortsetzen"),
+             _("Automatische Sicherung anhalten") if job.enabled else _("Automatik wieder einschalten")),
+            (_("Schlüssel"), _("Schlüssel anzeigen")),
+            (_("Log"), _("Ausgabe der letzten Läufe")),
+            (_("Löschen"), _("Sicherung entfernen (gesicherte Daten bleiben erhalten)")),
         ]
-        choice = ui.menu(f"Sicherung '{job.name}' - {bk.job_label(job, app.bpaths)}\n"
-                         "Starten, prüfen, wiederherstellen und einstellen.", items,
-                         default=last, title="Datensicherung", help=HELP.JOB_EDIT)
+        choice = ui.menu(_("Sicherung '{name}' - {job_label}\n"
+                           "Starten, prüfen, wiederherstellen und einstellen.").format(name=job.name, job_label=bk.job_label(job, app.bpaths)), items,
+                         default=last, title=_("Datensicherung"), help=HELP.JOB_EDIT)
         if choice is None:
             return
         last = choice
 
-        if choice == "Jetzt sichern":
+        if choice == _("Jetzt sichern"):
             run_now(app, job)
-        elif choice == "Status":
-            ui.textbox(status_text(app, job), title=f"Status {job.name}")
-        elif choice == "Wiederherstellen":
+        elif choice == _("Status"):
+            ui.textbox(status_text(app, job), title=_("Status {name}").format(name=job.name))
+        elif choice == _("Wiederherstellen"):
             restore_menu(app, job)
         elif choice == "Shares":
             if choose_shares(app, job):
                 app.save_backup_config()
-        elif choice == "Zeitplan":
+        elif choice == _("Zeitplan"):
             time = ask_time(app, job.time)
             if time is not None and time != job.time:
                 job.time = time
                 app.save_backup_config()
-        elif choice == "Aufbewahrung":
+        elif choice == _("Aufbewahrung"):
             if _retention(app, job):
                 app.save_backup_config()
-        elif choice == "Upload-Limit":
+        elif choice == _("Upload-Limit"):
             if _upload_limit(app, job):
                 app.save_backup_config()
-        elif choice in ("Pausieren", "Fortsetzen"):
-            job.enabled = choice == "Fortsetzen"
+        elif choice in (_("Pausieren"), _("Fortsetzen")):
+            job.enabled = choice == _("Fortsetzen")
             app.save_backup_config()
-        elif choice == "Schlüssel":
+        elif choice == _("Schlüssel"):
             show_key(app, job)
-        elif choice == "Log":
+        elif choice == _("Log"):
             ui.textbox(app.system.journal(bk.service_name(job.name)), title=f"Log {job.name}")
-        elif choice == "Löschen":
+        elif choice == _("Löschen"):
             where = (job.location if not bk.is_cloud(job)
                      else f"{bk.job_label(job, app.bpaths)}: {job.location}")
-            if not ui.yesno(f"Sicherung '{job.name}' entfernen?\n\n"
-                            "Die automatische Sicherung wird beendet. Die bereits gesicherten "
-                            f"Daten ({where}) und der Schlüssel "
-                            f"({app.bpaths.key_file(job.name)}) bleiben erhalten.",
+            if not ui.yesno(_("Sicherung '{name}' entfernen?\n"
+                              "\n"
+                              "Die automatische Sicherung wird beendet. Die bereits gesicherten Daten ({where}) und der Schlüssel ({key_file}) bleiben erhalten.").format(name=job.name, where=where, key_file=app.bpaths.key_file(job.name)),
                             default_no=True):
                 continue
             app.cfg.backup_jobs = [j for j in app.cfg.backup_jobs if j.name != job.name]
@@ -754,60 +766,71 @@ def edit(app, name: str) -> None:
 # ---------------------------------------------------------------------------
 def restore_menu(app, job: BackupJob) -> None:
     ui = app.ui
-    ui.infobox("Lade die Sicherungsstände …")
+    ui.infobox(_("Lade die Sicherungsstände …"))
     try:
         snaps = bk.list_snapshots(job, app.bpaths, app.system)
     except (RuntimeError, CommandError) as exc:
-        ui.msgbox(f"Sicherungsstände konnten nicht gelesen werden:\n\n{exc}", title="Fehler")
+        ui.msgbox(_("Sicherungsstände konnten nicht gelesen werden:\n"
+                    "\n"
+                    "{exc}").format(exc=exc), title=_("Fehler"))
         return
     if not snaps:
-        ui.msgbox("Es gibt noch keine Sicherungsstände.")
+        ui.msgbox(_("Es gibt noch keine Sicherungsstände."))
         return
     by_id = {s["short_id"]: s for s in snaps}
-    sid = ui.menu("Schritt 1/3: Welchen Stand wiederherstellen? (neueste zuerst)\n"
-                  "Das Ergebnis landet in einem neuen Ordner - nichts wird überschrieben.",
+    sid = ui.menu(_("Schritt 1/3: Welchen Stand wiederherstellen? (neueste zuerst)\n"
+                  "Das Ergebnis landet in einem neuen Ordner - nichts wird überschrieben."),
                   [(s["short_id"], bk.snapshot_label(s)) for s in snaps[:60]],
-                  title="Wiederherstellen", help=HELP.RESTORE)
+                  title=_("Wiederherstellen"), help=HELP.RESTORE)
     if sid is None:
         return
     snap = by_id[sid]
     shares = [s for s in app.cfg.shares if s.path in snap.get("paths", [])]
     if not shares:
-        ui.msgbox("Dieser Stand enthält keinen der aktuellen Shares.")
+        ui.msgbox(_("Dieser Stand enthält keinen der aktuellen Shares."))
         return
-    share_name = ui.menu("Schritt 2/3: Aus welchem Share?", [(s.name, s.path) for s in shares],
-                         title="Wiederherstellen", help=HELP.RESTORE)
+    share_name = ui.menu(_("Schritt 2/3: Aus welchem Share?"), [(s.name, s.path) for s in shares],
+                         title=_("Wiederherstellen"), help=HELP.RESTORE)
     if share_name is None:
         return
     share = app.cfg.find_share(share_name)
     sub = ui.ask_valid(
-        f"Schritt 3/3: Was soll aus [{share.name}] wiederhergestellt werden?\n"
-        "Unterordner oder Datei relativ zum Share, z. B.  Fotos/2024\n"
-        "Leer lassen = ganzer Share.",
-        lambda p: "Ungültiger Pfad." if ".." in p.split("/") or not p.isprintable() else None,
-        "", title="Wiederherstellen")
+        _("Schritt 3/3: Was soll aus [{name}] wiederhergestellt werden?\n"
+          "Unterordner oder Datei relativ zum Share, z. B.  Fotos/2024\n"
+          "Leer lassen = ganzer Share.").format(name=share.name),
+        lambda p: _("Ungültiger Pfad.") if ".." in p.split("/") or not p.isprintable() else None,
+        "", title=_("Wiederherstellen"))
     if sub is None:
         return
     include = share.path.rstrip("/") + ("/" + sub.strip("/") if sub.strip("/") else "")
     stamp = bk.snapshot_label(snap).replace(".", "-").replace(" ", "_").replace(":", "")
-    final_dir = os.path.join(share.path, f"Wiederhergestellt_{stamp}")
+    final_dir = os.path.join(share.path, _("Wiederhergestellt") + f"_{stamp}")
     n = 2
     while os.path.exists(final_dir):
-        final_dir = os.path.join(share.path, f"Wiederhergestellt_{stamp}_{n}")
+        final_dir = os.path.join(share.path, _("Wiederhergestellt") + f"_{stamp}_{n}")
         n += 1
-    if not ui.yesno(f"Stand {bk.snapshot_label(snap)}\n\n{include}\n\nwird wiederhergestellt nach\n"
-                    f"{final_dir}\n\nVorhandene Dateien werden nicht verändert."):
+    if not ui.yesno(_("Stand {snapshot_label}\n"
+                      "\n"
+                      "{include}\n"
+                      "\n"
+                      "wird wiederhergestellt nach\n"
+                      "{final_dir}\n"
+                      "\n"
+                      "Vorhandene Dateien werden nicht verändert.").format(snapshot_label=bk.snapshot_label(snap), include=include, final_dir=final_dir)):
         return
-    ui.infobox("Wiederherstellung läuft … bitte warten")
+    ui.infobox(_("Wiederherstellung läuft … bitte warten"))
     try:
         ok, result = bk.restore(job, app.bpaths, app.system, snap["id"], include,
                                 share.path, final_dir)
     except CommandError as exc:
         ok, result = False, str(exc)
     if not ok:
-        ui.msgbox(f"Wiederherstellung fehlgeschlagen:\n\n{result}", title="Fehler")
+        ui.msgbox(_("Wiederherstellung fehlgeschlagen:\n"
+                    "\n"
+                    "{result}").format(result=result), title=_("Fehler"))
         return
     app.run_cmd(app.system.prepare_dir, final_dir, share.guest, True)
-    ui.msgbox(f"Wiederhergestellt nach:\n{result}\n\n"
-              f"Unter Windows im Share [{share.name}] im Ordner "
-              f"'{os.path.basename(final_dir)}'.", title="Wiederherstellen")
+    ui.msgbox(_("Wiederhergestellt nach:\n"
+                "{result}\n"
+                "\n"
+                "Unter Windows im Share [{name}] im Ordner '{basename}'.").format(result=result, name=share.name, basename=os.path.basename(final_dir)), title=_("Wiederherstellen"))
