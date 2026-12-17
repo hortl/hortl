@@ -87,6 +87,7 @@ if [ -n "$missing" ]; then
     t "Folgende Pakete fehlen:$missing" "These packages are missing:$missing"
     if ask "$(t "Jetzt installieren?" "Install them now?")"; then
         apt-get update
+        # shellcheck disable=SC2086  # Paketliste soll in Woerter zerfallen
         DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends $missing
     else
         t "Abgebrochen - hortl braucht diese Pakete." "Cancelled - hortl needs these packages."

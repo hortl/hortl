@@ -16,8 +16,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Debian 11 / 12 / 13 and newer
-        python: ["3.9", "3.11", "3.13", "3.14"]
+        # Ubuntu 22.04, Debian 12, Debian 13, newest
+        python: ["3.10", "3.11", "3.13", "3.14"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
