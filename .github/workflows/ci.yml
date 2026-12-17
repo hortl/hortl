@@ -37,7 +37,9 @@ jobs:
   e2e:
     name: Install test ${{ matrix.image }} (${{ matrix.arch }})
     runs-on: ${{ matrix.runner }}
-    container: ${{ matrix.image }}
+    container:
+      image: ${{ matrix.image }}
+      options: --tmpfs /mnt/usb
     strategy:
       fail-fast: false
       matrix:

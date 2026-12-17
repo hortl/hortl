@@ -16,7 +16,7 @@ fail() { printf 'FAIL: %s\n' "$*" >&2; exit 1; }
 step "Base packages"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
-apt-get install -y -qq --no-install-recommends smbclient procps ca-certificates >/dev/null
+apt-get install -y -qq --no-install-recommends smbclient procps ca-certificates restic rclone >/dev/null
 
 # Containers have no systemd: a minimal systemctl that starts smbd directly.
 if ! command -v systemctl >/dev/null 2>&1 || ! systemctl is-system-running >/dev/null 2>&1; then
@@ -82,8 +82,10 @@ smbclient //localhost/Familie -U 'anna%Test-pw-123' -c 'put /tmp/e2e.txt e2e.txt
 [ "$(cat /srv/familie/e2e.txt)" = "hello from hortl e2e" ] || fail "file not written"
 if smbclient //localhost/Familie -N -c ls >/dev/null 2>&1; then fail "guest access must be denied"; fi
 
-step "Backup status and uninstall"
-hortl backup status
+step "Backup and restore"
+python3 tests/e2e/backup_restore.py
+
+step "Uninstall"
 sh /opt/hortl/uninstall.sh
 [ ! -e /usr/local/sbin/hortl ] && [ ! -e /usr/local/bin/hortl ] || fail "uninstall left the command"
 [ -f /etc/hortl/config.json ] || fail "uninstall must keep the configuration"
