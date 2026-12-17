@@ -179,6 +179,31 @@ def main():
     if hortl("backup", "run", "usb") != 0:
         fail("backup after restoring the right key")
 
+    step("hortl backup verify (test restore)")
+    for job in cfg.backup_jobs:
+        if hortl("backup", "verify", job.name) != 0:
+            fail(f"verify {job.name}")
+        vf = bk.load_verify(bp, job.name) or {}
+        if not vf.get("ok") or not vf.get("compared"):
+            fail(f"verify {job.name} should compare files with originals: {vf}")
+    if any(n.startswith("verify-") and not n.endswith(".json") for n in os.listdir(bp.state_dir)):
+        fail("verify left its scratch folder behind")
+
+    step("Damaged repository is detected by verify")
+    data_dir = f"{USB}/hortl-backup/data"
+    packs = [os.path.join(b, n) for b, _d, names in os.walk(data_dir) for n in names]
+    if not packs:
+        fail("no data packs found")
+    for pack in packs:
+        os.chmod(pack, 0o644)
+        size = os.path.getsize(pack)
+        with open(pack, "r+b") as fh:          # every blob broken, size unchanged
+            fh.write(b"\x00" * size)
+    if hortl("backup", "verify", "usb") == 0:
+        fail("verify must fail on a damaged repository")
+    if (bk.load_verify(bp, "usb") or {}).get("ok"):
+        fail("verify status must report the failure")
+
     step("Missing USB disk is refused")
     # A location that is not on a mounted disk would end up on the SD card
     cfg = Config.load(CONFIG)

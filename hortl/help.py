@@ -434,6 +434,7 @@ Automatik
 Kommandozeile
   sudo hortl backup status
   sudo hortl backup run <name>
+  sudo hortl backup verify <name>    (Probe-Wiederherstellung)
 """
 
 JOB_EDIT = r"""
@@ -444,6 +445,11 @@ Jetzt sichern     Startet die Sicherung sofort im Hintergrund.
 Status            Ziel, Umfang, Zeitplan, nächster und letzter Lauf
                   mit Ergebnis (neue/geänderte Dateien, Größe).
 Wiederherstellen  Dateien aus einem früheren Stand zurückholen.
+Testen            Probe-Wiederherstellung: holt 5 zufällige Dateien
+                  aus dem neuesten Stand in einen Arbeitsordner,
+                  liest sie vollständig und vergleicht sie mit dem
+                  Original. Läuft zusätzlich automatisch am 1. jedes
+                  Monats. An den Shares ändert sich dabei nichts.
 Shares            Alle Shares (auch künftige) oder eine Auswahl;
                   optional die Konfiguration von Samba/hortl.
 Zeitplan          Tägliche Startzeit (HH:MM).

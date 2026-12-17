@@ -5,51 +5,55 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: en\n"
 
-#: hortl/__main__.py:153
+#: hortl/__main__.py:161
 msgid "Probelauf: nichts am System ändern, Befehle nur anzeigen"
 msgstr "Dry run: change nothing on the system, only show the commands"
 
-#: hortl/__main__.py:156
+#: hortl/__main__.py:164
 msgid "BEFEHL"
 msgstr "COMMAND"
 
-#: hortl/__main__.py:157
+#: hortl/__main__.py:165
 msgid "Datensicherung (für systemd/Skripte)"
 msgstr "Backup (for systemd/scripts)"
 
-#: hortl/__main__.py:158
+#: hortl/__main__.py:166
 msgid "AKTION"
 msgstr "ACTION"
 
-#: hortl/__main__.py:160
+#: hortl/__main__.py:168
 msgid "eine Sicherung jetzt ausführen"
 msgstr "run a backup now"
 
-#: hortl/__main__.py:161
+#: hortl/__main__.py:169 hortl/__main__.py:173
 msgid "Name der Sicherung"
 msgstr "Name of the backup"
 
-#: hortl/__main__.py:162
+#: hortl/__main__.py:170
 msgid "Status aller Sicherungen anzeigen"
 msgstr "Show the status of all backups"
 
-#: hortl/__main__.py:163
+#: hortl/__main__.py:172
+msgid "Probe-Wiederherstellung: Stichprobe zurückholen und prüfen"
+msgstr "test restore: fetch a random sample and check it"
+
+#: hortl/__main__.py:174
 msgid "smb.conf und Sicherungs-Timer aus der Konfiguration neu erzeugen (z. B. nach einem Update)"
 msgstr "Regenerate smb.conf and backup timers from the configuration (e.g. after an update)"
 
-#: hortl/__main__.py:173
+#: hortl/__main__.py:184
 msgid "whiptail fehlt: sudo apt install whiptail"
 msgstr "whiptail is missing: sudo apt install whiptail"
 
-#: hortl/__main__.py:176
+#: hortl/__main__.py:187
 msgid "Samba ist nicht installiert: sudo apt install samba"
 msgstr "Samba is not installed: sudo apt install samba"
 
-#: hortl/__main__.py:179
+#: hortl/__main__.py:190
 msgid "Bitte mit Root-Rechten starten:  sudo hortl"
 msgstr "Please run as root:  sudo hortl"
 
-#: hortl/__main__.py:225
+#: hortl/__main__.py:236
 msgid "Probelauf beendet. Es wurde nichts am System geändert.\n"
 msgstr "Dry run finished. Nothing on the system was changed.\n"
 
@@ -93,23 +97,23 @@ msgstr "never run"
 msgid "pausiert"
 msgstr "paused"
 
-#: hortl/__main__.py:115
+#: hortl/__main__.py:119
 msgid "Bitte mit Root-Rechten starten."
 msgstr "Please run as root."
 
-#: hortl/__main__.py:132
+#: hortl/__main__.py:140
 msgid "Bitte mit Root-Rechten starten:  sudo hortl apply"
 msgstr "Please run as root:  sudo hortl apply"
 
-#: hortl/__main__.py:143
+#: hortl/__main__.py:151
 msgid "Hinweise von testparm:\n"
 msgstr "Notes from testparm:\n"
 
-#: hortl/__main__.py:144
+#: hortl/__main__.py:152
 msgid "smb.conf neu erzeugt, {n_backup_jobs} Sicherung(en) eingerichtet."
 msgstr "smb.conf regenerated, {n_backup_jobs} backup(s) set up."
 
-#: hortl/__main__.py:228
+#: hortl/__main__.py:239
 msgid ""
 "\n"
 "Diese Befehle wären ausgeführt worden:"
@@ -117,23 +121,27 @@ msgstr ""
 "\n"
 "These commands would have been run:"
 
-#: hortl/__main__.py:92 hortl/__main__.py:128
+#: hortl/__main__.py:92 hortl/__main__.py:136
 msgid "{APP_NAME} ist noch nicht eingerichtet (sudo hortl)."
 msgstr "{APP_NAME} is not set up yet (sudo hortl)."
 
-#: hortl/__main__.py:111
+#: hortl/__main__.py:115
 msgid "Keine Sicherung namens '{job}'."
 msgstr "No backup named '{job}'."
 
-#: hortl/__main__.py:151
+#: hortl/__main__.py:124 hortl/backup.py:740
+msgid "FEHLER: "
+msgstr "ERROR: "
+
+#: hortl/__main__.py:159
 msgid "{APP_NAME}: Samba-Shares, -Benutzer und -Rechte im Stil von raspi-config verwalten."
 msgstr "{APP_NAME}: manage Samba shares, users and permissions in the style of raspi-config."
 
-#: hortl/__main__.py:191
+#: hortl/__main__.py:202
 msgid "  [PROBELAUF - keine Änderungen am System]"
 msgstr "  [DRY RUN - no changes to the system]"
 
-#: hortl/__main__.py:226
+#: hortl/__main__.py:237
 msgid "Erzeugte smb.conf: {path}"
 msgstr "Generated smb.conf: {path}"
 
@@ -157,17 +165,21 @@ msgstr ""
 "\n"
 "  - "
 
-#: hortl/__main__.py:103 hortl/menus/databackup.py:100
+#: hortl/__main__.py:103 hortl/menus/databackup.py:108
 msgid "täglich {time}"
 msgstr "daily {time}"
 
-#: hortl/__main__.py:140
+#: hortl/__main__.py:148
 msgid "Fehler: {exc}"
 msgstr "Error: {exc}"
 
-#: hortl/__main__.py:102 hortl/menus/databackup.py:654
+#: hortl/__main__.py:102 hortl/__main__.py:110 hortl/menus/databackup.py:662
 msgid "FEHLER"
 msgstr "ERROR"
+
+#: hortl/__main__.py:109
+msgid "Letzter Test: {time} {result}"
+msgstr "Last test: {time} {result}"
 
 #: hortl/about.py:15
 msgid ""
@@ -396,137 +408,197 @@ msgstr ""
 msgid "testparm hat die Konfiguration abgelehnt."
 msgstr "testparm rejected the configuration."
 
-#: hortl/backup.py:30 hortl/menus/databackup.py:234 hortl/menus/databackup.py:228
+#: hortl/backup.py:32 hortl/menus/databackup.py:242 hortl/menus/databackup.py:236
 msgid "USB-Platte"
 msgstr "USB disk"
 
-#: hortl/backup.py:599
+#: hortl/backup.py:786
 msgid "Sicherung abgeschlossen."
 msgstr "Backup finished."
 
-#: hortl/backup.py:199
+#: hortl/backup.py:218
 msgid "{get} neue, {get2} geänderte Dateien, +{human_bytes} (gesamt {get3} Dateien, {human_bytes2})"
 msgstr "{get} new, {get2} changed files, +{human_bytes} (total {get3} files, {human_bytes2})"
 
-#: hortl/backup.py:361
+#: hortl/backup.py:380
 msgid "Kein Token eingegeben."
 msgstr "No token entered."
 
-#: hortl/backup.py:410
+#: hortl/backup.py:429
 msgid "Der Verbindung fehlt der Eintrag 'type'."
 msgstr "The connection lacks the entry 'type'."
 
-#: hortl/backup.py:461
+#: hortl/backup.py:480
 msgid "Bitte genau EINE Verbindung einfügen (beginnt mit [name])."
 msgstr "Please paste exactly ONE connection (starting with [name])."
 
-#: hortl/backup.py:467
+#: hortl/backup.py:486
 msgid "Werte dürfen nicht über mehrere Zeilen gehen."
 msgstr "Values must not span several lines."
 
-#: hortl/backup.py:561
+#: hortl/backup.py:658
+msgid "Probelauf: Die Probe-Wiederherstellung wird nicht ausgeführt."
+msgstr "Dry run: the test restore is not performed."
+
+#: hortl/backup.py:664
+msgid "Es gibt noch keinen Sicherungsstand, der geprüft werden kann."
+msgstr "There is no snapshot yet that could be tested."
+
+#: hortl/backup.py:744
 msgid "restic ist nicht installiert (sudo apt install restic)."
 msgstr "restic is not installed (sudo apt install restic)."
 
-#: hortl/backup.py:563
+#: hortl/backup.py:746
 msgid "rclone ist nicht installiert (sudo apt install rclone)."
 msgstr "rclone is not installed (sudo apt install rclone)."
 
-#: hortl/backup.py:576
+#: hortl/backup.py:759
 msgid "Es gibt nichts zu sichern (keine vorhandenen Ordner)."
 msgstr "There is nothing to back up (no existing folders)."
 
-#: hortl/backup.py:586
+#: hortl/backup.py:769
 msgid "Einige Dateien konnten nicht gelesen werden (siehe Log)."
 msgstr "Some files could not be read (see log)."
 
-#: hortl/backup.py:303
+#: hortl/backup.py:322
 msgid "restic snapshots fehlgeschlagen"
 msgstr "restic snapshots failed"
 
-#: hortl/backup.py:332
+#: hortl/backup.py:351
 msgid "restic restore fehlgeschlagen"
 msgstr "restic restore failed"
 
-#: hortl/backup.py:341
+#: hortl/backup.py:360
 msgid "Verschieben fehlgeschlagen"
 msgstr "Moving failed"
 
-#: hortl/backup.py:371
+#: hortl/backup.py:390
 msgid "Der Token ist kein gültiges JSON."
 msgstr "The token is not valid JSON."
 
-#: hortl/backup.py:383
+#: hortl/backup.py:402
 msgid "Im Token fehlt 'access_token'."
 msgstr "The token lacks 'access_token'."
 
-#: hortl/backup.py:458
+#: hortl/backup.py:477
 msgid "Das ist kein gültiger Abschnitt einer rclone.conf."
 msgstr "This is not a valid section of an rclone.conf."
 
-#: hortl/backup.py:476
+#: hortl/backup.py:495
 msgid "rclone obscure fehlgeschlagen"
 msgstr "rclone obscure failed"
 
-#: hortl/backup.py:502
+#: hortl/backup.py:521
 msgid "Die USB-Platte ist nicht eingehängt ({location} läge auf der SD-Karte). Sicherung abgebrochen."
 msgstr "The USB disk is not mounted ({location} would be on the system disk). Backup cancelled."
 
-#: hortl/backup.py:574
+#: hortl/backup.py:715
+msgid "Stand {label}: {count} Dateien ({total}) zurückgeholt und gelesen, {compared} davon bitgenau mit dem Original verglichen - alles in Ordnung."
+msgstr "Snapshot {label}: {count} files ({total}) restored and read, {compared} of them compared bit by bit with the original - all fine."
+
+#: hortl/backup.py:757
 msgid "Warnung: "
 msgstr "Warning: "
 
-#: hortl/backup.py:579
+#: hortl/backup.py:762
 msgid "Sichere {n_sources} Ordner nach {repository} ..."
 msgstr "Backing up {n_sources} folder(s) to {repository} ..."
 
-#: hortl/backup.py:583
+#: hortl/backup.py:766
 msgid "restic backup fehlgeschlagen:\n"
 msgstr "restic backup failed:\n"
 
-#: hortl/backup.py:591
+#: hortl/backup.py:774
 msgid "Aufräumen alter Stände fehlgeschlagen: "
 msgstr "Removing old snapshots failed: "
 
-#: hortl/backup.py:336
+#: hortl/backup.py:782
+msgid "Probe-Wiederherstellung: "
+msgstr "Test restore: "
+
+#: hortl/backup.py:355
 msgid "'{include}' ist in diesem Stand nicht enthalten."
 msgstr "'{include}' is not contained in this snapshot."
 
-#: hortl/backup.py:367
+#: hortl/backup.py:386
 msgid "Der Token ist weder JSON noch gültiges Base64."
 msgstr "The token is neither JSON nor valid Base64."
 
-#: hortl/backup.py:412
+#: hortl/backup.py:431
 msgid "Eine Verbindung '{name}' existiert bereits."
 msgstr "A connection '{name}' already exists."
 
-#: hortl/backup.py:465
+#: hortl/backup.py:484
 msgid "In [{name}] fehlt die Zeile 'type = ...'."
 msgstr "The line 'type = ...' is missing in [{name}]."
 
-#: hortl/backup.py:506
+#: hortl/backup.py:525
 msgid "Unter {root} ist eine andere Platte eingehängt (UUID {uuid}, erwartet {disk_uuid}). Sicherung abgebrochen."
 msgstr "Another disk is mounted at {root} (UUID {uuid}, expected {disk_uuid}). Backup cancelled."
 
-#: hortl/backup.py:557
-msgid "FEHLER: "
-msgstr "ERROR: "
+#: hortl/backup.py:670
+msgid ""
+"Inhalt des Stands {label} konnte nicht gelesen werden:\n"
+"{err}"
+msgstr ""
+"Could not read the contents of snapshot {label}:\n"
+"{err}"
 
-#: hortl/backup.py:565
+#: hortl/backup.py:675
+msgid "Stand {label}: Die gesicherten Shares enthalten keine Dateien, die geprüft werden könnten."
+msgstr "Snapshot {label}: the backed-up shares contain no files that could be tested."
+
+#: hortl/backup.py:748
 msgid "Schlüsseldatei fehlt: {key_file}"
 msgstr "Key file missing: {key_file}"
 
-#: hortl/backup.py:596
+#: hortl/backup.py:779
 msgid "Prüfung des Repositorys (restic check) meldet Fehler:\n"
 msgstr "Repository check (restic check) reports errors:\n"
 
-#: hortl/backup.py:137
+#: hortl/backup.py:784
+msgid "Probe-Wiederherstellung fehlgeschlagen:\n"
+msgstr "Test restore failed:\n"
+
+#: hortl/backup.py:148
 msgid "Share '{name}' existiert nicht mehr und wird übersprungen."
 msgstr "Share '{name}' no longer exists and is skipped."
 
-#: hortl/backup.py:381
+#: hortl/backup.py:400
 msgid "Der enthaltene Token ist kein gültiges JSON."
 msgstr "The contained token is not valid JSON."
+
+#: hortl/backup.py:662
+msgid ""
+"Sicherungsstände konnten nicht gelesen werden:\n"
+"{exc}"
+msgstr ""
+"Could not read the snapshots:\n"
+"{exc}"
+
+#: hortl/backup.py:684
+msgid ""
+"Probe-Wiederherstellung aus Stand {label} fehlgeschlagen:\n"
+"{err}"
+msgstr ""
+"Test restore from snapshot {label} failed:\n"
+"{err}"
+
+#: hortl/backup.py:712
+msgid "Stand {label}: {n} von {count} Dateien fehlerhaft:\n"
+msgstr "Snapshot {label}: {n} of {count} files faulty:\n"
+
+#: hortl/backup.py:691
+msgid "fehlt: {path}"
+msgstr "missing: {path}"
+
+#: hortl/backup.py:694
+msgid "falsche Größe: {path}"
+msgstr "wrong size: {path}"
+
+#: hortl/backup.py:706
+msgid "Inhalt weicht vom Original ab: {path}"
+msgstr "content differs from the original: {path}"
 
 #: hortl/disks.py:97
 msgid "System (Betriebssystem) - wird nicht angefasst"
@@ -824,7 +896,7 @@ msgstr ""
 "Backup: back up the data of the shares and restore\n"
 "earlier hortl settings."
 
-#: hortl/menus/backup.py:37 hortl/menus/backup.py:31 hortl/menus/databackup.py:121
+#: hortl/menus/backup.py:37 hortl/menus/backup.py:31 hortl/menus/databackup.py:129
 msgid "Datensicherung"
 msgstr "Backup"
 
@@ -848,7 +920,7 @@ msgstr ""
 "\n"
 "View or activate again."
 
-#: hortl/menus/backup.py:68 hortl/menus/backup.py:62 hortl/menus/databackup.py:784
+#: hortl/menus/backup.py:68 hortl/menus/backup.py:62 hortl/menus/databackup.py:836
 msgid "Wiederherstellen"
 msgstr "Restore"
 
@@ -968,7 +1040,7 @@ msgstr ""
 "{title}: additional smb.conf lines (option = value).\n"
 "Checked with testparm when saving."
 
-#: hortl/menus/common.py:84 hortl/menus/common.py:78 hortl/menus/databackup.py:715
+#: hortl/menus/common.py:84 hortl/menus/common.py:78 hortl/menus/databackup.py:732
 msgid "Löschen"
 msgstr "Delete"
 
@@ -1002,11 +1074,11 @@ msgstr ""
 "\n"
 "Your value overrides this setting. Add it anyway?"
 
-#: hortl/menus/databackup.py:18 hortl/menus/databackup.py:167 hortl/menus/databackup.py:165
+#: hortl/menus/databackup.py:18 hortl/menus/databackup.py:175 hortl/menus/databackup.py:173
 msgid "Programme"
 msgstr "Programs"
 
-#: hortl/menus/databackup.py:21 hortl/menus/databackup.py:504 hortl/menus/databackup.py:517
+#: hortl/menus/databackup.py:21 hortl/menus/databackup.py:512 hortl/menus/databackup.py:525
 msgid "Verbindungen"
 msgstr "Connections"
 
@@ -1116,27 +1188,31 @@ msgstr "SFTP server (NAS, Hetzner Storage Box, your own server)"
 msgid "Alle weiteren Dienste (S3, Backblaze B2, MEGA, Box, ...)"
 msgstr "All other services (S3, Backblaze B2, MEGA, Box, ...)"
 
-#: hortl/menus/databackup.py:106
+#: hortl/menus/databackup.py:102
+msgid "Probe-Wiederherstellung (noch nie getestet)"
+msgstr "Test restore (never tested)"
+
+#: hortl/menus/databackup.py:114
 msgid "noch keine"
 msgstr "none yet"
 
-#: hortl/menus/databackup.py:152
+#: hortl/menus/databackup.py:160
 msgid "nicht installiert"
 msgstr "not installed"
 
-#: hortl/menus/databackup.py:177
+#: hortl/menus/databackup.py:185
 msgid "Erlaubt: Kleinbuchstaben, Ziffern, '_' und '-', beginnend mit einem Buchstaben."
 msgstr "Allowed: lower-case letters, digits, '_' and '-', starting with a letter."
 
-#: hortl/menus/databackup.py:185
+#: hortl/menus/databackup.py:193
 msgid "Wohin soll gesichert werden?"
 msgstr "Where should the backup go?"
 
-#: hortl/menus/databackup.py:192
+#: hortl/menus/databackup.py:200
 msgid "Name der Sicherung (z. B. usb oder cloud):"
 msgstr "Name of the backup (e.g. usb or cloud):"
 
-#: hortl/menus/databackup.py:232
+#: hortl/menus/databackup.py:240
 msgid ""
 "Auf welche Platte soll gesichert werden?\n"
 "(Die Sicherung landet im Ordner hortl-backup.)"
@@ -1144,15 +1220,15 @@ msgstr ""
 "Which disk should the backup go to?\n"
 "(The backup is stored in the folder hortl-backup.)"
 
-#: hortl/menus/databackup.py:263
+#: hortl/menus/databackup.py:271
 msgid "Name für diese Verbindung (Kleinbuchstaben, z. B. gdrive):"
 msgstr "Name for this connection (lower case, e.g. gdrive):"
 
-#: hortl/menus/databackup.py:325
+#: hortl/menus/databackup.py:333
 msgid "Welcher Server?"
 msgstr "Which server?"
 
-#: hortl/menus/databackup.py:330
+#: hortl/menus/databackup.py:338
 msgid ""
 "Nextcloud: https://cloud.example.de/remote.php/dav/files/<benutzer>/\n"
 "(steht in Nextcloud unter Dateien -> Einstellungen -> WebDAV)"
@@ -1160,15 +1236,15 @@ msgstr ""
 "Nextcloud: https://cloud.example.com/remote.php/dav/files/<user>/\n"
 "(shown in Nextcloud under Files -> Settings -> WebDAV)"
 
-#: hortl/menus/databackup.py:332
+#: hortl/menus/databackup.py:340
 msgid "z. B. https://server.example.de/webdav/"
 msgstr "e.g. https://server.example.com/webdav/"
 
-#: hortl/menus/databackup.py:338 hortl/menus/databackup.py:366
+#: hortl/menus/databackup.py:346 hortl/menus/databackup.py:374
 msgid "Benutzername:"
 msgstr "User name:"
 
-#: hortl/menus/databackup.py:342
+#: hortl/menus/databackup.py:350
 msgid ""
 "Passwort (bei Nextcloud am besten ein App-Passwort:\n"
 "Einstellungen -> Sicherheit -> Neues App-Passwort):"
@@ -1176,27 +1252,27 @@ msgstr ""
 "Password (for Nextcloud preferably an app password:\n"
 "Settings -> Security -> Create new app password):"
 
-#: hortl/menus/databackup.py:356
+#: hortl/menus/databackup.py:364
 msgid "Adresse des Servers (z. B. u12345.your-storagebox.de oder 192.168.1.20):"
 msgstr "Address of the server (e.g. u12345.your-storagebox.de or 192.168.1.20):"
 
-#: hortl/menus/databackup.py:361
+#: hortl/menus/databackup.py:369
 msgid "Port (Standard 22, Hetzner Storage Box: 23):"
 msgstr "Port (default 22, Hetzner Storage Box: 23):"
 
-#: hortl/menus/databackup.py:370
+#: hortl/menus/databackup.py:378
 msgid "Passwort:"
 msgstr "Password:"
 
-#: hortl/menus/databackup.py:419
+#: hortl/menus/databackup.py:427
 msgid "Welche der neuen Verbindungen verwenden?"
 msgstr "Which of the new connections should be used?"
 
-#: hortl/menus/databackup.py:426
+#: hortl/menus/databackup.py:434
 msgid "Wie möchtest du die Verbindung einrichten?"
 msgstr "How do you want to set up the connection?"
 
-#: hortl/menus/databackup.py:437
+#: hortl/menus/databackup.py:445
 msgid ""
 "Welchen Dienst möchtest du verwenden?\n"
 "Die Daten werden schon auf dem Pi verschlüsselt - der Dienst sieht nur unlesbare Dateien."
@@ -1204,7 +1280,7 @@ msgstr ""
 "Which service do you want to use?\n"
 "The data is encrypted on the server already - the service only sees unreadable files."
 
-#: hortl/menus/databackup.py:562
+#: hortl/menus/databackup.py:570
 msgid ""
 "Zusätzlich die Konfiguration sichern?\n"
 "\n"
@@ -1214,7 +1290,7 @@ msgstr ""
 "\n"
 "hortl, Samba and the Samba user database. This allows a failed server to be restored completely. (Recommended)"
 
-#: hortl/menus/databackup.py:569
+#: hortl/menus/databackup.py:577
 msgid ""
 "Tägliche Startzeit (HH:MM, z. B. 03:00):\n"
 "Ist der Pi zu dieser Zeit aus, wird die Sicherung nachgeholt."
@@ -1222,15 +1298,15 @@ msgstr ""
 "Daily start time (HH:MM, e.g. 03:00):\n"
 "If the server is off at that time, the backup is run later."
 
-#: hortl/menus/databackup.py:605
+#: hortl/menus/databackup.py:613
 msgid "Der Schlüssel passt nicht. Abgebrochen."
 msgstr "The key does not match. Cancelled."
 
-#: hortl/menus/databackup.py:610
+#: hortl/menus/databackup.py:618
 msgid "(im Probelauf nicht erzeugt)"
 msgstr "(not created in dry run)"
 
-#: hortl/menus/databackup.py:611
+#: hortl/menus/databackup.py:619
 msgid ""
 "Neue Sicherung eingerichtet.\n"
 "\n"
@@ -1238,7 +1314,7 @@ msgstr ""
 "New backup set up.\n"
 "\n"
 
-#: hortl/menus/databackup.py:670
+#: hortl/menus/databackup.py:686
 msgid ""
 "Wie viele Stände sollen aufbewahrt werden?\n"
 "Format: Tage Wochen Monate  (z. B. 7 4 12 = je ein Stand der letzten 7 Tage,\n"
@@ -1248,7 +1324,7 @@ msgstr ""
 "Format: days weeks months  (e.g. 7 4 12 = one snapshot each for the last 7 days,\n"
 "4 weeks and 12 months). Older snapshots are removed on Sundays."
 
-#: hortl/menus/databackup.py:682
+#: hortl/menus/databackup.py:698
 msgid ""
 "Upload-Limit in KB/s (0 = unbegrenzt).\n"
 "Beispiel: 1000 ≈ 8 Mbit/s - lässt bei 10 Mbit/s Upload noch Luft fürs Internet."
@@ -1256,11 +1332,15 @@ msgstr ""
 "Upload limit in KB/s (0 = unlimited).\n"
 "Example: 1000 ≈ 8 Mbit/s - leaves room for the internet with a 10 Mbit/s upload."
 
-#: hortl/menus/databackup.py:769
+#: hortl/menus/databackup.py:802
+msgid "Probe-Wiederherstellung läuft … bitte warten"
+msgstr "Test restore running … please wait"
+
+#: hortl/menus/databackup.py:821
 msgid "Lade die Sicherungsstände …"
 msgstr "Loading the snapshots …"
 
-#: hortl/menus/databackup.py:781
+#: hortl/menus/databackup.py:833
 msgid ""
 "Schritt 1/3: Welchen Stand wiederherstellen? (neueste zuerst)\n"
 "Das Ergebnis landet in einem neuen Ordner - nichts wird überschrieben."
@@ -1268,23 +1348,27 @@ msgstr ""
 "Step 1/3: Which snapshot should be restored? (newest first)\n"
 "The result goes into a new folder - nothing is overwritten."
 
-#: hortl/menus/databackup.py:792
+#: hortl/menus/databackup.py:844
 msgid "Schritt 2/3: Aus welchem Share?"
 msgstr "Step 2/3: From which share?"
 
-#: hortl/menus/databackup.py:821
+#: hortl/menus/databackup.py:873
 msgid "Wiederherstellung läuft … bitte warten"
 msgstr "Restore running … please wait"
 
-#: hortl/menus/databackup.py:96
+#: hortl/menus/databackup.py:96 hortl/menus/databackup.py:103
 msgid "FEHLER "
 msgstr "ERROR "
 
-#: hortl/menus/databackup.py:107
+#: hortl/menus/databackup.py:103
+msgid "Probe-Wiederherstellung, zuletzt "
+msgstr "Test restore, last "
+
+#: hortl/menus/databackup.py:115
 msgid "alle ({names})"
 msgstr "all ({names})"
 
-#: hortl/menus/databackup.py:119
+#: hortl/menus/databackup.py:127
 msgid ""
 "Automatische, verschlüsselte Sicherung der Shares (restic).\n"
 "Sicherung wählen = bedienen, '+' = neue einrichten."
@@ -1292,11 +1376,11 @@ msgstr ""
 "Automatic, encrypted backup of the shares (restic).\n"
 "Choose a backup = operate it, '+' = set up a new one."
 
-#: hortl/menus/databackup.py:146 hortl/menus/databackup.py:168
+#: hortl/menus/databackup.py:154 hortl/menus/databackup.py:176
 msgid " … bitte warten"
 msgstr " … please wait"
 
-#: hortl/menus/databackup.py:159
+#: hortl/menus/databackup.py:167
 msgid ""
 "restic: {version}\n"
 "rclone: {version2}\n"
@@ -1308,7 +1392,7 @@ msgstr ""
 "\n"
 "restic backs up and encrypts, rclone connects to the cloud service (Google Drive, OneDrive, Dropbox, pCloud, Nextcloud, ...)."
 
-#: hortl/menus/databackup.py:167
+#: hortl/menus/databackup.py:175
 msgid ""
 "\n"
 "\n"
@@ -1318,11 +1402,11 @@ msgstr ""
 "\n"
 "Install the missing programs now?"
 
-#: hortl/menus/databackup.py:189 hortl/menus/databackup.py:194
+#: hortl/menus/databackup.py:197 hortl/menus/databackup.py:202
 msgid "Neue Sicherung"
 msgstr "New backup"
 
-#: hortl/menus/databackup.py:224
+#: hortl/menus/databackup.py:232
 msgid ""
 "Es ist keine USB-Platte eingehängt.\n"
 "\n"
@@ -1340,11 +1424,11 @@ msgstr ""
 "\n"
 "Then set up the backup again."
 
-#: hortl/menus/databackup.py:266 hortl/menus/databackup.py:429 hortl/menus/databackup.py:440
+#: hortl/menus/databackup.py:274 hortl/menus/databackup.py:437 hortl/menus/databackup.py:448
 msgid "Neue Verbindung"
 msgstr "New connection"
 
-#: hortl/menus/databackup.py:299
+#: hortl/menus/databackup.py:307
 msgid ""
 "In welcher Region liegt dein pCloud-Konto?\n"
 "(Bei der Registrierung gewählt; steht in den pCloud-Einstellungen.)"
@@ -1352,27 +1436,27 @@ msgstr ""
 "In which region is your pCloud account?\n"
 "(Chosen at registration; shown in the pCloud settings.)"
 
-#: hortl/menus/databackup.py:383 hortl/menus/databackup.py:386
+#: hortl/menus/databackup.py:391 hortl/menus/databackup.py:394
 msgid "Verbindung vom PC"
 msgstr "Connection from PC"
 
-#: hortl/menus/databackup.py:385
+#: hortl/menus/databackup.py:393
 msgid "Ausgabe von  rclone config show <name>  einfügen (beginnt mit [name]):"
 msgstr "Paste the output of  rclone config show <name>  (starts with [name]):"
 
-#: hortl/menus/databackup.py:404 hortl/menus/databackup.py:421
+#: hortl/menus/databackup.py:412 hortl/menus/databackup.py:429
 msgid "rclone-Assistent"
 msgstr "rclone wizard"
 
-#: hortl/menus/databackup.py:415
+#: hortl/menus/databackup.py:423
 msgid "Es wurde keine neue Verbindung angelegt."
 msgstr "No new connection was created."
 
-#: hortl/menus/databackup.py:450
+#: hortl/menus/databackup.py:458
 msgid "OneDrive braucht bei der Einrichtung eine Auswahl des Laufwerks, die rclone selbst abfragt."
 msgstr "OneDrive needs a choice of drive during setup, which rclone asks for itself."
 
-#: hortl/menus/databackup.py:460
+#: hortl/menus/databackup.py:468
 msgid ""
 "Welche Cloud-Verbindung verwenden?\n"
 "Eine Verbindung kann von mehreren Sicherungen genutzt werden."
@@ -1380,31 +1464,31 @@ msgstr ""
 "Which cloud connection should be used?\n"
 "One connection can be used by several backups."
 
-#: hortl/menus/databackup.py:518 hortl/menus/databackup.py:515
+#: hortl/menus/databackup.py:526 hortl/menus/databackup.py:719 hortl/menus/databackup.py:523
 msgid "Testen"
 msgstr "Test"
 
-#: hortl/menus/databackup.py:538
+#: hortl/menus/databackup.py:546
 msgid "Welche Shares sollen gesichert werden?"
 msgstr "Which shares should be backed up?"
 
-#: hortl/menus/databackup.py:544 hortl/menus/databackup.py:539 hortl/menus/settings.py:185
+#: hortl/menus/databackup.py:552 hortl/menus/databackup.py:547 hortl/menus/settings.py:185
 msgid "alle"
 msgstr "all"
 
-#: hortl/menus/databackup.py:559
+#: hortl/menus/databackup.py:567
 msgid "Es gibt noch keine Shares. Die Sicherung umfasst automatisch alle Shares, sobald du welche anlegst."
 msgstr "There are no shares yet. The backup automatically includes all shares as soon as you create some."
 
-#: hortl/menus/databackup.py:564 hortl/menus/databackup.py:541 hortl/menus/databackup.py:550
+#: hortl/menus/databackup.py:572 hortl/menus/databackup.py:549 hortl/menus/databackup.py:558
 msgid "Umfang"
 msgstr "Scope"
 
-#: hortl/menus/databackup.py:572 hortl/menus/databackup.py:704 hortl/menus/databackup.py:733
+#: hortl/menus/databackup.py:580 hortl/menus/databackup.py:721 hortl/menus/databackup.py:752
 msgid "Zeitplan"
 msgstr "Schedule"
 
-#: hortl/menus/databackup.py:599
+#: hortl/menus/databackup.py:607
 msgid ""
 "An diesem Ort liegt bereits eine Sicherung mit einem anderen Schlüssel.\n"
 "\n"
@@ -1414,11 +1498,11 @@ msgstr ""
 "\n"
 "Enter the key of the existing backup (Cancel = choose another location):"
 
-#: hortl/menus/databackup.py:621 hortl/menus/databackup.py:713 hortl/menus/databackup.py:747
+#: hortl/menus/databackup.py:629 hortl/menus/databackup.py:730 hortl/menus/databackup.py:766
 msgid "Schlüssel"
 msgstr "Key"
 
-#: hortl/menus/databackup.py:626
+#: hortl/menus/databackup.py:634
 msgid ""
 "Die Sicherung läuft im Hintergrund.\n"
 "\n"
@@ -1428,55 +1512,59 @@ msgstr ""
 "\n"
 "Progress: 'Log', result: 'Status'."
 
-#: hortl/menus/databackup.py:657
+#: hortl/menus/databackup.py:665
 msgid "Letzter Lauf:  noch nie"
 msgstr "Last run:      never"
 
-#: hortl/menus/databackup.py:665
+#: hortl/menus/databackup.py:673
+msgid "Letzter Test:  noch nie (Menüpunkt 'Testen')"
+msgstr "Last test:     never (menu item 'Test')"
+
+#: hortl/menus/databackup.py:681
 msgid "Bitte drei Zahlen angeben: Tage Wochen Monate (z. B. 7 4 12)."
 msgstr "Please enter three numbers: days weeks months (e.g. 7 4 12)."
 
-#: hortl/menus/databackup.py:667
+#: hortl/menus/databackup.py:683
 msgid "Mindestens ein Wert muss größer als 0 sein."
 msgstr "At least one value must be greater than 0."
 
-#: hortl/menus/databackup.py:673 hortl/menus/databackup.py:705 hortl/menus/databackup.py:738
+#: hortl/menus/databackup.py:689 hortl/menus/databackup.py:722 hortl/menus/databackup.py:757
 msgid "Aufbewahrung"
 msgstr "Retention"
 
-#: hortl/menus/databackup.py:685 hortl/menus/databackup.py:708 hortl/menus/databackup.py:741
+#: hortl/menus/databackup.py:701 hortl/menus/databackup.py:725 hortl/menus/databackup.py:760
 msgid "Upload-Limit"
 msgstr "Upload limit"
 
-#: hortl/menus/databackup.py:724 hortl/menus/databackup.py:700
+#: hortl/menus/databackup.py:741 hortl/menus/databackup.py:716
 msgid "Jetzt sichern"
 msgstr "Back up now"
 
-#: hortl/menus/databackup.py:778
+#: hortl/menus/databackup.py:830
 msgid "Es gibt noch keine Sicherungsstände."
 msgstr "There are no snapshots yet."
 
-#: hortl/menus/databackup.py:790
+#: hortl/menus/databackup.py:842
 msgid "Dieser Stand enthält keinen der aktuellen Shares."
 msgstr "This snapshot contains none of the current shares."
 
-#: hortl/menus/databackup.py:807 hortl/menus/databackup.py:810
+#: hortl/menus/databackup.py:859 hortl/menus/databackup.py:862
 msgid "Wiederhergestellt"
 msgstr "Restored"
 
-#: hortl/menus/databackup.py:116
+#: hortl/menus/databackup.py:124
 msgid "Neue Sicherung einrichten"
 msgstr "Set up a new backup"
 
-#: hortl/menus/databackup.py:117
+#: hortl/menus/databackup.py:125
 msgid "Cloud-Verbindungen anzeigen / entfernen"
 msgstr "Show / remove cloud connections"
 
-#: hortl/menus/databackup.py:118
+#: hortl/menus/databackup.py:126
 msgid "restic / rclone prüfen und installieren"
 msgstr "Check and install restic / rclone"
 
-#: hortl/menus/databackup.py:144
+#: hortl/menus/databackup.py:152
 msgid ""
 "\n"
 "\n"
@@ -1486,23 +1574,23 @@ msgstr ""
 "\n"
 "Install now (apt)?"
 
-#: hortl/menus/databackup.py:146 hortl/menus/databackup.py:168
+#: hortl/menus/databackup.py:154 hortl/menus/databackup.py:176
 msgid "Installiere "
 msgstr "Installing "
 
-#: hortl/menus/databackup.py:179
+#: hortl/menus/databackup.py:187
 msgid "Eine Sicherung '{name}' existiert bereits."
 msgstr "A backup '{name}' already exists."
 
-#: hortl/menus/databackup.py:186
+#: hortl/menus/databackup.py:194
 msgid "USB-Platte am Pi"
 msgstr "USB disk on the server"
 
-#: hortl/menus/databackup.py:187
+#: hortl/menus/databackup.py:195
 msgid "Cloud-Speicher (Google Drive, OneDrive, Dropbox, pCloud, Nextcloud, ...)"
 msgstr "Cloud storage (Google Drive, OneDrive, Dropbox, pCloud, Nextcloud, ...)"
 
-#: hortl/menus/databackup.py:214
+#: hortl/menus/databackup.py:222
 msgid ""
 "Sicherung '{name}' ist eingerichtet (täglich {time}).\n"
 "\n"
@@ -1512,47 +1600,47 @@ msgstr ""
 "\n"
 "Start the first backup now? It runs in the background; the first one can take hours depending on the amount of data."
 
-#: hortl/menus/databackup.py:265
+#: hortl/menus/databackup.py:273
 msgid "Ungültiger oder bereits vergebener Name."
 msgstr "Invalid name or name already in use."
 
-#: hortl/menus/databackup.py:327
+#: hortl/menus/databackup.py:335
 msgid "anderer WebDAV-Server"
 msgstr "other WebDAV server"
 
-#: hortl/menus/databackup.py:333
+#: hortl/menus/databackup.py:341
 msgid "WebDAV-Adresse:"
 msgstr "WebDAV address:"
 
-#: hortl/menus/databackup.py:335
+#: hortl/menus/databackup.py:343
 msgid "Bitte eine Adresse mit https:// angeben."
 msgstr "Please enter an address starting with https://."
 
-#: hortl/menus/databackup.py:338 hortl/menus/databackup.py:366
+#: hortl/menus/databackup.py:346 hortl/menus/databackup.py:374
 msgid "Bitte angeben."
 msgstr "Please enter a value."
 
-#: hortl/menus/databackup.py:358
+#: hortl/menus/databackup.py:366
 msgid "Bitte eine Adresse angeben."
 msgstr "Please enter an address."
 
-#: hortl/menus/databackup.py:363
+#: hortl/menus/databackup.py:371
 msgid "Bitte eine Zahl zwischen 1 und 65535."
 msgstr "Please enter a number between 1 and 65535."
 
-#: hortl/menus/databackup.py:427
+#: hortl/menus/databackup.py:435
 msgid "Am PC einrichten und hier einfügen (empfohlen)"
 msgstr "Set up on your PC and paste here (recommended)"
 
-#: hortl/menus/databackup.py:428
+#: hortl/menus/databackup.py:436
 msgid "Assistent"
 msgstr "Wizard"
 
-#: hortl/menus/databackup.py:428
+#: hortl/menus/databackup.py:436
 msgid "Assistent von rclone hier im Terminal"
 msgstr "rclone's wizard here in the terminal"
 
-#: hortl/menus/databackup.py:482
+#: hortl/menus/databackup.py:490
 msgid ""
 "Ordner bei {label} für diese Sicherung:\n"
 "(Der Inhalt ist verschlüsselt; dort siehst du nur unlesbare Dateien.)"
@@ -1560,31 +1648,31 @@ msgstr ""
 "Folder at {label} for this backup:\n"
 "(The content is encrypted; you will only see unreadable files there.)"
 
-#: hortl/menus/databackup.py:485
+#: hortl/menus/databackup.py:493
 msgid "Bitte einen Ordnernamen angeben."
 msgstr "Please enter a folder name."
 
-#: hortl/menus/databackup.py:501 hortl/menus/databackup.py:462
+#: hortl/menus/databackup.py:509 hortl/menus/databackup.py:470
 msgid "Neue Verbindung einrichten"
 msgstr "Set up a new connection"
 
-#: hortl/menus/databackup.py:519
+#: hortl/menus/databackup.py:527
 msgid "Teste die Verbindung …"
 msgstr "Testing the connection …"
 
-#: hortl/menus/databackup.py:525 hortl/menus/databackup.py:516
+#: hortl/menus/databackup.py:533 hortl/menus/databackup.py:524
 msgid "Entfernen"
 msgstr "Remove"
 
-#: hortl/menus/databackup.py:571
+#: hortl/menus/databackup.py:579
 msgid "Format: HH:MM, z. B. 03:00"
 msgstr "Format: HH:MM, e.g. 03:00"
 
-#: hortl/menus/databackup.py:580
+#: hortl/menus/databackup.py:588
 msgid "Richte die verschlüsselte Sicherung ein … bitte warten"
 msgstr "Setting up the encrypted backup … please wait"
 
-#: hortl/menus/databackup.py:590
+#: hortl/menus/databackup.py:598
 msgid ""
 "An diesem Ort gibt es bereits eine Sicherung mit passendem Schlüssel.\n"
 "Sie wird weiterverwendet."
@@ -1592,7 +1680,7 @@ msgstr ""
 "There already is a backup with a matching key at this location.\n"
 "It will be used further."
 
-#: hortl/menus/databackup.py:613
+#: hortl/menus/databackup.py:621
 msgid ""
 "{head}WICHTIG - Schlüssel der Sicherung '{name}':\n"
 "\n"
@@ -1612,63 +1700,67 @@ msgstr ""
 "\n"
 "Stored on the server in: {key_file}"
 
-#: hortl/menus/databackup.py:640
+#: hortl/menus/databackup.py:648
 msgid "Sicherung:     {name} ({label}, verschlüsselt)"
 msgstr "Backup:        {name} ({label}, encrypted)"
 
-#: hortl/menus/databackup.py:641
+#: hortl/menus/databackup.py:649
 msgid "Ziel:          {where}"
 msgstr "Target:        {where}"
 
-#: hortl/menus/databackup.py:643
+#: hortl/menus/databackup.py:651
 msgid "Konfiguration: {value}"
 msgstr "Configuration: {value}"
 
-#: hortl/menus/databackup.py:644
+#: hortl/menus/databackup.py:652
 msgid "Zeitplan:      {value}"
 msgstr "Schedule:      {value}"
 
-#: hortl/menus/databackup.py:645
+#: hortl/menus/databackup.py:653
 msgid "Nächster Lauf: {value}"
 msgstr "Next run:      {value}"
 
-#: hortl/menus/databackup.py:646
+#: hortl/menus/databackup.py:654
 msgid "Aufbewahrung:  {keep_daily} Tage, {keep_weekly} Wochen, {keep_monthly} Monate"
 msgstr "Retention:     {keep_daily} days, {keep_weekly} weeks, {keep_monthly} months"
 
-#: hortl/menus/databackup.py:684
+#: hortl/menus/databackup.py:700
 msgid "Bitte eine Zahl angeben (0 = unbegrenzt)."
 msgstr "Please enter a number (0 = unlimited)."
 
-#: hortl/menus/databackup.py:700
+#: hortl/menus/databackup.py:716
 msgid "Sicherung sofort im Hintergrund starten"
 msgstr "Start a backup in the background right away"
 
-#: hortl/menus/databackup.py:701 hortl/menus/databackup.py:726 hortl/menus/status.py:75
+#: hortl/menus/databackup.py:717 hortl/menus/databackup.py:743 hortl/menus/status.py:75
 msgid "Status"
 msgstr "Status"
 
-#: hortl/menus/databackup.py:702
+#: hortl/menus/databackup.py:718
 msgid "Dateien aus einem früheren Stand zurückholen"
 msgstr "Get files back from an earlier snapshot"
 
-#: hortl/menus/databackup.py:713
+#: hortl/menus/databackup.py:730
 msgid "Schlüssel anzeigen"
 msgstr "Show key"
 
-#: hortl/menus/databackup.py:714 hortl/menus/databackup.py:749
+#: hortl/menus/databackup.py:731 hortl/menus/databackup.py:768
 msgid "Log"
 msgstr "Log"
 
-#: hortl/menus/databackup.py:714
+#: hortl/menus/databackup.py:731
 msgid "Ausgabe der letzten Läufe"
 msgstr "Output of the last runs"
 
-#: hortl/menus/databackup.py:715
+#: hortl/menus/databackup.py:732
 msgid "Sicherung entfernen (gesicherte Daten bleiben erhalten)"
 msgstr "Remove backup (backed-up data is kept)"
 
-#: hortl/menus/databackup.py:798
+#: hortl/menus/databackup.py:800 hortl/menus/databackup.py:809 hortl/menus/databackup.py:813
+msgid "Sicherung testen"
+msgstr "Test backup"
+
+#: hortl/menus/databackup.py:850
 msgid ""
 "Schritt 3/3: Was soll aus [{name}] wiederhergestellt werden?\n"
 "Unterordner oder Datei relativ zum Share, z. B.  Fotos/2024\n"
@@ -1678,11 +1770,11 @@ msgstr ""
 "Subfolder or file relative to the share, e.g.  Photos/2024\n"
 "Leave empty = whole share."
 
-#: hortl/menus/databackup.py:801
+#: hortl/menus/databackup.py:853
 msgid "Ungültiger Pfad."
 msgstr "Invalid path."
 
-#: hortl/menus/databackup.py:833
+#: hortl/menus/databackup.py:885
 msgid ""
 "Wiederhergestellt nach:\n"
 "{result}\n"
@@ -1694,27 +1786,27 @@ msgstr ""
 "\n"
 "On Windows in the share [{name}] in the folder '{basename}'."
 
-#: hortl/menus/databackup.py:143
+#: hortl/menus/databackup.py:151
 msgid "Für diese Sicherung werden benötigt: "
 msgstr "This backup needs: "
 
-#: hortl/menus/databackup.py:230
+#: hortl/menus/databackup.py:238
 msgid "{m}  {m2}  frei {human_bytes}"
 msgstr "{m}  {m2}  free {human_bytes}"
 
-#: hortl/menus/databackup.py:288
+#: hortl/menus/databackup.py:296
 msgid "Ausgabe von  rclone authorize \"{rclone_type}\"  einfügen (der Block zwischen ---> und <---End paste):"
 msgstr "Paste the output of  rclone authorize \"{rclone_type}\"  (the block between ---> and <---End paste):"
 
-#: hortl/menus/databackup.py:301
+#: hortl/menus/databackup.py:309
 msgid "Europa (Luxemburg)"
 msgstr "Europe (Luxembourg)"
 
-#: hortl/menus/databackup.py:472
+#: hortl/menus/databackup.py:480
 msgid "Teste die Verbindung zu {label} …"
 msgstr "Testing the connection to {label} …"
 
-#: hortl/menus/databackup.py:502
+#: hortl/menus/databackup.py:510
 msgid ""
 "Cloud-Verbindungen (gespeichert in {rclone_conf}).\n"
 "Verbindung wählen = testen oder entfernen."
@@ -1722,71 +1814,75 @@ msgstr ""
 "Cloud connections (stored in {rclone_conf}).\n"
 "Choose a connection = test or remove it."
 
-#: hortl/menus/databackup.py:515
+#: hortl/menus/databackup.py:523
 msgid "Verbindung '{choice}'"
 msgstr "Connection '{choice}'"
 
-#: hortl/menus/databackup.py:515
+#: hortl/menus/databackup.py:523
 msgid "Verbindung prüfen"
 msgstr "Check connection"
 
-#: hortl/menus/databackup.py:516
+#: hortl/menus/databackup.py:524
 msgid "Zugangsdaten löschen"
 msgstr "Delete credentials"
 
-#: hortl/menus/databackup.py:521
+#: hortl/menus/databackup.py:529
 msgid "Die Verbindung funktioniert."
 msgstr "The connection works."
 
-#: hortl/menus/databackup.py:539
+#: hortl/menus/databackup.py:547
 msgid "Alle Shares (auch später angelegte)"
 msgstr "All shares (including ones created later)"
 
-#: hortl/menus/databackup.py:540
+#: hortl/menus/databackup.py:548
 msgid "Nur ausgewählte Shares"
 msgstr "Only selected shares"
 
-#: hortl/menus/databackup.py:548
+#: hortl/menus/databackup.py:556
 msgid "Shares auswählen (Leertaste = an/aus):"
 msgstr "Select shares (space = on/off):"
 
-#: hortl/menus/databackup.py:556
+#: hortl/menus/databackup.py:564
 msgid "Bitte mindestens einen Share auswählen."
 msgstr "Please select at least one share."
 
-#: hortl/menus/databackup.py:643
+#: hortl/menus/databackup.py:651
 msgid "wird mitgesichert"
 msgstr "is backed up as well"
 
-#: hortl/menus/databackup.py:643
+#: hortl/menus/databackup.py:651
 msgid "nein"
 msgstr "no"
 
-#: hortl/menus/databackup.py:649
+#: hortl/menus/databackup.py:657
 msgid "Upload-Limit:  {value}"
 msgstr "Upload limit:  {value}"
 
-#: hortl/menus/databackup.py:653
+#: hortl/menus/databackup.py:661
 msgid "Letzter Lauf:  {time} - {result}"
 msgstr "Last run:      {time} - {result}"
 
-#: hortl/menus/databackup.py:711 hortl/menus/databackup.py:744
+#: hortl/menus/databackup.py:669
+msgid "Letzter Test:  {time} - {result}"
+msgstr "Last test:     {time} - {result}"
+
+#: hortl/menus/databackup.py:728 hortl/menus/databackup.py:763
 msgid "Pausieren"
 msgstr "Pause"
 
-#: hortl/menus/databackup.py:711 hortl/menus/databackup.py:744 hortl/menus/databackup.py:745
+#: hortl/menus/databackup.py:728 hortl/menus/databackup.py:763 hortl/menus/databackup.py:764
 msgid "Fortsetzen"
 msgstr "Resume"
 
-#: hortl/menus/databackup.py:712
+#: hortl/menus/databackup.py:729
 msgid "Automatische Sicherung anhalten"
 msgstr "Stop the automatic backup"
 
-#: hortl/menus/databackup.py:712
+#: hortl/menus/databackup.py:729
 msgid "Automatik wieder einschalten"
 msgstr "Switch the automatic backup on again"
 
-#: hortl/menus/databackup.py:717
+#: hortl/menus/databackup.py:734
 msgid ""
 "Sicherung '{name}' - {job_label}\n"
 "Starten, prüfen, wiederherstellen und einstellen."
@@ -1794,7 +1890,53 @@ msgstr ""
 "Backup '{name}' - {job_label}\n"
 "Start, check, restore and configure."
 
-#: hortl/menus/databackup.py:812
+#: hortl/menus/databackup.py:788
+msgid ""
+"Probe-Wiederherstellung für '{name}'\n"
+"\n"
+"hortl holt {count} zufällig ausgewählte Dateien aus dem neuesten Stand zurück, liest sie vollständig und vergleicht sie mit den Originalen, soweit diese seither unverändert sind.\n"
+"\n"
+"Die Dateien landen in einem Arbeitsordner, der danach gelöscht wird. An den Shares ändert sich nichts.\n"
+"\n"
+"Bei Cloud-Sicherungen werden dafür Daten heruntergeladen.\n"
+"\n"
+"Jetzt testen?"
+msgstr ""
+"Test restore for '{name}'\n"
+"\n"
+"hortl fetches {count} randomly chosen files from the newest snapshot, reads them completely and compares them with the originals, as far as these are unchanged since.\n"
+"\n"
+"The files go into a scratch folder that is deleted afterwards. The shares are not touched.\n"
+"\n"
+"For cloud backups, data is downloaded for this.\n"
+"\n"
+"Test now?"
+
+#: hortl/menus/databackup.py:808
+msgid ""
+"Test bestanden.\n"
+"\n"
+"{message}"
+msgstr ""
+"Test passed.\n"
+"\n"
+"{message}"
+
+#: hortl/menus/databackup.py:811
+msgid ""
+"Test FEHLGESCHLAGEN.\n"
+"\n"
+"{message}\n"
+"\n"
+"Bitte die Sicherung prüfen (Status, Log) und notfalls neu einrichten."
+msgstr ""
+"Test FAILED.\n"
+"\n"
+"{message}\n"
+"\n"
+"Please check the backup (Status, Log) and set it up again if necessary."
+
+#: hortl/menus/databackup.py:864
 msgid ""
 "Stand {snapshot_label}\n"
 "\n"
@@ -1814,7 +1956,7 @@ msgstr ""
 "\n"
 "Existing files are not changed."
 
-#: hortl/menus/databackup.py:828
+#: hortl/menus/databackup.py:880
 msgid ""
 "Wiederherstellung fehlgeschlagen:\n"
 "\n"
@@ -1824,7 +1966,7 @@ msgstr ""
 "\n"
 "{result}"
 
-#: hortl/menus/databackup.py:242
+#: hortl/menus/databackup.py:250
 msgid ""
 "{target} wird nach einem Neustart nicht automatisch eingehängt.\n"
 "\n"
@@ -1836,11 +1978,11 @@ msgstr ""
 "Add an entry to /etc/fstab? With the option 'nofail' the server still starts normally if the disk is missing.\n"
 "(Backup of the old file: /etc/fstab.hortl.bak)"
 
-#: hortl/menus/databackup.py:248
+#: hortl/menus/databackup.py:256
 msgid "Hinweis: {target} steht nicht in /etc/fstab und wird nach einem Neustart eventuell nicht eingehängt. Die Sicherung bricht dann mit einer Meldung ab (sie schreibt nie auf die SD-Karte)."
 msgstr "Note: {target} is not in /etc/fstab and may not be mounted after a reboot. The backup then stops with a message (it never writes to the system disk)."
 
-#: hortl/menus/databackup.py:273
+#: hortl/menus/databackup.py:281
 msgid ""
 "Die Verbindung konnte nicht gespeichert werden:\n"
 "{exc}"
@@ -1848,7 +1990,7 @@ msgstr ""
 "The connection could not be saved:\n"
 "{exc}"
 
-#: hortl/menus/databackup.py:317
+#: hortl/menus/databackup.py:325
 msgid ""
 "Passwort konnte nicht gespeichert werden:\n"
 "{exc}"
@@ -1856,7 +1998,7 @@ msgstr ""
 "The password could not be saved:\n"
 "{exc}"
 
-#: hortl/menus/databackup.py:475
+#: hortl/menus/databackup.py:483
 msgid ""
 "Die Verbindung zu {label} funktioniert nicht:\n"
 "\n"
@@ -1870,7 +2012,7 @@ msgstr ""
 "\n"
 "Check the credentials; if necessary remove it under 'Connections' and set it up again."
 
-#: hortl/menus/databackup.py:594
+#: hortl/menus/databackup.py:602
 msgid ""
 "Einrichten fehlgeschlagen:\n"
 "\n"
@@ -1880,15 +2022,15 @@ msgstr ""
 "\n"
 "{message}"
 
-#: hortl/menus/databackup.py:650
+#: hortl/menus/databackup.py:658
 msgid "keins"
 msgstr "none"
 
-#: hortl/menus/databackup.py:705
+#: hortl/menus/databackup.py:722
 msgid "{keep_daily} Tage, {keep_weekly} Wochen, {keep_monthly} Monate"
 msgstr "{keep_daily} days, {keep_weekly} weeks, {keep_monthly} months"
 
-#: hortl/menus/databackup.py:773
+#: hortl/menus/databackup.py:825
 msgid ""
 "Sicherungsstände konnten nicht gelesen werden:\n"
 "\n"
@@ -1898,7 +2040,7 @@ msgstr ""
 "\n"
 "{exc}"
 
-#: hortl/menus/databackup.py:295
+#: hortl/menus/databackup.py:303
 msgid ""
 "{exc}\n"
 "\n"
@@ -1908,15 +2050,15 @@ msgstr ""
 "\n"
 "Please paste the complete block between ---> and <---."
 
-#: hortl/menus/databackup.py:500
+#: hortl/menus/databackup.py:508
 msgid "nicht genutzt"
 msgstr "not used"
 
-#: hortl/menus/databackup.py:512
+#: hortl/menus/databackup.py:520
 msgid "Verbindung '{remote}' gespeichert. Du kannst sie jetzt bei einer neuen Sicherung auswählen."
 msgstr "Connection '{remote}' saved. You can now choose it for a new backup."
 
-#: hortl/menus/databackup.py:522
+#: hortl/menus/databackup.py:530
 msgid ""
 "Die Verbindung funktioniert nicht:\n"
 "\n"
@@ -1926,7 +2068,7 @@ msgstr ""
 "\n"
 "{err}"
 
-#: hortl/menus/databackup.py:583
+#: hortl/menus/databackup.py:591
 msgid ""
 "Einrichten fehlgeschlagen:\n"
 "\n"
@@ -1936,7 +2078,7 @@ msgstr ""
 "\n"
 "{exc}"
 
-#: hortl/menus/databackup.py:527
+#: hortl/menus/databackup.py:535
 msgid ""
 "'{choice}' wird noch von diesen Sicherungen genutzt: {join}.\n"
 "Zuerst die Sicherungen löschen."
@@ -1944,7 +2086,7 @@ msgstr ""
 "'{choice}' is still used by these backups: {join}.\n"
 "Delete the backups first."
 
-#: hortl/menus/databackup.py:529
+#: hortl/menus/databackup.py:537
 msgid ""
 "Zugangsdaten für '{choice}' entfernen?\n"
 "\n"
@@ -1954,15 +2096,15 @@ msgstr ""
 "\n"
 "The backed-up data at the service is kept."
 
-#: hortl/menus/databackup.py:727
+#: hortl/menus/databackup.py:744
 msgid "Status {name}"
 msgstr "Status {name}"
 
-#: hortl/menus/databackup.py:499
+#: hortl/menus/databackup.py:507
 msgid "genutzt von: {join}"
 msgstr "used by: {join}"
 
-#: hortl/menus/databackup.py:754
+#: hortl/menus/databackup.py:773
 msgid ""
 "Sicherung '{name}' entfernen?\n"
 "\n"

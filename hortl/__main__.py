@@ -85,7 +85,7 @@ def first_start(ui: UI, system: System, paths: Paths) -> Config | None:
 
 def backup_cli(args, paths: Paths | None = None, bpaths: BackupPaths | None = None,
                system: System | None = None) -> int:
-    """`hortl backup run <job>` (von systemd aufgerufen) und `backup status`."""
+    """`hortl backup run <job>` (von systemd aufgerufen), `backup verify <job>` und `backup status`."""
     paths = paths or Paths()
     bpaths = bpaths or BackupPaths()
     if not os.path.exists(paths.config_json):
@@ -104,6 +104,10 @@ def backup_cli(args, paths: Paths | None = None, bpaths: BackupPaths | None = No
             print(f"{job.name:<12} {bk.job_label(job, bpaths):<14} {state:<15} {result}")
             if st and not st.get("ok"):
                 print("             " + st.get("message", "").replace("\n", "\n             "))
+            vf = bk.load_verify(bpaths, job.name)
+            if vf:
+                print("             " + _("Letzter Test: {time} {result}").format(
+                    time=vf.get("time", "?"), result="OK" if vf.get("ok") else _("FEHLER")))
         return 0
 
     job = cfg.find_job(args.job)
@@ -115,6 +119,10 @@ def backup_cli(args, paths: Paths | None = None, bpaths: BackupPaths | None = No
             print(_("Bitte mit Root-Rechten starten."), file=sys.stderr)
             return 1
         system = System()
+    if args.action == "verify":
+        ok, message = bk.verify_sample(cfg, job, bpaths, system)
+        print(("OK: " if ok else _("FEHLER: ")) + message)
+        return 0 if ok else 1
     ok, _message = bk.run_job(cfg, job, bpaths, system)
     return 0 if ok else 1
 
@@ -160,6 +168,9 @@ def main(argv=None) -> int:
     run_parser = backup_actions.add_parser("run", help=_("eine Sicherung jetzt ausführen"))
     run_parser.add_argument("job", help=_("Name der Sicherung"))
     backup_actions.add_parser("status", help=_("Status aller Sicherungen anzeigen"))
+    verify_parser = backup_actions.add_parser(
+        "verify", help=_("Probe-Wiederherstellung: Stichprobe zurückholen und prüfen"))
+    verify_parser.add_argument("job", help=_("Name der Sicherung"))
     commands.add_parser("apply", help=_("smb.conf und Sicherungs-Timer aus der Konfiguration "
                                       "neu erzeugen (z. B. nach einem Update)"))
     args = parser.parse_args(argv)

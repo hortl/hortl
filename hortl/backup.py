@@ -19,7 +19,9 @@ import base64
 import binascii
 import configparser
 import json
+import hashlib
 import os
+import random
 import re
 import secrets
 from dataclasses import dataclass
@@ -57,6 +59,12 @@ TIME_RE = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
 # restic-Rückgabewerte
 RC_OK, RC_PARTIAL = 0, 3
 
+# Probe-Wiederherstellung: so viele Dateien, höchstens so groß
+VERIFY_FILES = 5
+VERIFY_MAX_FILE = 50 * 1024 * 1024
+VERIFY_MAX_TOTAL = 200 * 1024 * 1024
+GLOB_CHARS = set("*?[]\\")
+
 
 @dataclass
 class BackupPaths:
@@ -78,6 +86,9 @@ class BackupPaths:
 
     def state_file(self, job: str) -> str:
         return os.path.join(self.state_dir, f"backup-{job}.json")
+
+    def verify_file(self, job: str) -> str:
+        return os.path.join(self.state_dir, f"verify-{job}.json")
 
 
 def timer_name(job: str) -> str:
@@ -165,8 +176,16 @@ def snapshots_cmd(job: BackupJob) -> list:
     return ["restic", "snapshots", "--json", "--tag", job.name]
 
 
-def restore_cmd(snapshot_id: str, target: str, include: str) -> list:
-    return ["restic", "restore", snapshot_id, "--target", target, "--include", include]
+def restore_cmd(snapshot_id: str, target: str, include) -> list:
+    includes = [include] if isinstance(include, str) else list(include)
+    cmd = ["restic", "restore", snapshot_id, "--target", target]
+    for path in includes:
+        cmd += ["--include", path]
+    return cmd
+
+
+def ls_cmd(snapshot_id: str) -> list:
+    return ["restic", "ls", "--json", snapshot_id]
 
 
 def parse_summary(stdout: str) -> dict:
@@ -510,20 +529,32 @@ def check_usb(job: BackupJob, system) -> str | None:
 # ---------------------------------------------------------------------------
 # Status
 # ---------------------------------------------------------------------------
-def load_status(bp: BackupPaths, job: str) -> dict | None:
+def _load_json(path: str) -> dict | None:
     try:
-        with open(bp.state_file(job), encoding="utf-8") as fh:
+        with open(path, encoding="utf-8") as fh:
             return json.load(fh)
     except (OSError, ValueError):
         return None
 
 
-def save_status(bp: BackupPaths, job: str, status: dict) -> None:
-    os.makedirs(bp.state_dir, exist_ok=True)
-    tmp = bp.state_file(job) + ".tmp"
+def _save_json(path: str, data: dict) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as fh:
-        json.dump(status, fh, indent=2, ensure_ascii=False)
-    os.replace(tmp, bp.state_file(job))
+        json.dump(data, fh, indent=2, ensure_ascii=False)
+    os.replace(tmp, path)
+
+
+def load_status(bp: BackupPaths, job: str) -> dict | None:
+    return _load_json(bp.state_file(job))
+
+
+def save_status(bp: BackupPaths, job: str, status: dict) -> None:
+    _save_json(bp.state_file(job), status)
+
+
+def load_verify(bp: BackupPaths, job: str) -> dict | None:
+    return _load_json(bp.verify_file(job))
 
 
 def failed_jobs(cfg: Config, bp: BackupPaths) -> list:
@@ -533,6 +564,158 @@ def failed_jobs(cfg: Config, bp: BackupPaths) -> list:
         if job.enabled and status and not status.get("ok"):
             result.append(job.name)
     return result
+
+
+# ---------------------------------------------------------------------------
+# Probe-Wiederherstellung
+# ---------------------------------------------------------------------------
+def parse_ls(stdout: str) -> list:
+    """Dateien aus `restic ls --json`: [{"path", "size"}, ...]."""
+    files = []
+    for line in (stdout or "").splitlines():
+        line = line.strip()
+        if not line.startswith("{"):
+            continue
+        try:
+            data = json.loads(line)
+        except ValueError:
+            continue
+        if data.get("type") == "file" and data.get("path"):
+            files.append({"path": data["path"], "size": int(data.get("size") or 0)})
+    return files
+
+
+def pick_sample(files: list, roots: list, count: int = VERIFY_FILES,
+                rng: random.Random | None = None) -> list:
+    """Zufällige Stichprobe aus den Dateien unterhalb von `roots`.
+
+    Bevorzugt nicht-leere Dateien, überspringt sehr große Dateien und Namen mit
+    Platzhalterzeichen (restic --include versteht sie als Muster).
+    """
+    rng = rng or random.Random()
+    prefixes = [r.rstrip("/") + "/" for r in roots]
+    pool = [f for f in files
+            if any(f["path"].startswith(p) for p in prefixes)
+            and f["size"] <= VERIFY_MAX_FILE
+            and not GLOB_CHARS & set(f["path"])]
+    filled = [f for f in pool if f["size"] > 0]
+    pool = filled or pool
+    rng.shuffle(pool)
+    sample, total = [], 0
+    for f in pool:
+        if len(sample) >= count:
+            break
+        if total + f["size"] > VERIFY_MAX_TOTAL:
+            continue
+        sample.append(f)
+        total += f["size"]
+    return sample
+
+
+def _sha256(path: str) -> str:
+    digest = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 16), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _snapshot_epoch(snap: dict) -> float | None:
+    """Zeitpunkt eines Stands als Unix-Zeit (restic liefert Nanosekunden)."""
+    text = snap.get("time", "")
+    match = re.match(r"^(.*T\d\d:\d\d:\d\d)(\.\d+)?(Z|[+-]\d\d:\d\d)?$", text)
+    if not match:
+        return None
+    frac = (match.group(2) or ".0")[:7]
+    zone = match.group(3) or "+00:00"
+    try:
+        return datetime.fromisoformat(match.group(1) + frac
+                                      + ("+00:00" if zone == "Z" else zone)).timestamp()
+    except ValueError:
+        return None
+
+
+def verify_sample(cfg: Config, job: BackupJob, bp: BackupPaths, system,
+                  count: int = VERIFY_FILES, rng: random.Random | None = None,
+                  now=None) -> tuple:
+    """Holt eine Stichprobe aus dem neuesten Stand zurück und prüft sie.
+
+    Die Dateien landen in einem Arbeitsordner unter /var/lib/hortl, der danach
+    gelöscht wird; an den Shares ändert sich nichts. restic prüft beim Lesen die
+    Prüfsummen aller Datenblöcke. Ist das Original seit der Sicherung unverändert,
+    wird es zusätzlich bitgenau verglichen. Liefert (ok, meldung) und speichert
+    das Ergebnis.
+    """
+    now = now or datetime.now()
+
+    def finish(ok: bool, message: str, **extra):
+        _save_json(bp.verify_file(job.name),
+                   {"time": now.isoformat(timespec="seconds"), "ok": ok,
+                    "message": message, **extra})
+        return ok, message
+
+    if system.dry_run:
+        return True, _("Probelauf: Die Probe-Wiederherstellung wird nicht ausgeführt.")
+    try:
+        snaps = list_snapshots(job, bp, system)
+    except RuntimeError as exc:
+        return finish(False, _("Sicherungsstände konnten nicht gelesen werden:\n{exc}").format(exc=exc))
+    if not snaps:
+        return finish(False, _("Es gibt noch keinen Sicherungsstand, der geprüft werden kann."))
+    snap = snaps[0]
+    label = snapshot_label(snap)
+    env = restic_env(job, bp)
+    proc = system.run(ls_cmd(snap["id"]), env=env, mutating=False)
+    if proc.returncode != 0:
+        return finish(False, _("Inhalt des Stands {label} konnte nicht gelesen werden:\n{err}").format(
+            label=label, err=_tail(proc.stderr)), snapshot=snap.get("short_id", ""))
+    roots = [s.path for s in cfg.shares if s.path in snap.get("paths", [])]
+    sample = pick_sample(parse_ls(proc.stdout), roots, count, rng)
+    if not sample:
+        return finish(True, _("Stand {label}: Die gesicherten Shares enthalten keine Dateien, "
+                              "die geprüft werden könnten.").format(label=label),
+                      snapshot=snap.get("short_id", ""))
+
+    os.makedirs(bp.state_dir, exist_ok=True)
+    work = os.path.join(bp.state_dir, "verify-" + secrets.token_hex(4))
+    try:
+        proc = system.run(restore_cmd(snap["id"], work, [f["path"] for f in sample]), env=env)
+        if proc.returncode != 0:
+            return finish(False, _("Probe-Wiederherstellung aus Stand {label} fehlgeschlagen:\n{err}").format(
+                label=label, err=_tail(proc.stderr)), snapshot=snap.get("short_id", ""))
+        taken = _snapshot_epoch(snap)
+        compared, errors = 0, []
+        for f in sample:
+            restored = work + f["path"]
+            if not os.path.isfile(restored):
+                errors.append(_("fehlt: {path}").format(path=f["path"]))
+                continue
+            if os.path.getsize(restored) != f["size"]:
+                errors.append(_("falsche Größe: {path}").format(path=f["path"]))
+                continue
+            original = f["path"]
+            try:
+                unchanged = (taken is not None and os.path.isfile(original)
+                             and os.path.getsize(original) == f["size"]
+                             and os.path.getmtime(original) <= taken)
+            except OSError:
+                unchanged = False
+            if unchanged:
+                compared += 1
+                if _sha256(restored) != _sha256(original):
+                    errors.append(_("Inhalt weicht vom Original ab: {path}").format(path=f["path"]))
+    finally:
+        system.run(["rm", "-rf", work])
+
+    total = human_bytes(sum(f["size"] for f in sample))
+    if errors:
+        return finish(False, _("Stand {label}: {n} von {count} Dateien fehlerhaft:\n").format(
+            label=label, n=len(errors), count=len(sample)) + "\n".join(errors[:10]),
+            snapshot=snap.get("short_id", ""))
+    return finish(True, _("Stand {label}: {count} Dateien ({total}) zurückgeholt und gelesen, "
+                          "{compared} davon bitgenau mit dem Original verglichen - alles in Ordnung.").format(
+        label=label, count=len(sample), total=total, compared=compared),
+        snapshot=snap.get("short_id", ""), files=len(sample), compared=compared)
 
 
 # ---------------------------------------------------------------------------
@@ -590,11 +773,15 @@ def run_job(cfg: Config, job: BackupJob, bp: BackupPaths, system, now=None,
     if proc.returncode != 0:
         notes.append(_("Aufräumen alter Stände fehlgeschlagen: ") + _tail(proc.stderr, 3))
 
-    if now.day == 1:  # monatlich Repository prüfen
+    if now.day == 1:  # monatlich Repository prüfen und Stichprobe zurückholen
         proc = system.run(["restic", "check"], env=env)
         if proc.returncode != 0:
             return finish(False, _("Prüfung des Repositorys (restic check) meldet Fehler:\n")
                           + _tail(proc.stderr))
+        ok, message = verify_sample(cfg, job, bp, system, now=now)
+        log(_("Probe-Wiederherstellung: ") + message)
+        if not ok:
+            return finish(False, _("Probe-Wiederherstellung fehlgeschlagen:\n") + message)
 
     message = summary_text(status["summary"]) or _("Sicherung abgeschlossen.")
     if notes:

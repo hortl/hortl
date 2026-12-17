@@ -278,6 +278,7 @@ class RunJobTest(TempCase):
         forget = next(c for c in sys_.calls if c[:2] == ["restic", "forget"])
         self.assertIn("--prune", forget)
         self.assertTrue(any(c[:2] == ["restic", "check"] for c in sys_.calls))
+        self.assertTrue(any(c[:2] == ["restic", "snapshots"] for c in sys_.calls))  # Stichprobe
 
     def test_usb_not_mounted(self):
         self.write_key(self.usb)
@@ -361,6 +362,129 @@ class RepositoryTest(TempCase):
                              self.share_dir, os.path.join(self.share_dir, "W"))
         self.assertFalse(ok)
         self.assertIn("nicht enthalten", msg)
+
+
+POSIX_ONLY = unittest.skipIf(os.name == "nt", "restic-Pfade (Ziel + absoluter Pfad) nur unter POSIX")
+
+
+class VerifyTest(TempCase):
+    FUTURE = "2099-01-01T03:00:00.123456789+01:00"   # Stand jünger als alle Dateien
+    PAST = "2000-01-01T03:00:00Z"
+
+    def setUp(self):
+        super().setUp()
+        self.share_dir = self.share_dir.replace(os.sep, "/")
+        self.cfg.shares[0].path = self.share_dir
+        self.files = {}
+        for rel, data in {"a.txt": b"hallo", "Fotos/b.jpg": b"x" * 2000,
+                          "Fotos/leer.txt": b"", "Fotos/[muster].txt": b"glob"}.items():
+            path = os.path.join(self.share_dir, rel)
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "wb") as fh:
+                fh.write(data)
+            self.files[path.replace(os.sep, "/")] = data
+        self.write_key(self.usb)
+
+    def ls_output(self):
+        lines = [json.dumps({"struct_type": "snapshot", "id": "s1"}),
+                 json.dumps({"type": "dir", "path": self.share_dir.replace(os.sep, "/")})]
+        lines += [json.dumps({"type": "file", "path": p, "size": len(d)})
+                  for p, d in self.files.items()]
+        return "\n".join(lines) + "\n"
+
+    def system(self, time=FUTURE, corrupt=False, restore_rc=0):
+        snaps = [{"id": "s1", "short_id": "s1", "time": time,
+                  "paths": [self.share_dir.replace(os.sep, "/")]}]
+
+        def fake_restore(cmd):
+            target = cmd[cmd.index("--target") + 1]
+            includes = [cmd[i + 1] for i, c in enumerate(cmd) if c == "--include"]
+            self.restored = includes
+            for inc in includes:
+                dest = target + inc
+                os.makedirs(os.path.dirname(dest), exist_ok=True)
+                data = self.files[inc]
+                with open(dest, "wb") as fh:
+                    fh.write(b"y" * len(data) if corrupt else data)
+            return done(restore_rc, "", "Fatal: kaputt" if restore_rc else "")
+
+        return FakeSystem({"restic snapshots": done(0, json.dumps(snaps)),
+                           "restic ls": done(0, self.ls_output()),
+                           "restic restore": fake_restore})
+
+    def leftovers(self):
+        return [n for n in os.listdir(self.bp.state_dir) if n.startswith("verify-") and
+                not n.endswith(".json")]
+
+    def test_parse_ls(self):
+        files = bk.parse_ls(self.ls_output())
+        self.assertEqual(len(files), 4)
+        self.assertTrue(all("path" in f and "size" in f for f in files))
+
+    def test_pick_sample_filters(self):
+        files = bk.parse_ls(self.ls_output()) + [
+            {"path": "/anderswo/x", "size": 1},
+            {"path": self.share_dir + "/riesig.iso", "size": bk.VERIFY_MAX_FILE + 1}]
+        sample = bk.pick_sample(files, [self.share_dir], 10, bk.random.Random(1))
+        self.assertEqual(sorted(os.path.basename(f["path"]) for f in sample), ["a.txt", "b.jpg"])  # nicht leer, kein Muster
+
+    @POSIX_ONLY
+    def test_ok_and_compared(self):
+        ok, msg = bk.verify_sample(self.cfg, self.usb, self.bp, self.system())
+        self.assertTrue(ok, msg)
+        self.assertIn("2 davon bitgenau", msg)
+        self.assertEqual(self.leftovers(), [])
+        vf = bk.load_verify(self.bp, "usb")
+        self.assertTrue(vf["ok"])
+        self.assertEqual(vf["compared"], 2)
+
+    @POSIX_ONLY
+    def test_detects_corruption(self):
+        ok, msg = bk.verify_sample(self.cfg, self.usb, self.bp, self.system(corrupt=True))
+        self.assertFalse(ok)
+        self.assertIn("weicht vom Original ab", msg)
+        self.assertFalse(bk.load_verify(self.bp, "usb")["ok"])
+        self.assertEqual(self.leftovers(), [])
+
+    @POSIX_ONLY
+    def test_changed_originals_are_only_read(self):
+        ok, msg = bk.verify_sample(self.cfg, self.usb, self.bp,
+                                   self.system(time=self.PAST, corrupt=True))
+        self.assertTrue(ok, msg)            # Original neuer als der Stand: kein Vergleich
+        self.assertIn("0 davon bitgenau", msg)
+
+    @POSIX_ONLY
+    def test_restore_failure(self):
+        ok, msg = bk.verify_sample(self.cfg, self.usb, self.bp, self.system(restore_rc=1))
+        self.assertFalse(ok)
+        self.assertIn("kaputt", msg)
+        self.assertEqual(self.leftovers(), [])
+
+    def test_no_snapshots(self):
+        sys_ = FakeSystem({"restic snapshots": done(0, "[]")})
+        ok, msg = bk.verify_sample(self.cfg, self.usb, self.bp, sys_)
+        self.assertFalse(ok)
+        self.assertIn("noch keinen Sicherungsstand", msg)
+
+    @POSIX_ONLY
+    def test_monthly_run_verifies(self):
+        sys_ = self.system(corrupt=True)
+        with mock.patch.object(bk, "mount_root", return_value="/mnt/backup"):
+            ok, msg = bk.run_job(self.cfg, self.usb, self.bp, sys_,
+                                 now=datetime(2026, 12, 1, 3, 0), log=lambda m: None)
+        self.assertFalse(ok)
+        self.assertIn("Probe-Wiederherstellung fehlgeschlagen", msg)
+
+    @POSIX_ONLY
+    def test_cli_verify(self):
+        paths = Paths(config_json=os.path.join(self.tmp.name, "c.json"))
+        self.cfg.save(paths.config_json)
+        with redirect_stdout(io.StringIO()) as out:
+            rc = backup_cli(SimpleNamespace(action="verify", job="usb"), paths, self.bp, self.system())
+        self.assertEqual(rc, 0, out.getvalue())
+        with redirect_stdout(io.StringIO()) as out:
+            backup_cli(SimpleNamespace(action="status"), paths, self.bp)
+        self.assertIn("Letzter Test", out.getvalue())
 
 
 class CliAndModelTest(TempCase):

@@ -439,6 +439,7 @@ Automatic
 Command line
   sudo hortl backup status
   sudo hortl backup run <name>
+  sudo hortl backup verify <name>    (test restore)
 """
 
 JOB_EDIT = r"""
@@ -449,6 +450,11 @@ Back up now       Starts the backup immediately in the background.
 Status            Target, scope, schedule, next and last run with
                   result (new/changed files, size).
 Restore           Get files back from an earlier snapshot.
+Test              Test restore: fetches 5 random files from the
+                  newest snapshot into a scratch folder, reads them
+                  completely and compares them with the originals.
+                  Also runs automatically on the 1st of every
+                  month. The shares are not touched.
 Shares            All shares (including future ones) or a
                   selection; optionally the Samba/hortl
                   configuration.

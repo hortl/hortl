@@ -96,6 +96,14 @@ def _last(app, job: BackupJob) -> str:
     return ("OK " if st.get("ok") else _("FEHLER ")) + _fmt_time(st.get("finished") or st.get("started"))
 
 
+def _verify_label(app, job: BackupJob) -> str:
+    vf = bk.load_verify(app.bpaths, job.name)
+    if not vf:
+        return _("Probe-Wiederherstellung (noch nie getestet)")
+    return (_("Probe-Wiederherstellung, zuletzt ") + ("OK " if vf.get("ok") else _("FEHLER "))
+            + _fmt_time(vf.get("time")))
+
+
 def _schedule(job: BackupJob) -> str:
     return _("täglich {time}").format(time=job.time) if job.enabled else "pausiert"
 
@@ -655,6 +663,14 @@ def status_text(app, job: BackupJob) -> str:
         lines += ["", st.get("message", "")]
     else:
         lines.append(_("Letzter Lauf:  noch nie"))
+    vf = bk.load_verify(app.bpaths, job.name)
+    lines.append("")
+    if vf:
+        lines.append(_("Letzter Test:  {time} - {result}").format(
+            time=_fmt_time(vf.get("time")), result="OK" if vf.get("ok") else _("FEHLER")))
+        lines.append(vf.get("message", ""))
+    else:
+        lines.append(_("Letzter Test:  noch nie (Menüpunkt 'Testen')"))
     return "\n".join(lines)
 
 
@@ -700,6 +716,7 @@ def edit(app, name: str) -> None:
             (_("Jetzt sichern"), _("Sicherung sofort im Hintergrund starten")),
             (_("Status"), _last(app, job)),
             (_("Wiederherstellen"), _("Dateien aus einem früheren Stand zurückholen")),
+            (_("Testen"), _verify_label(app, job)),
             ("Shares", _shares_label(app, job)),
             (_("Zeitplan"), _schedule(job)),
             (_("Aufbewahrung"), _("{keep_daily} Tage, {keep_weekly} Wochen, {keep_monthly} Monate").format(keep_daily=job.keep_daily, keep_weekly=job.keep_weekly, keep_monthly=job.keep_monthly)),
@@ -727,6 +744,8 @@ def edit(app, name: str) -> None:
             ui.textbox(status_text(app, job), title=_("Status {name}").format(name=job.name))
         elif choice == _("Wiederherstellen"):
             restore_menu(app, job)
+        elif choice == _("Testen"):
+            verify_menu(app, job)
         elif choice == "Shares":
             if choose_shares(app, job):
                 app.save_backup_config()
@@ -759,6 +778,39 @@ def edit(app, name: str) -> None:
             app.cfg.backup_jobs = [j for j in app.cfg.backup_jobs if j.name != job.name]
             app.save_backup_config()
             return
+
+
+# ---------------------------------------------------------------------------
+# Probe-Wiederherstellung
+# ---------------------------------------------------------------------------
+def verify_menu(app, job: BackupJob) -> None:
+    ui = app.ui
+    if not ui.yesno(_("Probe-Wiederherstellung für '{name}'\n"
+                      "\n"
+                      "hortl holt {count} zufällig ausgewählte Dateien aus dem neuesten "
+                      "Stand zurück, liest sie vollständig und vergleicht sie mit den "
+                      "Originalen, soweit diese seither unverändert sind.\n"
+                      "\n"
+                      "Die Dateien landen in einem Arbeitsordner, der danach gelöscht wird. "
+                      "An den Shares ändert sich nichts.\n"
+                      "\n"
+                      "Bei Cloud-Sicherungen werden dafür Daten heruntergeladen.\n"
+                      "\n"
+                      "Jetzt testen?").format(name=job.name, count=bk.VERIFY_FILES),
+                    title=_("Sicherung testen")):
+        return
+    ui.infobox(_("Probe-Wiederherstellung läuft … bitte warten"))
+    try:
+        ok, message = bk.verify_sample(app.cfg, job, app.bpaths, app.system)
+    except CommandError as exc:
+        ok, message = False, str(exc)
+    if ok:
+        ui.msgbox(_("Test bestanden.\n\n{message}").format(message=message),
+                  title=_("Sicherung testen"))
+    else:
+        ui.msgbox(_("Test FEHLGESCHLAGEN.\n\n{message}\n\n"
+                    "Bitte die Sicherung prüfen (Status, Log) und notfalls neu einrichten.").format(
+                        message=message), title=_("Sicherung testen"))
 
 
 # ---------------------------------------------------------------------------
