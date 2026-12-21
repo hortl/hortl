@@ -95,10 +95,10 @@
 <rect x="825.6" y="580" width="58.6" height="21" fill="#1f4fa8"/>
 </g>
 <g font-family="DejaVu Sans Mono,Menlo,Consolas,monospace" font-size="16" style="white-space:pre">
-<text x="0.0" y="15" fill="#d4d4d4" textLength="105.6" lengthAdjust="spacingAndGlyphs">hortl 2.2.1</text>
+<text x="0.0" y="15" fill="#d4d4d4" textLength="105.6" lengthAdjust="spacingAndGlyphs">hortl 2.3.0</text>
 <text x="124.8" y="15" fill="#d4d4d4" textLength="345.6" lengthAdjust="spacingAndGlyphs">[DRY RUN - no changes to the system]</text>
 <text x="67.2" y="35" fill="#1b1b1b" textLength="307.2" lengthAdjust="spacingAndGlyphs">┌──────────────────────────────┤</text>
-<text x="384.0" y="35" fill="#b83a3a" textLength="105.6" lengthAdjust="spacingAndGlyphs">hortl 2.2.1</text>
+<text x="384.0" y="35" fill="#b83a3a" textLength="105.6" lengthAdjust="spacingAndGlyphs">hortl 2.3.0</text>
 <text x="499.2" y="35" fill="#1b1b1b" textLength="316.8" lengthAdjust="spacingAndGlyphs">├───────────────────────────────┐</text>
 <text x="67.2" y="55" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
 <text x="96.0" y="55" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">_</text>
@@ -120,7 +120,7 @@
 <text x="67.2" y="155" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
 <text x="806.4" y="155" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
 <text x="67.2" y="175" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="134.4" y="175" fill="#1b1b1b" textLength="124.8" lengthAdjust="spacingAndGlyphs">Version 2.2.1</text>
+<text x="134.4" y="175" fill="#1b1b1b" textLength="124.8" lengthAdjust="spacingAndGlyphs">Version 2.3.0</text>
 <text x="806.4" y="175" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
 <text x="67.2" y="195" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
 <text x="806.4" y="195" fill="#1b1b1b" textLength="9.6" lengthAdjust="spacingAndGlyphs">│</text>
