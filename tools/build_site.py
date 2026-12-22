@@ -176,6 +176,12 @@ def main() -> int:
           "AddType text/plain .sh\n"
           "AddType image/svg+xml .svg\n"
           "AddType image/x-icon .ico\n"
+          # Browser duerfen speichern, muessen aber nachfragen, ob es etwas Neues gibt.
+          "<IfModule mod_headers.c>\n"
+          "  <FilesMatch \"\\.(html|svg|png|ico)$\">\n"
+          "    Header set Cache-Control \"no-cache\"\n"
+          "  </FilesMatch>\n"
+          "</IfModule>\n"
           "Options -Indexes\n")
     write("robots.txt", "User-agent: *\nAllow: /\nSitemap: https://hortl.de/sitemap.xml\n")
     write("sitemap.xml",
