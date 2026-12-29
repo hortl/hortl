@@ -527,7 +527,10 @@ root lesbar). Die Daten selbst verschlüsselt restic schon auf dem
 Server - der Dienst sieht nur unlesbare Dateien.
 
 Google Drive, Dropbox, pCloud
-  Am Windows-PC rclone entpacken (rclone.org/downloads) und
+  Am einfachsten per Link: hortl vom PC aus so starten
+    ssh -t -L 53682:localhost:53682 <benutzer>@<server> "sudo hortl"
+  Der angezeigte Link führt zur Anmeldung, zu kopieren ist nichts.
+  Oder am Windows-PC rclone entpacken (rclone.org/downloads) und
     .\rclone.exe authorize "drive"     (bzw. "dropbox", "pcloud")
   ausführen, im Browser anmelden und den Block zwischen ---> und
   <--- im Terminal einfügen.

@@ -211,6 +211,8 @@ def create(app) -> None:
         return
     if not ask_schedule(app, job):
         return
+    if bk.is_cloud(job) and not _upload_limit(app, job):
+        return
     if job.plain:
         if not app.run_cmd(app.system.make_dir, job.location):
             return
@@ -299,15 +301,47 @@ def _save_remote(app, name: str, options: dict) -> str | None:
     return name
 
 
+def _tunnel_ready(app, label: str) -> bool:
+    user = os.environ.get("SUDO_USER") or _("<benutzer>")
+    return app.ui.yesno(_("Der Link funktioniert nur, wenn hortl vom PC aus mit einem Tunnel gestartet wurde:\n"
+                          "\n"
+                          "ssh -t -L 53682:localhost:53682 {user}@{server} \"sudo hortl\"\n"
+                          "\n"
+                          "Falls nicht: Abbrechen, hortl beenden und so neu starten.").format(
+                              user=user, server=app.system.hostname()),
+                        yes=_("Weiter"), no=_("Abbrechen"), title=label)
+
+
 def add_token_remote(app, rclone_type: str) -> str | None:
-    """Google Drive, Dropbox, pCloud: Anmeldung am PC, Token hier einfügen."""
+    """Google Drive, Dropbox, pCloud: Anmeldung im Browser am PC."""
     ui = app.ui
     label = bk.provider_name(rclone_type)
-    ui.msgbox(AUTHORIZE_HELP.format(name=label, type=rclone_type), title=label)
+    way = ui.radiolist(_("Wie möchtest du dich bei {label} anmelden?").format(label=label),
+                       [("link", _("Link am PC öffnen, ohne etwas zu kopieren (empfohlen)"), True),
+                        ("rclone", _("Mit rclone am PC, Ergebnis hier einfügen"), False)], title=label)
+    if way is None:
+        return None
+    if way == "link":
+        if not _tunnel_ready(app, label):
+            return None
+    else:
+        ui.msgbox(AUTHORIZE_HELP.format(name=label, type=rclone_type), title=label)
     name = _ask_remote_name(app, rclone_type if rclone_type != "drive" else "gdrive")
     if name is None:
         return None
-    while True:
+    token = hostname = None
+    if way == "link":
+        print("\033[2J\033[H" + _("== Anmeldung bei {label} ==\n"
+                                  "\n"
+                                  "Gleich erscheint eine Adresse mit \"auth?state=\" darin. Öffne sie vollständig im\n"
+                                  "Browser an deinem PC, melde dich an und erlaube den Zugriff.\n"
+                                  "Danach geht es hier von selbst weiter. Abbrechen mit Strg+C.\n").format(label=label), flush=True)
+        try:
+            token, hostname = bk.parse_token(app.system.rclone_authorize(rclone_type))
+        except (ValueError, CommandError):
+            ui.msgbox(_("Die Anmeldung hat nicht geklappt. Es wurde nichts geändert."), title=label)
+            return None
+    while token is None:
         text = ui.paste(_("Ausgabe von  rclone authorize \"{rclone_type}\"  einfügen (der Block zwischen ---> und <---End paste):").format(rclone_type=rclone_type), title=label)
         if text is None:
             return None

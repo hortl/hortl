@@ -564,21 +564,39 @@ class MenuFlowTest(TempCase):
     def test_create_google_drive_job(self):
         app, sys_ = self._app([
             ("radio", "cloud"), ("input", "cloud"),
-            ("menu", "drive"),                                   # Dienst
+            ("menu", "drive"), ("radio", "rclone"),              # Dienst, Anmeldeweg
             ("input", "gdrive"),                                 # Name der Verbindung
             ("paste", "kaputt"),                                 # ungültig ...
             ("paste", f"--->\n{TokenTest.TOKEN}\n<---End paste"),  # ... dann gültig
             ("input", "Backups/pi"),
-            ("radio", "alle"), ("yesno", True), ("radio", "woechentlich"), ("input", "04:00"), ("yesno", False),
+            ("radio", "alle"), ("yesno", True), ("radio", "woechentlich"), ("input", "04:00"),
+            ("input", "2000"), ("yesno", False),
         ])
         databackup.create(app)
         job = app.cfg.find_job("cloud")
+        self.assertEqual(job.upload_limit, 2000)
         self.assertEqual((job.kind, job.remote, job.location), ("cloud", "gdrive", "Backups/pi"))
         self.assertTrue(job.weekly)
         self.assertIn("OnCalendar=Sun *-*-* 04:00:00", sys_.files[os.path.join(self.bp.unit_dir, bk.timer_name("cloud"))])
         self.assertEqual(bk.remotes(self.bp), [("gdrive", "drive")])
         self.assertIn(["rclone", "--config", self.bp.rclone_conf, "lsd", "gdrive:"], sys_.calls)
         self.assertIn(["restic", "init"], sys_.calls)
+
+    def test_sign_in_with_link(self):
+        out = f"Paste the following into your remote machine --->\n{TokenTest.TOKEN}\n<---End paste\n"
+        answers = [("menu", "pcloud"), ("radio", "link"), ("yesno", True), ("input", "pcloud")]
+        app, sys_ = self._app(answers + [("radio", "eu")])
+        sys_.rclone_authorize = lambda kind: out if kind == "pcloud" else ""
+        with redirect_stdout(io.StringIO()) as shown:
+            self.assertEqual(databackup.add_remote(app), "pcloud")
+        self.assertNotIn("access_token", shown.getvalue())
+        self.assertEqual(bk.remotes(self.bp), [("pcloud", "pcloud")])
+        os.remove(self.bp.rclone_conf)
+        app, sys_ = self._app(answers)                          # abgebrochen: nichts gespeichert
+        sys_.rclone_authorize = lambda kind: ""
+        with redirect_stdout(io.StringIO()):
+            self.assertIsNone(databackup.add_remote(app))
+        self.assertEqual(bk.remotes(self.bp), [])
 
     def test_webdav_password_is_obscured(self):
         app, sys_ = self._app([

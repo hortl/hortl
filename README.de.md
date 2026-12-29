@@ -109,7 +109,8 @@ Automatische, **verschlüsselte** Sicherung der Shares mit [restic](https://rest
   Die Sicherung läuft nur, wenn genau diese Platte eingehängt ist. Seit 2.4 wahlweise auch **offen
   lesbar** (rsync, ein Ordner je Stand, unveränderte Dateien belegen nur einmal Platz).
 - **Cloud** (seit 2.0 jeder Dienst, den [rclone](https://rclone.org) kennt): `+` → *Cloud-Speicher*.
-  - Google Drive, Dropbox, pCloud: am Windows-PC [rclone](https://rclone.org/downloads/) entpacken,
+  - Google Drive, Dropbox, pCloud: am einfachsten per Link, dafür hortl vom PC aus mit Tunnel starten:
+    `ssh -t -L 53682:localhost:53682 <benutzer>@<server> "sudo hortl"`. Oder am Windows-PC [rclone](https://rclone.org/downloads/) entpacken,
     `.\rclone.exe authorize "drive"` (bzw. `dropbox`, `pcloud`) ausführen, Block in hortl einfügen.
   - Nextcloud/ownCloud/WebDAV und SFTP (NAS, Hetzner Storage Box): Adresse, Benutzer, Passwort.
   - OneDrive und alle weiteren (S3, Backblaze B2, MEGA, Box, …): am PC mit `rclone config` einrichten

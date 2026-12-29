@@ -532,7 +532,10 @@ the data itself on the server already - the service only sees
 unreadable files.
 
 Google Drive, Dropbox, pCloud
-  On a Windows PC unpack rclone (rclone.org/downloads) and run
+  Easiest by link: start hortl from your PC like this
+    ssh -t -L 53682:localhost:53682 <user>@<server> "sudo hortl"
+  The link shown leads to the sign-in, there is nothing to copy.
+  Or on a Windows PC unpack rclone (rclone.org/downloads) and run
     .\rclone.exe authorize "drive"     (or "dropbox", "pcloud")
   sign in in the browser and paste the block between ---> and
   <--- into the terminal.

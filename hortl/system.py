@@ -100,6 +100,20 @@ class System:
         except FileNotFoundError as exc:
             raise CommandError(cmd, 127, _("Programm nicht gefunden: {cmd}").format(cmd=cmd[0])) from exc
 
+    def rclone_authorize(self, rclone_type: str) -> str:
+        """Anmeldung bei einem Cloud-Dienst. Die Adresse erscheint im Terminal (stderr),
+        der Zugang kommt über stdout zurück und wird nicht angezeigt."""
+        cmd = ["rclone", "--config", "", "authorize", rclone_type, "--auth-no-open-browser"]
+        if self.dry_run:
+            self.log.append(shlex.join(cmd))
+            return ""
+        try:
+            return subprocess.run(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, text=True).stdout
+        except KeyboardInterrupt:
+            return ""
+        except FileNotFoundError as exc:
+            raise CommandError(cmd, 127, _("Programm nicht gefunden: {cmd}").format(cmd=cmd[0])) from exc
+
     @staticmethod
     def which(name: str):
         return shutil.which(name)

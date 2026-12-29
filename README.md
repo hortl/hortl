@@ -93,7 +93,8 @@ Automatic, **encrypted** backup of the shares with [restic](https://restic.net):
   The backup only runs if exactly this disk is mounted. Since 2.4 it can also be stored **openly
   readable** (rsync, one folder per snapshot, unchanged files use space only once).
 - **Cloud** (any service [rclone](https://rclone.org) knows): `+` → *Cloud storage*.
-  - Google Drive, Dropbox, pCloud: unpack [rclone](https://rclone.org/downloads/) on a PC,
+  - Google Drive, Dropbox, pCloud: easiest by link, start hortl from your PC with a tunnel:
+    `ssh -t -L 53682:localhost:53682 <user>@<server> "sudo hortl"`. Or unpack [rclone](https://rclone.org/downloads/) on a PC,
     run `.\rclone.exe authorize "drive"` (or `dropbox`, `pcloud`), paste the block into hortl.
   - Nextcloud/ownCloud/WebDAV and SFTP (NAS, Hetzner Storage Box): address, user, password.
   - OneDrive and all others (S3, Backblaze B2, MEGA, Box, …): set up with `rclone config` on a PC
