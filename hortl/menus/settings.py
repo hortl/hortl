@@ -82,10 +82,10 @@ def name_menu(app) -> None:
         g = app.cfg.globals
         items = [
             (_("Workgroup"), g.workgroup),
-            (_("Servername"), g.netbios_name or _("(Hostname des Pi)")),
+            (_("Servername"), g.netbios_name or _("(Hostname des Servers)")),
             (_("Beschreibung"), g.server_string),
         ]
-        choice = ui.menu(_("Name des Servers: so erscheint der Pi im Windows-Netzwerk."),
+        choice = ui.menu(_("Name des Servers: so erscheint er im Windows-Netzwerk."),
                          items, default=last, title=_("Global - Name"), help=HELP.GLOBAL_NAME)
         if choice is None:
             return
@@ -98,7 +98,7 @@ def name_menu(app) -> None:
                 app.commit(restart_nmbd=True)
         elif choice == _("Servername"):
             value = ui.ask_valid(_("Servername unter Windows (max. 15 Zeichen).\n"
-                                 "Leer lassen = Hostname des Pi verwenden:"),
+                                 "Leer lassen = Hostname des Servers verwenden:"),
                                  validate.netbios_name, g.netbios_name)
             if value is not None and value != g.netbios_name:
                 g.netbios_name = value
@@ -153,7 +153,7 @@ def netbios(app) -> None:
     if value:
         app.run_cmd(app.system.disable_service, "nmbd")
         if not any(app.system.package_installed(p) for p in WSDD_PACKAGES):
-            app.ui.msgbox(_("NetBIOS ist aus.\n\nDamit der Pi trotzdem im Explorer unter "
+            app.ui.msgbox(_("NetBIOS ist aus.\n\nDamit der Server trotzdem im Explorer unter "
                           "'Netzwerk' erscheint, installiere wsdd (Menü 5 Windows)."))
     else:
         app.run_cmd(app.system.enable_service, "nmbd")
@@ -185,7 +185,7 @@ def hosts_allow(app) -> None:
     current = _("alle") if not g.hosts_allow else "heimnetz" if g.hosts_allow == nets else "eigene"
     choice = app.ui.radiolist(
         _("Welche Rechner dürfen sich mit Samba verbinden?\n"
-        "(Der Pi selbst ist immer erlaubt.)"),
+        "(Der Server selbst ist immer erlaubt.)"),
         [(_("alle"), _("Alle Rechner (keine Einschränkung)"), current == _("alle")),
          ("heimnetz", _("Nur Heimnetz: ") + (" ".join(nets) or _("(nicht erkannt)")),
           current == "heimnetz"),
@@ -241,7 +241,7 @@ def security_menu(app) -> None:
                 app.commit()
         elif choice == _("Verschlüsselung"):
             value = _pick(app, _("Verschlüsselung der Datenübertragung (SMB3).\n"
-                          "Achtung: kostet auf dem Pi spürbar Leistung (v. a. Pi 4 und älter)."),
+                          "Achtung: kostet spürbar Leistung, vor allem auf kleinen Geräten (z. B. Raspberry Pi 4 und älter)."),
                           {e: ENCRYPTION_LABEL[e] for e in ENCRYPTION}, g.encryption)
             if value is not None and value != g.encryption:
                 g.encryption = value
@@ -377,24 +377,24 @@ def wsdd_menu(app) -> None:
         if app.system.service_active(pkg):
             ui.msgbox(_("{pkg} ist installiert und aktiv.\n"
                         "\n"
-                        "Der Pi erscheint im Windows-Explorer unter 'Netzwerk'.\n"
+                        "Der Server erscheint im Windows-Explorer unter 'Netzwerk'.\n"
                         "(Es kann nach dem Start einige Minuten dauern.)").format(pkg=pkg), title="Windows")
             return
         if ui.yesno(_("{pkg} ist installiert, läuft aber nicht.\n"
                       "\n"
                       "Jetzt aktivieren und starten?").format(pkg=pkg)):
             if app.run_cmd(app.system.enable_service, pkg):
-                ui.msgbox(_("{pkg} läuft. Der Pi erscheint gleich unter 'Netzwerk'.").format(pkg=pkg))
+                ui.msgbox(_("{pkg} läuft. Der Server erscheint gleich unter 'Netzwerk'.").format(pkg=pkg))
         return
 
     candidate = next((p for p in WSDD_PACKAGES if app.system.package_available(p)), None)
     if candidate is None:
         ui.msgbox(_("Weder wsdd2 noch wsdd sind in den Paketquellen verfügbar.\n"
                   "Ggf. vorher 'sudo apt update' ausführen.\n\n"
-                  "Ohne wsdd ist der Pi unter Windows weiterhin über \\\\<pi-name>\\<share> "
+                  "Ohne wsdd ist der Server unter Windows weiterhin über \\\\<server>\\<share> "
                   "erreichbar, erscheint aber nicht unter 'Netzwerk'."), title="Windows")
         return
-    if not ui.yesno(_("Damit der Pi im Windows-Explorer unter 'Netzwerk' erscheint, wird der Dienst '{candidate}' benötigt.\n"
+    if not ui.yesno(_("Damit der Server im Windows-Explorer unter 'Netzwerk' erscheint, wird der Dienst '{candidate}' benötigt.\n"
                       "\n"
                       "Jetzt installieren?").format(candidate=candidate),
                     title="Windows"):
@@ -403,4 +403,4 @@ def wsdd_menu(app) -> None:
     if app.run_cmd(app.system.apt_install, candidate) and \
             app.run_cmd(app.system.enable_service, candidate):
         ui.msgbox(_("{candidate} ist installiert und läuft.\n"
-                    "Der Pi erscheint gleich unter 'Netzwerk'.").format(candidate=candidate), title="Windows")
+                    "Der Server erscheint gleich unter 'Netzwerk'.").format(candidate=candidate), title="Windows")

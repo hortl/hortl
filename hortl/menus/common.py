@@ -87,7 +87,7 @@ def edit_options(app, options: dict, title: str, managed_keys=()) -> dict | None
 
 
 def on_root_fs(app, path: str) -> bool:
-    """Liegt der Pfad (bzw. sein nächster vorhandener Elternordner) auf der SD-Karte?"""
+    """Liegt der Pfad (bzw. sein nächster vorhandener Elternordner) auf der Systemplatte?"""
     probe = path
     while probe and not os.path.exists(probe):
         parent = os.path.dirname(probe)

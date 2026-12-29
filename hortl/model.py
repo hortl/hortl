@@ -103,7 +103,7 @@ BACKUP_KINDS = ("usb", "cloud", "pcloud")  # "pcloud" = Version 1.x
 
 @dataclass
 class BackupJob:
-    """Eine automatische Datensicherung (restic-Repository + Zeitplan)."""
+    """Eine automatische Datensicherung (Ziel + Zeitplan)."""
     name: str
     kind: str                       # "usb" | "cloud" (1.x: "pcloud")
     location: str                   # usb: Ordner auf der Platte; cloud: Ordner beim Dienst
@@ -111,7 +111,9 @@ class BackupJob:
     disk_uuid: str = ""             # usb: UUID des Dateisystems (richtige Platte?)
     shares: list = field(default_factory=list)   # leer = alle Shares (auch künftige)
     include_config: bool = True     # hortl-/Samba-Konfiguration mitsichern
-    time: str = "03:00"             # tägliche Startzeit
+    time: str = "03:00"             # Startzeit
+    weekly: bool = False            # nur sonntags statt täglich
+    plain: bool = False             # usb: offen lesbare Ordner statt restic
     enabled: bool = True
     keep_daily: int = 7
     keep_weekly: int = 4
@@ -147,6 +149,11 @@ class Config:
     accepted_terms: str = ""
 
     # ---- Suchen -------------------------------------------------------
+    def in_backup(self, path: str) -> bool:
+        """Liegt der Ordner in einer USB-Sicherung (oder ist er sie selbst)?"""
+        return any(job.kind == "usb" and (path.rstrip("/") + "/").startswith(job.location.rstrip("/") + "/")
+                   for job in self.backup_jobs if job.location)
+
     def find_job(self, name: str) -> BackupJob | None:
         return next((j for j in self.backup_jobs if j.name == name), None)
 

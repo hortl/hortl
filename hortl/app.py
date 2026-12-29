@@ -142,7 +142,7 @@ class App:
             (_("2 Benutzer"), _("Konten für die Anmeldung unter Windows"), users.menu),
             (_("3 Gruppen"), _("Benutzer zusammenfassen für gemeinsame Rechte"), groups.menu),
             ("4 Global", _("Servername, Netzwerk, Sicherheit, Protokoll"), settings.global_menu),
-            ("5 Windows", _("Pi im Explorer unter 'Netzwerk' anzeigen"), settings.wsdd_menu),
+            ("5 Windows", _("Server im Explorer unter 'Netzwerk' anzeigen"), settings.wsdd_menu),
             (_("6 Status"), _("Dienste, Verbindungen, Anmeldungen, Reparatur"), status.menu),
             ("7 Backup", _("Datensicherung (USB, Cloud), frühere Stände"), backup.menu),
             (_("8 Datenträger"), _("Platten einbinden, Speicherplatz, Belegung"), disks.menu),

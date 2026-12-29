@@ -17,7 +17,7 @@ Shares, Benutzer, Gruppen und Zugriffsrechte anlegen, ändern und löschen.
 | Anwenden | **sofort** nach jeder gespeicherten Änderung (prüfen → schreiben → reload) |
 | Sicherheit | SMB1 aus, Mindestprotokoll SMB2 |
 | Extras v1 | Gast-/öffentlicher Share, Windows-Sichtbarkeit über wsdd |
-| Projektort | `D:\Claude\hortl`, Installation auf dem Pi per `install.sh` |
+| Projektort | `D:\Claude\hortl`, Installation auf dem Server per `install.sh` |
 
 **Seit v1.1:** erweiterte globale Einstellungen (siehe 3.5), u. a. Beschränkung auf das Heimnetz
 und Protokoll der Anmeldungen.
@@ -149,7 +149,7 @@ Eine Liste aller Benutzer und Gruppen mit der aktuellen Stufe. Nach Auswahl eine
 | Protokoll | Log-Level 0–3, Anmeldungen protokollieren | `log level = N [auth_audit:3]` | reload |
 | Weitere | eigene `option = wert`-Paare (überschreiben bei Bedarf Standards) | werden nach den verwalteten Optionen ausgegeben | reload oder Neustart (Rückfrage) |
 
-„Heimnetz automatisch“ übernimmt die IPv4-Subnetze des Pi sowie `fe80::/10` und private ULA-Netze;
+„Heimnetz automatisch“ übernimmt die IPv4-Subnetze des Servers sowie `fe80::/10` und private ULA-Netze;
 öffentliche IPv6-Präfixe nicht (wechseln beim Provider). Jeder Share hat zusätzlich einen
 Editor für eigene Optionen (*Share → Zusatzoptionen*). Neustarts werden vorher bestätigt, weil
 verbundene Rechner kurz getrennt werden.
@@ -159,7 +159,7 @@ Das Hauptmenü zeigt eine Titelgrafik (Figlet-Stil), sofern das Terminal mindest
 
 ### 3.6 Windows-Sichtbarkeit
 Prüft, ob `wsdd2` oder `wsdd` installiert und aktiv ist. Wenn nicht, bietet das Tool `apt install` und das Aktivieren des Dienstes an.
-Ohne wsdd ist der Pi unter Windows nur über `\\name\share` erreichbar und nicht unter *Netzwerk* sichtbar.
+Ohne wsdd ist der Server unter Windows nur über `\\name\share` erreichbar und nicht unter *Netzwerk* sichtbar.
 
 ### 3.7 Status
 `smbd`/`nmbd`/`wsdd` aktiv?, Samba-Version, Liste der Shares, verbundene Clients (`smbstatus -b`),
@@ -177,17 +177,18 @@ Die systemd-Timer der Datensicherung werden danach angeglichen.
 
 | Ziel | Repository | Hinweise |
 |---|---|---|
-| USB-Platte | `<mountpunkt>/hortl-backup` | Auswahl aus eingehängten Platten; UUID wird gemerkt. Läuft nur, wenn genau diese Platte eingehängt ist; **nie auf die SD-Karte**. Optional `/etc/fstab`-Eintrag mit `nofail`. |
+| USB-Platte | `<mountpunkt>/hortl-backup` | Auswahl aus eingehängten Platten; UUID wird gemerkt. Läuft nur, wenn genau diese Platte eingehängt ist; **nie auf die Systemplatte**. Optional `/etc/fstab`-Eintrag mit `nofail`. |
+| USB-Platte, offen | `<mountpunkt>/hortl-sicherung/<Datum>/<Share>` | Ohne Verschlüsselung mit rsync, unveränderte Dateien als Hardlinks (nur Linux-Dateisysteme). Konfiguration in `_konfiguration` (nur root). Auf Wunsch als Nur-Lese-Share; Shares innerhalb einer Sicherung sind nie beschreibbar und werden nie mitgesichert. |
 | Cloud | `rclone:<remote>:<ordner>` | Jeder rclone-Dienst. Geführt: Google Drive/Dropbox/pCloud (Token von `rclone authorize "<typ>"` am PC, JSON oder Base64; pCloud mit Region), WebDAV/Nextcloud und SFTP (Formular, Passwort per `rclone obscure -` über stdin). Alle anderen: Abschnitt aus `rclone config show` einfügen oder `rclone config` interaktiv. Verbindungen in `/etc/hortl/rclone.conf` (0600). |
 
-- **Verschlüsselung:** restic verschlüsselt jedes Repository (AES-256). Schlüssel: zufällig erzeugt,
+- **Verschlüsselung:** restic verschlüsselt jedes Repository (nicht bei „offen“) (AES-256). Schlüssel: zufällig erzeugt,
   `/etc/hortl/backup/<job>.key` (0600). Er wird nach dem Einrichten angezeigt und kann jederzeit unter
   *Schlüssel* angesehen werden. Ohne Schlüssel gibt es keine Wiederherstellung. Existiert am Ziel schon ein
   Repository, wird es mit passendem Schlüssel weiterverwendet (Abfrage des alten Schlüssels).
 - **Umfang:** alle Shares (auch künftige) oder Auswahl; optional die Konfiguration (`/etc/hortl`, `/etc/samba`,
   `/var/lib/samba/private`). Ausgenommen: `.recycle`, `.DS_Store`, `Thumbs.db`, `._*`, Wiederherstellungs-Arbeitsordner.
-- **Zeitplan:** systemd-Timer `hortl-backup-<job>.timer` (täglich HH:MM, `Persistent=true`, also nachholen,
-  wenn der Pi aus war) startet `hortl-backup@<job>.service`, das `hortl backup run <job>` ausführt
+- **Zeitplan:** systemd-Timer `hortl-backup-<job>.timer` (täglich oder sonntags HH:MM, `Persistent=true`, also nachholen,
+  wenn der Server aus war) startet `hortl-backup@<job>.service`, das `hortl backup run <job>` ausführt
   (niedrige CPU-/IO-Priorität).
 - **Ablauf eines Laufs:** Prüfungen (Programme, Schlüssel, richtige USB-Platte) → `restic backup` →
   `restic forget` nach Aufbewahrung (Standard 7 Tage / 4 Wochen / 12 Monate), sonntags mit `--prune` →
@@ -305,7 +306,7 @@ Samba kann nie mehr erlauben als Linux. Damit das Rechte-Modell **nur** in Samba
 | Feld | Regel |
 |---|---|
 | Share-Name | 1–80 Zeichen, nicht `global`/`homes`/`printers`/`print$`, keine Zeichen `\ / : * ? " < > \| [ ] ; = , +`, eindeutig (Groß-/Kleinschreibung egal) |
-| Pfad | absolut, kein `/`, `/etc`, `/boot`, `/proc`, `/sys`, `/dev`, `/usr`, `/bin`, `/sbin`, `/lib`, `/root`; Warnung, wenn er auf der SD-Karte (Root-Dateisystem) liegt |
+| Pfad | absolut, kein `/`, `/etc`, `/boot`, `/proc`, `/sys`, `/dev`, `/usr`, `/bin`, `/sbin`, `/lib`, `/root`; Warnung, wenn er auf der Systemplatte (Root-Dateisystem) liegt |
 | Benutzername | `^[a-z_][a-z0-9_-]{0,31}$`, nicht bereits als Systemkonto vergeben (außer beim Freischalten) |
 | Gruppenname | wie Benutzername, nicht `smbdata` |
 | Passwort | mind. 8 Zeichen, zweimal identisch |
@@ -339,7 +340,7 @@ hortl/
 └── tests/                  # pytest: render, model, importer, validate (laufen auch unter Windows)
 ```
 
-- `system.py` lässt sich durch eine Fake-Implementierung ersetzen. So kann die Logik ohne Pi und ohne root getestet werden.
+- `system.py` lässt sich durch eine Fake-Implementierung ersetzen. So kann die Logik ohne Server und ohne root getestet werden.
 - Option `--dry-run`: zeigt die erzeugte `smb.conf` und die geplanten Systembefehle an, statt sie auszuführen.
 - Oberfläche komplett auf **Deutsch**.
 

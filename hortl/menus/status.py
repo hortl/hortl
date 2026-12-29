@@ -43,7 +43,7 @@ def overview(app) -> str:
 
 def repair_dirs(app) -> None:
     ui = app.ui
-    shares = [s for s in app.cfg.shares if os.path.isdir(s.path)]
+    shares = [s for s in app.cfg.shares if os.path.isdir(s.path) and not app.cfg.in_backup(s.path)]
     if not shares:
         ui.msgbox(_("Keine vorhandenen Share-Ordner gefunden."))
         return

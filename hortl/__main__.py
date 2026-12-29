@@ -100,7 +100,7 @@ def backup_cli(args, paths: Paths | None = None, bpaths: BackupPaths | None = No
             st = bk.load_status(bpaths, job.name) or {}
             result = _("noch nie gelaufen") if not st else \
                 f"{'OK' if st.get('ok') else _('FEHLER')} ({st.get('started', '?')})"
-            state = _("täglich {time}").format(time=job.time) if job.enabled else _("pausiert")
+            state = bk.schedule_label(job) if job.enabled else _("pausiert")
             print(f"{job.name:<12} {bk.job_label(job, bpaths):<14} {state:<15} {result}")
             if st and not st.get("ok"):
                 print("             " + st.get("message", "").replace("\n", "\n             "))

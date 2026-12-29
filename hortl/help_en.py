@@ -405,15 +405,23 @@ in the shares. The original file from before hortl is stored in
 DATABACKUP = r"""
 BACKUP
 
-hortl backs up the shares with "restic". Every backup is
-encrypted (AES-256) and contains several snapshots (versions):
+hortl backs up the shares encrypted with "restic" (AES-256) or,
+on a USB disk, optionally as open folders with "rsync".
+Every backup contains several snapshots (versions):
 if a file is deleted or encrypted e.g. by ransomware, the earlier
 version is kept.
 
 Targets
-  USB disk    Folder hortl-backup on a mounted disk. The backup
-              only runs if exactly this disk is mounted - it never
-              writes to the system disk.
+  USB disk    Folder on a mounted disk. The backup only runs if
+              exactly this disk is mounted - it never writes to
+              the system disk.
+              Encrypted: folder hortl-backup (restic).
+              Open: folder hortl-sicherung. Every snapshot is a
+              normal folder <date>/<share>, readable without a key
+              and without hortl (disk on a Linux computer; Windows
+              cannot read ext4 out of the box).
+              Unchanged files use space only once.
+              Please do not change or delete anything in there.
   Cloud       Via rclone to every service rclone knows:
               Google Drive, OneDrive, Dropbox, pCloud, Nextcloud,
               SFTP, S3, Backblaze B2 and many more. Only
@@ -426,7 +434,8 @@ Entries
   Programs       check and install restic/rclone
 
 Automatic
-  Every backup runs daily at the set time. If the server was off,
+  Every backup runs daily or on Sundays at the set time.
+  If the server was off,
   it is run later. Old snapshots are removed on Sundays according
   to the retention rule; on the 1st of the month the backup is
   checked for errors. Failed backups are shown in the main menu.
@@ -458,13 +467,16 @@ Test              Test restore: fetches 5 random files from the
 Shares            All shares (including future ones) or a
                   selection; optionally the Samba/hortl
                   configuration.
-Schedule          Daily start time (HH:MM).
+Schedule          Daily or on Sundays, start time (HH:MM).
 Retention         How many snapshots are kept, e.g. 7 4 12 = one
                   each of the last 7 days, 4 weeks and 12 months.
 Upload limit      (cloud) limits the upload speed so that the
                   internet connection is not slowed down.
 Pause             Stops the automatic backup; "Resume" starts it
                   again. Backing up manually remains possible.
+Share             (openly readable) Shows the backup in the Windows
+                  network, always read-only. Whoever has access
+                  sees the files of all backed-up shares.
 Key               Shows the key - keep it safe!
 Log               Output of the last runs (journalctl).
 Delete            Ends the automatic backup. Backed-up data and
@@ -494,7 +506,8 @@ CHOOSE A USB DISK
 All mounted disks except the system disk are shown, with device,
 file system and free space.
 
-The backup is stored in the folder hortl-backup on the disk.
+The backup is stored on the disk in the folder hortl-backup
+(encrypted) or hortl-sicherung (openly readable).
 hortl remembers the identifier (UUID) of the disk and only backs
 up if exactly this disk is mounted.
 

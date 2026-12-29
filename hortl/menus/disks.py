@@ -132,7 +132,7 @@ def mount_volume(app, vol: dict) -> str | None:
                   " - Programme (z. B. Docker) haben eingeschränkte Möglichkeiten,\n"
                   " - bei Stromausfall ist Datenverlust wahrscheinlicher.\n"
                   "\n"
-                  "Für eine Platte, die dauerhaft am Pi bleibt, ist ext4 besser\n"
+                  "Für eine Platte, die dauerhaft am Server bleibt, ist ext4 besser\n"
                   "(Vorbereiten - löscht aber alle Daten).\n"
                   "\n"
                   "Trotzdem so einbinden?").format(fstype=fstype),
@@ -158,7 +158,7 @@ def mount_volume(app, vol: dict) -> str | None:
     line = dk.fstab_line(vol["uuid"], target, fstype, gid, driver)
     if not ui.yesno(_("{vol} wird dauerhaft unter {target} eingebunden -\n"
                       "auch nach jedem Neustart. Fehlt die Platte einmal, startet\n"
-                      "der Pi trotzdem normal (Option nofail).\n"
+                      "der Server trotzdem normal (Option nofail).\n"
                       "\n"
                       "Neue Zeile in /etc/fstab:\n"
                       "{line}\n"

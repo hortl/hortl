@@ -29,7 +29,7 @@ Ein Update ist derselbe Befehl. Optionen:
 | Aufruf | Wirkung |
 |---|---|
 | `... \| sudo sh -s -- --yes` | ohne Rückfragen, fehlende Pakete werden installiert |
-| `... \| sudo HORTL_REF=v2.3.0 sh` | bestimmte Version (Tag oder Branch) |
+| `... \| sudo HORTL_REF=v2.4.0 sh` | bestimmte Version (Tag oder Branch) |
 | `HORTL_REPO=name/hortl` | anderes GitHub-Repository (Fork) |
 | `HORTL_URL=https://.../hortl.tar.gz` | Archiv von einer eigenen Adresse |
 
@@ -48,19 +48,19 @@ Die vollständige Benutzer-Dokumentation (HTML, z. B. für WordPress) liegt in
 
 ### Entwicklung: Updates vom Windows-PC per Git über SSH
 
-Einmal einrichten (fragt einmal das Pi-Passwort und ggf. das sudo-Passwort):
+Einmal einrichten (fragt einmal das Server-Passwort und ggf. das sudo-Passwort):
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\setup-pi.ps1 -User <name-auf-dem-pi>
 ```
 
-Danach bringt jedes Update den zuletzt **committeten** Stand auf den Pi und installiert ihn:
+Danach bringt jedes Update den zuletzt **committeten** Stand auf den Server und installiert ihn:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\deploy.ps1
 ```
 
-Auf dem Pi liegt das Repository in `~/hortl`; `git push` aktualisiert die Dateien dort
+Auf dem Server liegt das Repository in `~/hortl`; `git push` aktualisiert die Dateien dort
 direkt (`receive.denyCurrentBranch updateInstead`).
 
 ## Benutzung
@@ -106,7 +106,8 @@ NetBIOS **aus** + wsdd (Menü 5), Zugriff **nur Heimnetz**, Mindestprotokoll **S
 Automatische, **verschlüsselte** Sicherung der Shares mit [restic](https://restic.net):
 
 - **USB-Platte**: Platte einhängen (z. B. unter `/mnt/backup`), dann `+` → *USB-Platte*.
-  Die Sicherung läuft nur, wenn genau diese Platte eingehängt ist.
+  Die Sicherung läuft nur, wenn genau diese Platte eingehängt ist. Seit 2.4 wahlweise auch **offen
+  lesbar** (rsync, ein Ordner je Stand, unveränderte Dateien belegen nur einmal Platz).
 - **Cloud** (seit 2.0 jeder Dienst, den [rclone](https://rclone.org) kennt): `+` → *Cloud-Speicher*.
   - Google Drive, Dropbox, pCloud: am Windows-PC [rclone](https://rclone.org/downloads/) entpacken,
     `.\rclone.exe authorize "drive"` (bzw. `dropbox`, `pcloud`) ausführen, Block in hortl einfügen.
@@ -117,7 +118,7 @@ Automatische, **verschlüsselte** Sicherung der Shares mit [restic](https://rest
   - Verbindungen testen/entfernen: *Datensicherung → Verbindungen*. Passwörter werden mit
     `rclone obscure` (über stdin) verschleiert gespeichert.
 
-Die Sicherung läuft täglich zur gewählten Uhrzeit (wird nachgeholt, wenn der Server aus war),
+Die Sicherung läuft täglich oder wöchentlich (sonntags) zur gewählten Uhrzeit (wird nachgeholt, wenn der Server aus war),
 alte Stände werden nach der Aufbewahrungsregel entfernt (Standard: 7 Tage, 4 Wochen, 12 Monate).
 Wiederherstellen legt immer einen neuen Ordner `Wiederhergestellt_<datum>` im Share an.
 

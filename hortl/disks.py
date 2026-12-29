@@ -160,7 +160,7 @@ def mount_type(fstype: str, ntfs_driver: str = "ntfs3") -> str:
 
 
 def mount_options(fstype: str, gid: int) -> str:
-    """Einhängeoptionen. nofail: Pi startet auch ohne Platte.
+    """Einhängeoptionen. nofail: Server startet auch ohne Platte.
     Fremde Dateisysteme kennen keine Linux-Rechte: alles gehört root:smbdata,
     die Gruppe darf lesen und schreiben, andere nichts."""
     base = "defaults,nofail,x-systemd.device-timeout=10s"

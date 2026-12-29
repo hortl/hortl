@@ -74,7 +74,7 @@
 <h1>hortl</h1>
 <p>The lean file server for Debian – and a perfect fit for the Raspberry Pi. Shares, users, permissions, disks and encrypted backups – set up through clear menus in the style of <code>raspi-config</code>, without ever editing <code>smb.conf</code> by hand.</p>
 <pre><code>curl -fsSL https://hortl.de/install | sudo sh</code></pre>
-<small>Version 2.3 · One command on the server – then start <code>sudo hortl</code>. · English &amp; Deutsch · Free software (GPL-3.0) · <a href="https://hortl.de" style="color:#fff">hortl.de</a> · <a href="https://github.com/hortl/hortl" style="color:#fff">GitHub</a></small>
+<small>Version 2.4 · One command on the server – then start <code>sudo hortl</code>. · English &amp; Deutsch · Free software (GPL-3.0) · <a href="https://hortl.de" style="color:#fff">hortl.de</a> · <a href="https://github.com/hortl/hortl" style="color:#fff">GitHub</a></small>
 </div>
 
 <figure class="hortl-shot">
@@ -157,7 +157,7 @@
 <p>Without any questions (e.g. for automated setups):</p>
 <pre><code>curl -fsSL https://hortl.de/install | sudo sh -s -- --yes</code></pre>
 <p>A specific version instead of the latest one:</p>
-<pre><code>curl -fsSL https://hortl.de/install | sudo HORTL_REF=v2.3.0 sh</code></pre>
+<pre><code>curl -fsSL https://hortl.de/install | sudo HORTL_REF=v2.4.0 sh</code></pre>
 <div class="hortl-note">
 <p><strong>Read first, then run?</strong> A good habit with scripts from the internet. This is how it works in two steps:</p>
 <pre><code>curl -fsSL https://hortl.de/install -o get.sh
@@ -299,8 +299,15 @@ hortl --dry-run     <span class="hortl-c"># dry run: shows everything, changes n
 
 <h3>Targets</h3>
 <ul>
-<li><strong>USB disk:</strong> mount the disk (e.g. at <code>/mnt/backup</code>), then <span class="hortl-menu">7 Backup → Backup → + → USB disk</span>. The backup only runs if exactly this disk is mounted – an empty replacement disk is never written to by mistake.</li>
+<li><strong>USB disk:</strong> mount the disk (e.g. at <code>/mnt/backup</code>), then <span class="hortl-menu">7 Backup → Backup → + → USB disk</span>. The backup only runs if exactly this disk is mounted – an empty replacement disk is never written to by mistake. Since version 2.4 you can choose: <em>encrypted</em> (restic) or <em>openly readable</em> (rsync, see below).</li>
 <li><strong>Cloud storage:</strong> <span class="hortl-menu">+ → Cloud storage</span>. The connection is made by <a href="https://rclone.org" target="_blank" rel="noopener">rclone</a> – so every service rclone knows is available. The data is encrypted on the server already; the provider only sees unreadable blocks.</li>
+</ul>
+<h3>Openly readable backup on a USB disk</h3>
+<p>Every snapshot is a normal folder <code>&lt;date&gt;/&lt;share&gt;</code> below <code>hortl-sicherung</code> on the disk. It can be read without a key and without hortl, which helps in an emergency. Unchanged files use space only once.</p>
+<ul>
+<li>The disk needs a Linux file system (e.g. ext4). Windows therefore cannot read it directly, a Linux computer can.</li>
+<li><em>Share</em> in the backup job shows the backup in the Windows network – always read-only. Whoever has access sees the files of <strong>all</strong> backed-up shares.</li>
+<li>Anyone who gets hold of the disk can read everything. If you do not want that, choose the encrypted backup.</li>
 </ul>
 <p>USB and cloud can be combined – for example daily to the USB disk and additionally to the cloud as protection against fire, theft or power surges.</p>
 
@@ -333,7 +340,7 @@ Sign in in the browser and allow access. Copy the block printed between <code>--
 </div>
 
 <h3>Schedule and retention</h3>
-<p>The backup runs daily at the chosen time and is made up for if the server was off at that time. Old snapshots are removed according to the retention rule – default: 7 daily, 4 weekly and 12 monthly snapshots.</p>
+<p>The backup runs daily or weekly (Sundays) at the chosen time and is made up for if the server was off at that time. Old snapshots are removed according to the retention rule – default: 7 daily, 4 weekly and 12 monthly snapshots.</p>
 
 <h3>Restore</h3>
 <p>Choose a snapshot and a share in the backup job. hortl always puts the files into a <em>new</em> folder <code>Restored_&lt;date&gt;</code> in the share – existing files are never overwritten.</p>

@@ -33,7 +33,7 @@ def docker_info(app) -> str:
     lines = [
         _("Die Gruppe {SMBDATA} hat die GID {gid_text}.").format(SMBDATA=SMBDATA, gid_text=gid_text),
         "",
-        _("Docker-Container laufen nicht als Linux-Benutzer des Pi. Sie"),
+        _("Docker-Container laufen nicht als Linux-Benutzer des Servers. Sie"),
         _("bekommen Dateizugriff, indem sie mit der GID {gid_text} laufen.").format(gid_text=gid_text),
         "",
         _("Beliebiger Container (docker-compose.yml):"),
@@ -89,7 +89,7 @@ def add(app) -> None:
             _("'{name}' bekommt Lese- und Schreibzugriff auf die Dateien ALLER Shares.\n"
               "\n"
               "Die Rechte, die du in Samba pro Share vergibst, gelten nur für die\n"
-              "Anmeldung über das Netzwerk - Programme auf dem Pi greifen direkt auf\n"
+              "Anmeldung über das Netzwerk - Programme auf dem Server greifen direkt auf\n"
               "die Dateien zu (über die Gruppe {SMBDATA}).\n"
               "\n"
               "Fortfahren?").format(name=name, SMBDATA=SMBDATA), default_no=True, title=_("Dienstkonto")):
@@ -136,7 +136,7 @@ def menu(app) -> None:
                  for n, ours in accounts(app)]
         items += [(NEW, _("Programm/Konto Dateizugriff geben")),
                   (DOCKER, _("Werte für Docker-Container (GID {value})").format(value=gid if gid is not None else '?'))]
-        choice = app.ui.menu(_("Dienstkonten: Programme auf dem Pi (Paperless, Nextcloud, ...)\n"
+        choice = app.ui.menu(_("Dienstkonten: Programme auf dem Server (Paperless, Nextcloud, ...)\n"
                              "dürfen auf die Dateien der Shares zugreifen. Wählen = entziehen."),
                              items, default=last, title=_("Dienstkonten"), help=HELP.SERVICES)
         if choice is None:

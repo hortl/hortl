@@ -8,7 +8,7 @@ LINK_LOCAL_V6 = "fe80::/10"
 
 
 def home_networks(addresses: list) -> list:
-    """Leitet aus den Adressen des Pi die erlaubten Heimnetze ab.
+    """Leitet aus den Adressen des Servers die erlaubten Heimnetze ab.
 
     IPv4: das jeweilige Subnetz (z. B. 192.168.178.0/24).
     IPv6: Link-Local (fe80::/10) und private ULA-Netze (fd00::/8). Öffentliche

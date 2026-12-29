@@ -30,7 +30,7 @@ An update is the same command. Options:
 | Call | Effect |
 |---|---|
 | `... \| sudo sh -s -- --yes` | no questions, missing packages are installed |
-| `... \| sudo HORTL_REF=v2.3.0 sh` | specific version (tag or branch) |
+| `... \| sudo HORTL_REF=v2.4.0 sh` | specific version (tag or branch) |
 | `HORTL_REPO=name/hortl` | different GitHub repository (fork) |
 | `HORTL_URL=https://.../hortl.tar.gz` | archive from your own address |
 
@@ -90,7 +90,8 @@ NetBIOS **off** + wsdd (menu 5), access from the **home network only**, minimum 
 Automatic, **encrypted** backup of the shares with [restic](https://restic.net):
 
 - **USB disk**: mount the disk (e.g. at `/mnt/backup`), then `+` → *USB disk*.
-  The backup only runs if exactly this disk is mounted.
+  The backup only runs if exactly this disk is mounted. Since 2.4 it can also be stored **openly
+  readable** (rsync, one folder per snapshot, unchanged files use space only once).
 - **Cloud** (any service [rclone](https://rclone.org) knows): `+` → *Cloud storage*.
   - Google Drive, Dropbox, pCloud: unpack [rclone](https://rclone.org/downloads/) on a PC,
     run `.\rclone.exe authorize "drive"` (or `dropbox`, `pcloud`), paste the block into hortl.
@@ -100,7 +101,7 @@ Automatic, **encrypted** backup of the shares with [restic](https://restic.net):
   - Test/remove connections: *Backup → Connections*. Passwords are stored obscured with
     `rclone obscure` (via stdin).
 
-The backup runs daily at the chosen time (made up for if the server was off); old snapshots are
+The backup runs daily or weekly (Sundays) at the chosen time (made up for if the server was off); old snapshots are
 removed according to the retention rule (default: 7 days, 4 weeks, 12 months). Restoring always
 creates a new folder `Restored_<date>` in the share.
 

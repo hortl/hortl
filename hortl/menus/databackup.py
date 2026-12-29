@@ -10,12 +10,13 @@ from datetime import datetime
 
 from .. import backup as bk
 from .. import help as HELP
-from ..model import BackupJob
+from ..model import READ, BackupJob, Share
 from ..system import CommandError
-from ..validate import NAME_RE
+from ..validate import NAME_RE, share_name
 
 NEW = "+"
 TOOLS = _("Programme")
+PLAIN_FSTYPES = ("ext4", "ext3", "ext2", "btrfs", "xfs")   # offen: braucht Hardlinks
 FSTAB_TYPES = ("ext4", "ext3", "ext2", "btrfs", "xfs", "exfat", "vfat", "ntfs3")
 
 REMOTES = _("Verbindungen")
@@ -35,7 +36,7 @@ PROVIDER_MENU = [
 AUTHORIZE_HELP = _("""\
 {name}-Verbindung einrichten (einmalig)
 
-Der Pi hat keinen Browser, deshalb erfolgt die Anmeldung an deinem PC:
+Der Server hat keinen Browser, deshalb erfolgt die Anmeldung an deinem PC:
 
  1. rclone für Windows laden: https://rclone.org/downloads/
     (ZIP entpacken, kein Installieren nötig)
@@ -105,7 +106,7 @@ def _verify_label(app, job: BackupJob) -> str:
 
 
 def _schedule(job: BackupJob) -> str:
-    return _("täglich {time}").format(time=job.time) if job.enabled else "pausiert"
+    return bk.schedule_label(job) if job.enabled else _("pausiert")
 
 
 def _shares_label(app, job: BackupJob) -> str:
@@ -124,7 +125,7 @@ def menu(app) -> None:
         items += [(NEW, _("Neue Sicherung einrichten")),
                   (REMOTES, _("Cloud-Verbindungen anzeigen / entfernen")),
                   (TOOLS, _("restic / rclone prüfen und installieren"))]
-        choice = app.ui.menu(_("Automatische, verschlüsselte Sicherung der Shares (restic).\n"
+        choice = app.ui.menu(_("Automatische Sicherung der Shares.\n"
                              "Sicherung wählen = bedienen, '+' = neue einrichten."),
                              items, default=last, title=_("Datensicherung"), help=HELP.DATABACKUP)
         if choice is None:
@@ -143,8 +144,8 @@ def menu(app) -> None:
 # ---------------------------------------------------------------------------
 # Programme
 # ---------------------------------------------------------------------------
-def ensure_tools(app, kind: str) -> bool:
-    needed = ["restic"] + (["rclone"] if kind != "usb" else [])
+def ensure_tools(app, kind: str, plain: bool = False) -> bool:
+    needed = ["rsync"] if plain else ["restic"] + (["rclone"] if kind != "usb" else [])
     missing = [t for t in needed if not app.system.which(t)]
     if not missing:
         return True
@@ -191,11 +192,11 @@ def _validate_job_name(app, name: str) -> str | None:
 def create(app) -> None:
     ui = app.ui
     kind = ui.radiolist(_("Wohin soll gesichert werden?"),
-                        [("usb", _("USB-Platte am Pi"), True),
+                        [("usb", _("USB-Platte am Server"), True),
                          ("cloud", _("Cloud-Speicher (Google Drive, OneDrive, Dropbox, "
                                    "pCloud, Nextcloud, ...)"), False)],
                         title=_("Neue Sicherung"))
-    if kind is None or not ensure_tools(app, kind):
+    if kind is None or (kind != "usb" and not ensure_tools(app, kind)):
         return
     name = ui.ask_valid(_("Name der Sicherung (z. B. usb oder cloud):"),
                         lambda n: _validate_job_name(app, n),
@@ -208,20 +209,22 @@ def create(app) -> None:
         return
     if not choose_shares(app, job):
         return
-    time = ask_time(app, job.time)
-    if time is None:
+    if not ask_schedule(app, job):
         return
-    job.time = time
-    if not init_repo(app, job):
+    if job.plain:
+        if not app.run_cmd(app.system.make_dir, job.location):
+            return
+    elif not init_repo(app, job):
         return
     app.cfg.backup_jobs.append(job)
     if not app.save_backup_config():
         app.reload()
         return
-    show_key(app, job, first=True)
-    if ui.yesno(_("Sicherung '{name}' ist eingerichtet (täglich {time}).\n"
+    if not job.plain:
+        show_key(app, job, first=True)
+    if ui.yesno(_("Sicherung '{name}' ist eingerichtet ({schedule}).\n"
                   "\n"
-                  "Erste Sicherung jetzt starten? Sie läuft im Hintergrund; die erste kann je nach Datenmenge Stunden dauern.").format(name=job.name, time=job.time)):
+                  "Erste Sicherung jetzt starten? Sie läuft im Hintergrund; die erste kann je nach Datenmenge Stunden dauern.").format(name=job.name, schedule=bk.schedule_label(job))):
         run_now(app, job)
 
 
@@ -238,22 +241,34 @@ def setup_usb(app, job: BackupJob) -> bool:
     items = [(m["target"], _("{m}  {m2}  frei {human_bytes}").format(m=m['source'], m2=m['fstype'], human_bytes=bk.human_bytes(app.system.free_space(m['target']))))
              for m in mounts]
     target = ui.menu(_("Auf welche Platte soll gesichert werden?\n"
-                     "(Die Sicherung landet im Ordner hortl-backup.)"), items,
+                     "(Die Sicherung landet in einem eigenen Ordner.)"), items,
                      title=_("USB-Platte"), help=HELP.USB_SELECT)
     if target is None:
         return False
     mount = next(m for m in mounts if m["target"] == target)
-    job.location = posixpath.join(target, "hortl-backup")
+    if mount["fstype"] in PLAIN_FSTYPES:
+        mode = ui.radiolist(_("Wie sollen die Daten auf der Platte liegen?\n"
+                              "\n"
+                              "Verschlüsselt: Ohne den Schlüssel kann niemand etwas lesen.\n"
+                              "Offen: normale Ordner, ohne Schlüssel und ohne hortl lesbar - auch für jeden, der die Platte in die Hand bekommt."),
+                            [("verschluesselt", _("Verschlüsselt (restic)"), True),
+                             ("offen", _("Offen lesbare Ordner (rsync)"), False)], title=_("USB-Platte"))
+        if mode is None:
+            return False
+        job.plain = mode == "offen"
+    if not ensure_tools(app, "usb", job.plain):
+        return False
+    job.location = posixpath.join(target, "hortl-sicherung" if job.plain else "hortl-backup")
     job.disk_uuid = mount["uuid"]
     if not app.system.in_fstab(target, mount["uuid"]):
         if mount["uuid"] and mount["fstype"] in FSTAB_TYPES:
             if ui.yesno(_("{target} wird nach einem Neustart nicht automatisch eingehängt.\n"
                           "\n"
-                          "Eintrag in /etc/fstab anlegen? Mit der Option 'nofail' startet der Pi auch dann normal, wenn die Platte einmal fehlt.\n"
+                          "Eintrag in /etc/fstab anlegen? Mit der Option 'nofail' startet der Server auch dann normal, wenn die Platte einmal fehlt.\n"
                           "(Sicherung der alten Datei: /etc/fstab.hortl.bak)").format(target=target)):
                 app.run_cmd(app.system.add_fstab, target, mount["uuid"], mount["fstype"])
         else:
-            ui.msgbox(_("Hinweis: {target} steht nicht in /etc/fstab und wird nach einem Neustart eventuell nicht eingehängt. Die Sicherung bricht dann mit einer Meldung ab (sie schreibt nie auf die SD-Karte).").format(target=target))
+            ui.msgbox(_("Hinweis: {target} steht nicht in /etc/fstab und wird nach einem Neustart eventuell nicht eingehängt. Die Sicherung bricht dann mit einer Meldung ab (sie schreibt nie auf die Systemplatte).").format(target=target))
     return True
 
 
@@ -443,7 +458,7 @@ def add_other_remote(app, hint: str = "") -> str | None:
 def add_remote(app) -> str | None:
     """Neue Cloud-Verbindung einrichten. Liefert ihren Namen oder None."""
     provider = app.ui.menu(_("Welchen Dienst möchtest du verwenden?\n"
-                           "Die Daten werden schon auf dem Pi verschlüsselt - der Dienst "
+                           "Die Daten werden schon auf dem Server verschlüsselt - der Dienst "
                            "sieht nur unlesbare Dateien."), PROVIDER_MENU,
                            title=_("Neue Verbindung"), help=HELP.CLOUD_SELECT)
     if provider is None:
@@ -569,13 +584,28 @@ def choose_shares(app, job: BackupJob) -> bool:
     job.include_config = ui.yesno(
         _("Zusätzlich die Konfiguration sichern?\n\n"
         "hortl, Samba und die Samba-Benutzerdatenbank. Damit lässt sich ein "
-        "ausgefallener Pi komplett wiederherstellen. (Empfohlen)"), title=_("Umfang"))
+        "ausgefallener Server komplett wiederherstellen. (Empfohlen)"), title=_("Umfang"))
+    return True
+
+
+def ask_schedule(app, job: BackupJob) -> bool:
+    """Rhythmus und Uhrzeit abfragen und in den Job übernehmen."""
+    mode = app.ui.radiolist(_("Wie oft soll gesichert werden?"),
+                            [("taeglich", _("Jeden Tag"), not job.weekly),
+                             ("woechentlich", _("Einmal pro Woche (sonntags)"), job.weekly)],
+                            title=_("Zeitplan"))
+    if mode is None:
+        return False
+    time = ask_time(app, job.time)
+    if time is None:
+        return False
+    job.weekly, job.time = mode == "woechentlich", time
     return True
 
 
 def ask_time(app, current: str) -> str | None:
-    return app.ui.ask_valid(_("Tägliche Startzeit (HH:MM, z. B. 03:00):\n"
-                            "Ist der Pi zu dieser Zeit aus, wird die Sicherung nachgeholt."),
+    return app.ui.ask_valid(_("Startzeit (HH:MM, z. B. 03:00):\n"
+                            "Ist der Server zu dieser Zeit aus, wird die Sicherung nachgeholt."),
                             lambda t: None if bk.TIME_RE.match(t) else _("Format: HH:MM, z. B. 03:00"),
                             current, title=_("Zeitplan"))
 
@@ -622,10 +652,10 @@ def show_key(app, job: BackupJob, first: bool = False) -> None:
           "\n"
           "    {key}\n"
           "\n"
-          "Ohne diesen Schlüssel lassen sich die Daten NICHT wiederherstellen - auch nicht, wenn die SD-Karte des Pi defekt ist.\n"
-          "Bewahre ihn getrennt vom Pi auf (Passwort-Manager oder ausgedruckt).\n"
+          "Ohne diesen Schlüssel lassen sich die Daten NICHT wiederherstellen - auch nicht, wenn die Systemplatte des Servers defekt ist.\n"
+          "Bewahre ihn getrennt vom Server auf (Passwort-Manager oder ausgedruckt).\n"
           "\n"
-          "Auf dem Pi gespeichert in: {key_file}").format(head=head, name=job.name, key=key, key_file=app.bpaths.key_file(job.name)),
+          "Auf dem Server gespeichert in: {key_file}").format(head=head, name=job.name, key=key, key_file=app.bpaths.key_file(job.name)),
         title=_("Schlüssel"))
 
 
@@ -645,7 +675,8 @@ def status_text(app, job: BackupJob) -> str:
     label = bk.job_label(job, app.bpaths)
     where = job.location if not bk.is_cloud(job) else f"{label} ({job.remote}): {job.location}"
     lines = [
-        _("Sicherung:     {name} ({label}, verschlüsselt)").format(name=job.name, label=label),
+        _("Sicherung:     {name} ({label}, {mode})").format(
+            name=job.name, label=label, mode=_("unverschlüsselt") if job.plain else _("verschlüsselt")),
         _("Ziel:          {where}").format(where=where),
         "Shares:        " + _shares_label(app, job),
         _("Konfiguration: {value}").format(value=_('wird mitgesichert') if job.include_config else _('nein')),
@@ -705,6 +736,52 @@ def _upload_limit(app, job: BackupJob) -> bool:
     return True
 
 
+def _find_share(app, job: BackupJob):
+    return next((s for s in app.cfg.shares if s.path.rstrip("/") == job.location.rstrip("/")), None)
+
+
+def _share_label(app, job: BackupJob) -> str:
+    share = _find_share(app, job)
+    if share is None:
+        return _("im Windows-Netzwerk nicht sichtbar")
+    return _("[{name}], nur lesen").format(name=share.name)
+
+
+def share_menu(app, job: BackupJob) -> None:
+    """Offene Sicherung als Nur-Lese-Share zeigen. Die Ordnerrechte bleiben unverändert."""
+    ui = app.ui
+    share = _find_share(app, job)
+    if not app.cfg.users:
+        ui.msgbox(_("Es gibt noch keine Samba-Benutzer (Menü 2)."))
+        return
+    chosen = ui.checklist(_("Wer darf die Sicherung im Windows-Netzwerk ansehen (nur lesen)?\n"
+                            "\n"
+                            "Achtung: Wer hier angekreuzt ist, sieht die gesicherten Dateien ALLER Shares, auch die privaten der anderen. Niemand angekreuzt = keine Freigabe."),
+                          [(u.name, "", bool(share and u.name in share.access)) for u in app.cfg.users],
+                          title=_("Freigabe"))
+    if chosen is None:
+        return
+    if not chosen:
+        if share is not None:
+            app.cfg.shares = [s for s in app.cfg.shares if s is not share]
+            app.commit()
+        return
+    if share is None:
+        name = ui.ask_valid(_("Name der Freigabe unter Windows:"), lambda n: share_name(n, app.cfg),
+                            _("Sicherung"), title=_("Freigabe"))
+        if name is None:
+            return
+        share = Share(name, job.location)
+        app.cfg.shares.append(share)
+    share.guest = share.guest_write = False
+    share.access = {user: READ for user in chosen}
+    if app.commit():
+        ui.msgbox(_("Unter Windows: \\\\{server}\\{name}\n"
+                    "\n"
+                    "Jeder Stand ist ein Ordner mit Datum. Ansehen und herauskopieren geht, ändern und löschen nicht.").format(
+                        server=app.cfg.globals.netbios_name or app.system.hostname(), name=share.name))
+
+
 def edit(app, name: str) -> None:
     ui = app.ui
     last = None
@@ -727,7 +804,12 @@ def edit(app, name: str) -> None:
         items += [
             (_("Pausieren") if job.enabled else _("Fortsetzen"),
              _("Automatische Sicherung anhalten") if job.enabled else _("Automatik wieder einschalten")),
-            (_("Schlüssel"), _("Schlüssel anzeigen")),
+        ]
+        if job.plain:
+            items.append((_("Freigabe"), _share_label(app, job)))
+        else:
+            items.append((_("Schlüssel"), _("Schlüssel anzeigen")))
+        items += [
             (_("Log"), _("Ausgabe der letzten Läufe")),
             (_("Löschen"), _("Sicherung entfernen (gesicherte Daten bleiben erhalten)")),
         ]
@@ -750,9 +832,8 @@ def edit(app, name: str) -> None:
             if choose_shares(app, job):
                 app.save_backup_config()
         elif choice == _("Zeitplan"):
-            time = ask_time(app, job.time)
-            if time is not None and time != job.time:
-                job.time = time
+            before = (job.weekly, job.time)
+            if ask_schedule(app, job) and before != (job.weekly, job.time):
                 app.save_backup_config()
         elif choice == _("Aufbewahrung"):
             if _retention(app, job):
@@ -763,6 +844,8 @@ def edit(app, name: str) -> None:
         elif choice in (_("Pausieren"), _("Fortsetzen")):
             job.enabled = choice == _("Fortsetzen")
             app.save_backup_config()
+        elif choice == _("Freigabe"):
+            share_menu(app, job)
         elif choice == _("Schlüssel"):
             show_key(app, job)
         elif choice == _("Log"):
@@ -770,10 +853,15 @@ def edit(app, name: str) -> None:
         elif choice == _("Löschen"):
             where = (job.location if not bk.is_cloud(job)
                      else f"{bk.job_label(job, app.bpaths)}: {job.location}")
-            if not ui.yesno(_("Sicherung '{name}' entfernen?\n"
+            if job.plain:
+                question = _("Sicherung '{name}' entfernen?\n"
+                             "\n"
+                             "Die automatische Sicherung wird beendet. Die bereits gesicherten Daten ({where}) bleiben erhalten.").format(name=job.name, where=where)
+            else:
+                question = (_("Sicherung '{name}' entfernen?\n"
                               "\n"
-                              "Die automatische Sicherung wird beendet. Die bereits gesicherten Daten ({where}) und der Schlüssel ({key_file}) bleiben erhalten.").format(name=job.name, where=where, key_file=app.bpaths.key_file(job.name)),
-                            default_no=True):
+                              "Die automatische Sicherung wird beendet. Die bereits gesicherten Daten ({where}) und der Schlüssel ({key_file}) bleiben erhalten.").format(name=job.name, where=where, key_file=app.bpaths.key_file(job.name)))
+            if not ui.yesno(question, default_no=True):
                 continue
             app.cfg.backup_jobs = [j for j in app.cfg.backup_jobs if j.name != job.name]
             app.save_backup_config()

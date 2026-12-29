@@ -56,7 +56,7 @@ Wichtige Dateien
 SHARES = r"""
 SHARES (FREIGABEN)
 
-Ein Share ist ein Ordner auf dem Pi, der im Netzwerk freigegeben
+Ein Share ist ein Ordner auf dem Server, der im Netzwerk freigegeben
 wird. Unter Windows erscheint er als \\<server>\<share-name>.
 
 Liste
@@ -66,9 +66,9 @@ Liste
 
 Neuer Share - die Schritte
   1. Name       So heißt der Share unter Windows.
-  2. Pfad       Ordner auf dem Pi, Vorschlag /srv/<name>.
-                Daten gehören besser auf eine USB-Platte/SSD als
-                auf die SD-Karte - hortl warnt in dem Fall.
+  2. Pfad       Ordner auf dem Server, Vorschlag /srv/<name>.
+                Daten gehören besser auf eine eigene Platte als
+                auf die Systemplatte - hortl warnt in dem Fall.
   3. Typ        privat      = nur berechtigte Benutzer
                 öffentlich  = auch Gäste ohne Passwort
   4. Rechte     pro Benutzer/Gruppe: lesen oder lesen + schreiben
@@ -89,12 +89,12 @@ SHARE BEARBEITEN
 Rechte          Wer darf lesen, wer darf schreiben (siehe Hilfe dort).
 Typ             privat oder öffentlich (Gäste lesen / schreiben).
 Beschreibung    Kommentar, den Windows in der Detailansicht zeigt.
-Pfad            Anderer Ordner auf dem Pi. Die Dateien werden NICHT
+Pfad            Anderer Ordner auf dem Server. Die Dateien werden NICHT
                 verschoben - nur die Freigabe zeigt woanders hin.
 Name            Neuer Name unter Windows. Verbundene Laufwerke
                 müssen danach unter Windows neu verbunden werden.
 Sichtbarkeit    Versteckte Shares erscheinen nicht in der Liste
-                des Servers, sind aber über \\pi\name erreichbar.
+                des Servers, sind aber über \\server\name erreichbar.
 Zusatzoptionen  Eigene smb.conf-Zeilen nur für diesen Share,
                 z. B. "veto files = /*.tmp/" (für Experten).
 Ordnerrechte    Setzt Gruppe smbdata und Rechte des Ordners neu -
@@ -145,7 +145,7 @@ Arten von Benutzern
 Einträge
   +  Neuen Benutzer anlegen: Name, Passwort (2x), Gruppen.
   L  Vorhandenen Linux-Benutzer für Samba freischalten.
-  D  Dienstkonten: Programme auf dem Pi (Paperless, Nextcloud,
+  D  Dienstkonten: Programme auf dem Server (Paperless, Nextcloud,
      Jellyfin, ...) dürfen auf die Dateien der Shares zugreifen.
      Siehe Hilfe dort.
 
@@ -234,7 +234,7 @@ Workgroup     Arbeitsgruppe. Windows verwendet standardmäßig
               "WORKGROUP" - nur ändern, wenn deine Rechner eine
               andere Arbeitsgruppe nutzen.
 Servername    Name im Netzwerk (NetBIOS-Name, max. 15 Zeichen).
-              Leer = Hostname des Pi. Unter Windows: \\<servername>
+              Leer = Hostname. Unter Windows: \\<servername>
 Beschreibung  Kommentar zum Server; "%h" steht für den Hostnamen.
 """
 
@@ -253,8 +253,8 @@ Schnittstellen
 
 Zugriff (erlaubte Rechner)
   alle      keine Einschränkung
-  Heimnetz  nur Rechner aus den Netzen des Pi (automatisch erkannt,
-            z. B. 192.168.178.0/24, dazu IPv6 fe80::/10)
+  Heimnetz  nur Rechner aus den Netzen des Servers (automatisch
+            erkannt, z. B. 192.168.178.0/24, dazu IPv6 fe80::/10)
   eigene    selbst eingegebene Adressen/Netze
   Abgewiesene Rechner erhalten "Zugriff verweigert". Öffentliche
   IPv6-Adressen sind beim Heimnetz nicht enthalten, weil der
@@ -277,7 +277,8 @@ Verschlüsselung  Verschlüsselt die Datenübertragung (SMB3).
   Standard    Client entscheidet
   bevorzugt   verschlüsseln, wenn der Client es kann
   erzwungen   nur verschlüsselte Verbindungen
-  Kostet auf dem Pi spürbar Leistung, im Heimnetz meist unnötig.
+  Kostet auf kleinen Geräten spürbar Leistung, im Heimnetz meist
+  unnötig.
 
 Signierung  Schützt vor manipulierten Datenpaketen. Kostet etwas
   Leistung; Windows 11 signiert ohnehin.
@@ -399,15 +400,23 @@ in /var/backups/hortl/smb.conf.original.
 DATABACKUP = r"""
 DATENSICHERUNG
 
-hortl sichert die Shares mit "restic". Jede Sicherung ist
-verschlüsselt (AES-256) und enthält mehrere Stände (Versionen):
+hortl sichert die Shares verschlüsselt mit "restic" (AES-256)
+oder auf eine USB-Platte wahlweise offen lesbar mit "rsync".
+Jede Sicherung enthält mehrere Stände (Versionen):
 Wird eine Datei gelöscht oder z. B. von einem Trojaner
 verschlüsselt, bleibt der frühere Stand erhalten.
 
 Ziele
-  USB-Platte  Ordner hortl-backup auf einer eingehängten
-              Platte. Gesichert wird nur, wenn genau diese Platte
-              eingehängt ist - nie auf die SD-Karte.
+  USB-Platte  Ordner auf einer eingehängten Platte. Gesichert
+              wird nur, wenn genau diese Platte eingehängt ist -
+              nie auf die Systemplatte.
+              Verschlüsselt: Ordner hortl-backup (restic).
+              Offen: Ordner hortl-sicherung. Jeder Stand ist ein
+              normaler Ordner <Datum>/<Share>, ohne Schlüssel und
+              ohne hortl lesbar (Platte an einem Linux-Rechner;
+              Windows kann ext4 nicht ohne Weiteres lesen).
+              Unveränderte Dateien belegen nur einmal Platz.
+              Bitte in den Ständen nichts ändern oder löschen.
   Cloud       Über rclone zu jedem Dienst, den rclone kennt:
               Google Drive, OneDrive, Dropbox, pCloud, Nextcloud,
               SFTP, S3, Backblaze B2 und viele mehr. In der Cloud
@@ -420,15 +429,16 @@ Einträge
   Programme      restic/rclone prüfen und installieren
 
 Automatik
-  Jede Sicherung läuft täglich zur eingestellten Uhrzeit. War der
-  Pi aus, wird sie nachgeholt. Alte Stände werden sonntags nach
+  Jede Sicherung läuft täglich oder sonntags zur eingestellten
+  Uhrzeit. War der
+  Server aus, wird sie nachgeholt. Alte Stände werden sonntags nach
   der Aufbewahrungsregel entfernt, am 1. des Monats wird die
   Sicherung auf Fehler geprüft. Fehlgeschlagene Sicherungen
   werden im Hauptmenü angezeigt.
 
 !! DER SCHLÜSSEL !!
   Ohne den Schlüssel lässt sich NICHTS wiederherstellen - auch
-  nicht aus der Cloud. Bewahre ihn getrennt vom Pi auf
+  nicht aus der Cloud. Bewahre ihn getrennt vom Server auf
   (Passwort-Manager, Ausdruck). Anzeigen: Sicherung -> Schlüssel.
 
 Kommandozeile
@@ -452,13 +462,16 @@ Testen            Probe-Wiederherstellung: holt 5 zufällige Dateien
                   Monats. An den Shares ändert sich dabei nichts.
 Shares            Alle Shares (auch künftige) oder eine Auswahl;
                   optional die Konfiguration von Samba/hortl.
-Zeitplan          Tägliche Startzeit (HH:MM).
+Zeitplan          Täglich oder sonntags, Startzeit (HH:MM).
 Aufbewahrung      Wie viele Stände bleiben, z. B. 7 4 12 = je einer
                   der letzten 7 Tage, 4 Wochen und 12 Monate.
 Upload-Limit      (Cloud) begrenzt die Upload-Geschwindigkeit,
                   damit das Internet nicht ausgebremst wird.
 Pausieren         Automatik anhalten; "Fortsetzen" startet sie
                   wieder. Manuelles Sichern bleibt möglich.
+Freigabe          (offen lesbar) Zeigt die Sicherung im Windows-
+                  Netzwerk, immer nur zum Lesen. Wer Zugriff hat,
+                  sieht die Dateien aller gesicherten Shares.
 Schlüssel         Zeigt den Schlüssel - sicher aufbewahren!
 Log               Ausgabe der letzten Läufe (journalctl).
 Löschen           Beendet die Automatik. Gesicherte Daten und
@@ -486,9 +499,10 @@ USB_SELECT = r"""
 USB-PLATTE AUSWÄHLEN
 
 Angezeigt werden alle eingehängten Datenträger außer der
-SD-Karte, mit Gerät, Dateisystem und freiem Platz.
+Systemplatte, mit Gerät, Dateisystem und freiem Platz.
 
-Die Sicherung landet im Ordner hortl-backup auf der Platte.
+Die Sicherung landet auf der Platte im Ordner hortl-backup
+(verschlüsselt) oder hortl-sicherung (offen lesbar).
 hortl merkt sich die Kennung (UUID) der Platte und sichert
 nur, wenn genau diese Platte eingehängt ist.
 
@@ -499,7 +513,7 @@ Platte fehlt in der Liste?
   ("lsblk" zeigt die Gerätenamen.)
 
 Damit die Platte nach einem Neustart wieder da ist, bietet
-hortl einen Eintrag in /etc/fstab an (mit "nofail", der Pi
+hortl einen Eintrag in /etc/fstab an (mit "nofail", der Server
 startet dann auch ohne Platte).
 """
 
@@ -510,7 +524,7 @@ Eine Verbindung ist der Zugang von rclone zu deinem Cloud-Konto.
 Sie wird einmal eingerichtet und kann von mehreren Sicherungen
 genutzt werden. Gespeichert in /etc/hortl/rclone.conf (nur für
 root lesbar). Die Daten selbst verschlüsselt restic schon auf dem
-Pi - der Dienst sieht nur unlesbare Dateien.
+Server - der Dienst sieht nur unlesbare Dateien.
 
 Google Drive, Dropbox, pCloud
   Am Windows-PC rclone entpacken (rclone.org/downloads) und
@@ -542,7 +556,7 @@ Passwörter werden in der rclone.conf verschleiert gespeichert
 SERVICES = r"""
 DIENSTKONTEN
 
-Programme auf dem Pi (Paperless, Nextcloud, Jellyfin, Syncthing,
+Programme auf dem Server (Paperless, Nextcloud, Jellyfin, Syncthing,
 ...) laufen unter einem eigenen Linux-Konto. Damit sie Dateien der
 Shares lesen und schreiben können, nimmt hortl dieses Konto in
 die Gruppe "smbdata" auf - der gehören alle Share-Ordner.
@@ -550,7 +564,7 @@ die Gruppe "smbdata" auf - der gehören alle Share-Ordner.
 Wichtig zu wissen
   - Ein Dienstkonto erhält Zugriff auf die Dateien ALLER Shares.
     Die Rechte pro Share gelten nur für die Anmeldung über das
-    Netzwerk, nicht für Programme auf dem Pi.
+    Netzwerk, nicht für Programme auf dem Server.
   - Die Gruppe wirkt erst nach einem Neustart des Programms.
     Gibt es einen gleichnamigen systemd-Dienst, bietet hortl
     den Neustart an.
@@ -565,7 +579,7 @@ Einträge
            hortl zu smbdata hinzugefügt.
   +        Konto auswählen; bekannte Dienste stehen oben.
            Unter "=" kann ein Name eingetippt werden.
-  Docker   Container haben kein Konto auf dem Pi. Sie bekommen
+  Docker   Container haben kein Konto auf dem Server. Sie bekommen
            Zugriff über die Gruppen-ID (GID) von smbdata, z. B.
            group_add: ["1001"] bzw. bei Paperless USERMAP_GID.
            Der Eintrag zeigt die passenden Werte zum Kopieren.
@@ -574,9 +588,10 @@ Einträge
 DISKS = r"""
 DATENTRÄGER
 
-Daten gehören auf eine USB-Platte oder SSD, nicht auf die SD-Karte:
-Die ist klein, langsam und verschleißt beim Schreiben. Hier bindest
-du Platten dauerhaft ein und behältst den Speicherplatz im Blick.
+Daten gehören auf eine eigene Platte, nicht auf die Systemplatte
+(beim Raspberry Pi oft eine SD-Karte: klein, langsam, verschleißt
+beim Schreiben). Hier bindest du Platten dauerhaft ein und behältst
+den Speicherplatz im Blick.
 
 Übersicht    Alle Platten mit Größe, Dateisystem, Name, Ordner,
              freiem Platz und den Shares/Sicherungen darauf.
@@ -621,7 +636,7 @@ Ablauf
      /etc/fstab automatisch wiederhergestellt.
   4. Auf Wunsch gleich einen Share auf der Platte anlegen.
 
-Die Option "nofail" sorgt dafür, dass der Pi auch ohne die Platte
+Die Option "nofail" sorgt dafür, dass der Server auch ohne die Platte
 normal startet - die Shares darauf fehlen dann nur.
 
 Dateisysteme
@@ -644,7 +659,7 @@ sind und von denen nichts eingehängt ist.
 Ablauf
   1. Platte wählen.
   2. Dateisystem wählen:
-       ext4   empfohlen für Platten, die am Pi bleiben.
+       ext4   empfohlen für Platten, die am Server bleiben.
        exFAT  wenn die Platte auch direkt an Windows/Mac
               angeschlossen werden soll.
   3. Namen vergeben (z. B. daten).

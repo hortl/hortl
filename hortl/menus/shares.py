@@ -23,7 +23,7 @@ def menu(app) -> None:
                  for s in sorted(app.cfg.shares, key=lambda s: s.name.casefold())]
         items.append((NEW, _("Neuen Share anlegen")))
         choice = app.ui.menu(_("Shares sind freigegebene Ordner, die unter Windows als\n"
-                             "\\\\<pi-name>\\<share> erscheinen. Share wählen = bearbeiten."),
+                             "\\\\<server>\\<share> erscheinen. Share wählen = bearbeiten."),
                              items, default=last, title="Shares", help=HELP.SHARES)
         if choice is None:
             return
@@ -37,12 +37,12 @@ def menu(app) -> None:
 # ---------------------------------------------------------------------------
 def ask_path(app, init: str) -> str | None:
     while True:
-        path = app.ui.ask_valid(_("Pfad des Ordners auf dem Pi:"), validate.share_path, init)
+        path = app.ui.ask_valid(_("Pfad des Ordners auf dem Server:"), validate.share_path, init)
         if path is None:
             return None
         path = validate.normalize_path(path)
         if on_root_fs(app, path) and not app.ui.yesno(
-                _("{path} liegt auf der Systemplatte (SD-Karte).\n"
+                _("{path} liegt auf der Systemplatte.\n"
                   "\n"
                   "Für Daten wird eine USB-Platte/SSD empfohlen, z. B. unter /srv oder /mnt.\n"
                   "\n"
@@ -111,6 +111,9 @@ def edit_access(app, share: Share) -> dict | None:
 
 def prepare_dir(app, share: Share, ask_recursive: bool = True) -> None:
     """Ordner anlegen bzw. Rechte setzen (SPEC 4.3)."""
+    if app.cfg.in_backup(share.path):
+        app.ui.msgbox(_("{path} gehört zu einer Datensicherung. Die Rechte bleiben unverändert, der Share ist nur lesbar.").format(path=share.path))
+        return
     path = share.path
     if not os.path.isdir(path):
         if not app.ui.yesno(_("Der Ordner {path} existiert nicht.\n"
@@ -138,7 +141,7 @@ def prepare_dir(app, share: Share, ask_recursive: bool = True) -> None:
 # ---------------------------------------------------------------------------
 def create(app, base: str | None = None) -> None:
     ui = app.ui
-    name = ui.ask_valid(_("Name des neuen Shares\n(so erscheint er unter Windows, z. B. \\\\pi\\daten):"),
+    name = ui.ask_valid(_("Name des neuen Shares\n(so erscheint er unter Windows, z. B. \\\\server\\daten):"),
                         lambda n: validate.share_name(n, app.cfg), title=_("Neuer Share"))
     if name is None:
         return
@@ -170,7 +173,7 @@ def create(app, base: str | None = None) -> None:
         prepare_dir(app, share)
         ui.msgbox(_("Share [{name}] ist eingerichtet.\n"
                     "\n"
-                    "Unter Windows: \\\\{value}\\{name}").format(name=share.name, value=app.cfg.globals.netbios_name or '<pi-name>'))
+                    "Unter Windows: \\\\{value}\\{name}").format(name=share.name, value=app.cfg.globals.netbios_name or '<server>'))
 
 
 def edit(app, name: str) -> None:
@@ -207,7 +210,8 @@ def edit(app, name: str) -> None:
         elif choice == _("Typ"):
             was_guest = share.guest
             if ask_type(app, share):
-                if app.commit() and share.guest != was_guest and os.path.isdir(share.path):
+                if (app.commit() and share.guest != was_guest and os.path.isdir(share.path)
+                        and not app.cfg.in_backup(share.path)):
                     app.run_cmd(app.system.prepare_dir, share.path, share.guest)
         elif choice == _("Beschreibung"):
             text = ui.inputbox(_("Beschreibung:"), share.comment)
@@ -231,7 +235,7 @@ def edit(app, name: str) -> None:
         elif choice == _("Sichtbarkeit"):
             visible = ui.radiolist(
                 _("Soll der Share im Windows-Explorer sichtbar sein?\n"
-                "(Versteckte Shares sind nur über \\\\pi\\name erreichbar.)"),
+                "(Versteckte Shares sind nur über \\\\server\\name erreichbar.)"),
                 [("sichtbar", _("im Explorer anzeigen"), share.browseable),
                  ("versteckt", _("nicht anzeigen"), not share.browseable)])
             if visible is not None and (visible == "sichtbar") != share.browseable:

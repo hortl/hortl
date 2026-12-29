@@ -75,7 +75,7 @@
 <h1>hortl</h1>
 <p>Der schlanke Fileserver für Debian – und perfekt für den Raspberry Pi. Freigaben, Benutzer, Rechte, Platten und verschlüsselte Backups – eingerichtet über übersichtliche Menüs im Stil von <code>raspi-config</code>, ganz ohne Handarbeit an der <code>smb.conf</code>.</p>
 <pre><code>curl -fsSL https://hortl.de/install | sudo sh</code></pre>
-<small>Version 2.3 · Ein Befehl auf dem Server – danach <code>sudo hortl</code> starten. · Deutsch &amp; English · Freie Software (GPL-3.0) · <a href="https://hortl.de" style="color:#fff">hortl.de</a> · <a href="https://github.com/hortl/hortl" style="color:#fff">GitHub</a></small>
+<small>Version 2.4 · Ein Befehl auf dem Server – danach <code>sudo hortl</code> starten. · Deutsch &amp; English · Freie Software (GPL-3.0) · <a href="https://hortl.de" style="color:#fff">hortl.de</a> · <a href="https://github.com/hortl/hortl" style="color:#fff">GitHub</a></small>
 </div>
 
 <figure class="hortl-shot">
@@ -158,7 +158,7 @@
 <p>Ganz ohne Rückfragen (z. B. für automatisierte Einrichtungen):</p>
 <pre><code>curl -fsSL https://hortl.de/install | sudo sh -s -- --yes</code></pre>
 <p>Eine bestimmte Version statt des neuesten Stands:</p>
-<pre><code>curl -fsSL https://hortl.de/install | sudo HORTL_REF=v2.3.0 sh</code></pre>
+<pre><code>curl -fsSL https://hortl.de/install | sudo HORTL_REF=v2.4.0 sh</code></pre>
 <div class="hortl-note">
 <p><strong>Erst lesen, dann ausführen?</strong> Gute Gewohnheit bei Skripten aus dem Internet. So geht es in zwei Schritten:</p>
 <pre><code>curl -fsSL https://hortl.de/install -o get.sh
@@ -300,8 +300,15 @@ hortl --dry-run     <span class="hortl-c"># Probelauf: zeigt alles, ändert nich
 
 <h3>Ziele</h3>
 <ul>
-<li><strong>USB-Platte:</strong> Platte einbinden (z. B. unter <code>/mnt/backup</code>), dann <span class="hortl-menu">7 Backup → Datensicherung → + → USB-Platte</span>. Die Sicherung läuft nur, wenn genau diese Platte eingehängt ist – eine leere Ersatzplatte wird nie versehentlich beschrieben.</li>
+<li><strong>USB-Platte:</strong> Platte einbinden (z. B. unter <code>/mnt/backup</code>), dann <span class="hortl-menu">7 Backup → Datensicherung → + → USB-Platte</span>. Die Sicherung läuft nur, wenn genau diese Platte eingehängt ist – eine leere Ersatzplatte wird nie versehentlich beschrieben. Seit Version 2.4 hast du die Wahl: <em>verschlüsselt</em> (restic) oder <em>offen lesbar</em> (rsync, siehe unten).</li>
 <li><strong>Cloud-Speicher:</strong> <span class="hortl-menu">+ → Cloud-Speicher</span>. Die Verbindung stellt <a href="https://rclone.org" target="_blank" rel="noopener">rclone</a> her – damit steht jeder Dienst zur Wahl, den rclone kennt. Die Daten werden schon auf dem Server verschlüsselt; der Anbieter sieht nur unlesbare Blöcke.</li>
+</ul>
+<h3>Offen lesbare Sicherung auf USB-Platte</h3>
+<p>Jeder Stand ist ein normaler Ordner <code>&lt;Datum&gt;/&lt;Share&gt;</code> unter <code>hortl-sicherung</code> auf der Platte. Er lässt sich ohne Schlüssel und ohne hortl lesen, praktisch im Notfall. Unveränderte Dateien belegen nur einmal Platz.</p>
+<ul>
+<li>Die Platte braucht ein Linux-Dateisystem (z. B. ext4). Windows kann sie deshalb nicht direkt lesen, ein Linux-Rechner schon.</li>
+<li>Mit <em>Freigabe</em> im Sicherungsjob erscheint die Sicherung im Windows-Netzwerk – immer nur zum Lesen. Wer Zugriff hat, sieht die Dateien <strong>aller</strong> gesicherten Shares.</li>
+<li>Wer die Platte in die Hand bekommt, kann alles lesen. Soll das nicht sein, wähle die verschlüsselte Sicherung.</li>
 </ul>
 <p>USB und Cloud lassen sich kombinieren – etwa täglich auf die USB-Platte und zusätzlich in die Cloud als Schutz gegen Brand, Diebstahl oder Überspannung.</p>
 
@@ -334,7 +341,7 @@ Im Browser anmelden und den Zugriff erlauben. Den ausgegebenen Block zwischen <c
 </div>
 
 <h3>Zeitplan und Aufbewahrung</h3>
-<p>Die Sicherung läuft täglich zur gewählten Uhrzeit und wird nachgeholt, wenn der Server zu dieser Zeit aus war. Alte Stände werden nach der Aufbewahrungsregel entfernt – Standard: 7 tägliche, 4 wöchentliche und 12 monatliche Stände.</p>
+<p>Die Sicherung läuft täglich oder wöchentlich (sonntags) zur gewählten Uhrzeit und wird nachgeholt, wenn der Server zu dieser Zeit aus war. Alte Stände werden nach der Aufbewahrungsregel entfernt – Standard: 7 tägliche, 4 wöchentliche und 12 monatliche Stände.</p>
 
 <h3>Wiederherstellen</h3>
 <p>Im Sicherungsjob einen Stand und einen Share wählen. hortl legt die Dateien immer in einem <em>neuen</em> Ordner <code>Wiederhergestellt_&lt;datum&gt;</code> im Share ab – vorhandene Dateien werden nie überschrieben.</p>

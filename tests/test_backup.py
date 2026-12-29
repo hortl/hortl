@@ -532,8 +532,9 @@ class MenuFlowTest(TempCase):
         self.cfg.backup_jobs = []
         ui = ScriptedUI([
             ("radio", "usb"), ("input", "usb"),
-            ("menu", "/mnt/backup"), ("yesno", True),        # fstab-Eintrag
+            ("menu", "/mnt/backup"), ("radio", "verschluesselt"), ("yesno", True),  # fstab-Eintrag
             ("radio", "auswahl"), ("checklist", ["daten"]), ("yesno", True),
+            ("radio", "taeglich"),
             ("input", "25:00"), ("input", "02:30"),          # ungültig, dann gültig
             ("yesno", False),                                 # nicht sofort starten
         ])
@@ -568,11 +569,13 @@ class MenuFlowTest(TempCase):
             ("paste", "kaputt"),                                 # ungültig ...
             ("paste", f"--->\n{TokenTest.TOKEN}\n<---End paste"),  # ... dann gültig
             ("input", "Backups/pi"),
-            ("radio", "alle"), ("yesno", True), ("input", "04:00"), ("yesno", False),
+            ("radio", "alle"), ("yesno", True), ("radio", "woechentlich"), ("input", "04:00"), ("yesno", False),
         ])
         databackup.create(app)
         job = app.cfg.find_job("cloud")
         self.assertEqual((job.kind, job.remote, job.location), ("cloud", "gdrive", "Backups/pi"))
+        self.assertTrue(job.weekly)
+        self.assertIn("OnCalendar=Sun *-*-* 04:00:00", sys_.files[os.path.join(self.bp.unit_dir, bk.timer_name("cloud"))])
         self.assertEqual(bk.remotes(self.bp), [("gdrive", "drive")])
         self.assertIn(["rclone", "--config", self.bp.rclone_conf, "lsd", "gdrive:"], sys_.calls)
         self.assertIn(["restic", "init"], sys_.calls)

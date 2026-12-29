@@ -9,7 +9,7 @@ import shutil
 from dataclasses import dataclass
 from datetime import datetime
 
-from .model import SMBDATA, Config
+from .model import READ, SMBDATA, Config
 from .render import render
 
 KEEP_SNAPSHOTS = 10
@@ -80,6 +80,10 @@ def prune(paths: Paths, keep: int = KEEP_SNAPSHOTS) -> None:
 def apply(cfg: Config, paths: Paths, system, restart_nmbd: bool = False,
           restart: bool = False) -> str:
     """Übernimmt die Konfiguration. Liefert testparm-Hinweise; wirft ApplyError."""
+    for share in cfg.shares:   # Shares auf eine Sicherung dürfen nie beschreibbar sein
+        if cfg.in_backup(share.path):
+            share.guest_write = False
+            share.access = {who: READ for who in share.access}
     include = paths.local_include if os.path.exists(paths.local_include) else None
     text = render(cfg, include)
 

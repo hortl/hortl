@@ -2,12 +2,13 @@
 """Datensicherung mit restic.
 
 - USB-Platte: restic-Repository direkt auf der Platte.
+- USB offen:  lesbare Ordner ohne Verschlüsselung (siehe plain.py).
 - Cloud:      restic-Repository über rclone - jeder Dienst, den rclone
               kennt (Google Drive, OneDrive, Dropbox, pCloud, Nextcloud,
               SFTP, S3, Backblaze B2, ...).
 
 restic verschlüsselt jedes Repository (AES-256); der Schlüssel liegt nur auf
-dem Pi (/etc/hortl/backup/<job>.key) und muss zusätzlich sicher
+dem Server (/etc/hortl/backup/<job>.key) und muss zusätzlich sicher
 aufbewahrt werden. Gestartet wird die Sicherung über systemd-Timer, die
 `hortl backup run <job>` aufrufen.
 """
@@ -104,12 +105,19 @@ def is_cloud(job: BackupJob) -> bool:
     return job.kind != "usb"
 
 
+def schedule_label(job: BackupJob) -> str:
+    text = _("sonntags {time}") if job.weekly else _("täglich {time}")
+    return text.format(time=job.time)
+
+
 def provider_name(rclone_type: str) -> str:
     return PROVIDERS.get(rclone_type, rclone_type or "Cloud")
 
 
 def job_label(job: BackupJob, bp: "BackupPaths") -> str:
     """'USB-Platte' bzw. der Dienst der rclone-Verbindung, z. B. 'Google Drive'."""
+    if job.plain:
+        return _("USB offen")
     if not is_cloud(job):
         return KIND_LABEL["usb"]
     return provider_name(dict(remotes(bp)).get(job.remote, ""))
@@ -147,7 +155,8 @@ def backup_sources(cfg: Config, job: BackupJob) -> tuple:
         if share is None:
             warnings.append(_("Share '{name}' existiert nicht mehr und wird übersprungen.").format(name=name))
         else:
-            sources.append(share.path)
+            if not cfg.in_backup(share.path):   # Sicherung nicht in sich selbst sichern
+                sources.append(share.path)
     if job.include_config:
         sources += CONFIG_SOURCES
     return list(dict.fromkeys(sources)), warnings
@@ -241,10 +250,10 @@ def timer_unit(job: BackupJob) -> str:
     return f"""\
 # Erzeugt von hortl
 [Unit]
-Description=hortl Datensicherung {job.name} täglich {job.time}
+Description=hortl Datensicherung {job.name} {"sonntags" if job.weekly else "täglich"} {job.time}
 
 [Timer]
-OnCalendar=*-*-* {job.time}:00
+OnCalendar={"Sun " if job.weekly else ""}*-*-* {job.time}:00
 Persistent=true
 RandomizedDelaySec=5min
 Unit={service_name(job.name)}
@@ -317,6 +326,12 @@ def init_repository(job: BackupJob, bp: BackupPaths, system) -> tuple:
 
 
 def list_snapshots(job: BackupJob, bp: BackupPaths, system) -> list:
+    if job.plain:
+        from . import plain
+        error = check_usb(job, system)
+        if error:
+            raise RuntimeError(error)
+        return plain.snapshots(job)
     proc = system.run(snapshots_cmd(job), env=restic_env(job, bp), mutating=False)
     if proc.returncode != 0:
         raise RuntimeError((proc.stderr or "").strip() or _("restic snapshots fehlgeschlagen"))
@@ -344,6 +359,9 @@ def restore(job: BackupJob, bp: BackupPaths, system, snapshot_id: str, include: 
     Arbeitsordner im selben Share, danach wird das Ergebnis verschoben.
     Liefert (ok, Zielpfad oder Fehlermeldung).
     """
+    if job.plain:
+        from . import plain
+        return plain.restore(job, system, snapshot_id, include, final_dir)
     tmp = os.path.join(share_path, ".hortl-restore-" + secrets.token_hex(4))
     proc = system.run(restore_cmd(snapshot_id, tmp, include), env=restic_env(job, bp))
     if proc.returncode != 0:
@@ -518,7 +536,7 @@ def mount_root(path: str) -> str:
 def check_usb(job: BackupJob, system) -> str | None:
     root = mount_root(job.location)
     if root == "/":
-        return (_("Die USB-Platte ist nicht eingehängt ({location} läge auf der SD-Karte). Sicherung abgebrochen.").format(location=job.location))
+        return (_("Die USB-Platte ist nicht eingehängt ({location} läge auf der Systemplatte). Sicherung abgebrochen.").format(location=job.location))
     if job.disk_uuid:
         uuid = system.fs_uuid(root)
         if uuid and uuid != job.disk_uuid:
@@ -664,6 +682,16 @@ def verify_sample(cfg: Config, job: BackupJob, bp: BackupPaths, system,
         return finish(False, _("Es gibt noch keinen Sicherungsstand, der geprüft werden kann."))
     snap = snaps[0]
     label = snapshot_label(snap)
+    if job.plain:
+        from . import plain
+        checked, size, compared, errors = plain.verify(job, snap, rng)
+        if errors:
+            return finish(False, _("Stand {label}: Fehler gefunden:\n").format(label=label)
+                          + "\n".join(errors[:10]), snapshot=snap["id"])
+        return finish(True, _("Stand {label}: {count} Dateien ({total}) gelesen, {compared} davon "
+                              "bitgenau mit dem Original verglichen - alles in Ordnung.").format(
+            label=label, count=checked, total=human_bytes(size), compared=compared),
+            snapshot=snap["id"], files=checked, compared=compared)
     env = restic_env(job, bp)
     proc = system.run(ls_cmd(snap["id"]), env=env, mutating=False)
     if proc.returncode != 0:
@@ -725,6 +753,33 @@ def _tail(text: str, lines: int = 8) -> str:
     return "\n".join((text or "").strip().splitlines()[-lines:])
 
 
+def monthly_due(job: BackupJob, now) -> bool:
+    """Monatliche Prüfung: täglich am 1., wöchentlich beim ersten Lauf im Monat."""
+    return now.day <= 7 if job.weekly else now.day == 1
+
+
+def _run_plain(cfg: Config, job: BackupJob, bp: BackupPaths, system, now, log, status) -> tuple:
+    from . import plain
+    if not system.which("rsync"):
+        return False, _("rsync ist nicht installiert (sudo apt install rsync).")
+    error = check_usb(job, system)
+    if error:
+        return False, error
+    _paths, warnings = backup_sources(cfg, job)
+    for w in warnings:
+        log(_("Warnung: ") + w)
+    try:
+        ok, message, status["summary"] = plain.run(cfg, job, system, now, log)
+    except OSError as exc:
+        return False, _("Sicherung fehlgeschlagen: {exc}").format(exc=exc)
+    if ok and monthly_due(job, now):
+        good, text = verify_sample(cfg, job, bp, system, now=now)
+        log(_("Probe-Wiederherstellung: ") + text)
+        if not good:
+            return False, _("Probe-Wiederherstellung fehlgeschlagen:\n") + text
+    return ok, "\n".join([message] + warnings)
+
+
 def run_job(cfg: Config, job: BackupJob, bp: BackupPaths, system, now=None,
             log=print) -> tuple:
     """Führt eine Sicherung aus. Liefert (ok, meldung) und schreibt den Status."""
@@ -740,6 +795,8 @@ def run_job(cfg: Config, job: BackupJob, bp: BackupPaths, system, now=None,
         log(("OK: " if ok else _("FEHLER: ")) + message)
         return ok, message
 
+    if job.plain:
+        return finish(*_run_plain(cfg, job, bp, system, now, log, status))
     if not system.which("restic"):
         return finish(False, _("restic ist nicht installiert (sudo apt install restic)."))
     if is_cloud(job) and not system.which("rclone"):
@@ -768,12 +825,12 @@ def run_job(cfg: Config, job: BackupJob, bp: BackupPaths, system, now=None,
     if proc.returncode == RC_PARTIAL:
         notes.append(_("Einige Dateien konnten nicht gelesen werden (siehe Log)."))
 
-    prune = now.weekday() == 6  # sonntags alte Daten wirklich entfernen
+    prune = job.weekly or now.weekday() == 6  # sonntags alte Daten wirklich entfernen
     proc = system.run(forget_cmd(job, prune), env=env)
     if proc.returncode != 0:
         notes.append(_("Aufräumen alter Stände fehlgeschlagen: ") + _tail(proc.stderr, 3))
 
-    if now.day == 1:  # monatlich Repository prüfen und Stichprobe zurückholen
+    if monthly_due(job, now):  # monatlich Repository prüfen und Stichprobe zurückholen
         proc = system.run(["restic", "check"], env=env)
         if proc.returncode != 0:
             return finish(False, _("Prüfung des Repositorys (restic check) meldet Fehler:\n")
