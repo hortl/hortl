@@ -271,6 +271,24 @@ class RunJobTest(TempCase):
         self.assertFalse(any(c[:2] == ["restic", "check"] for c in sys_.calls))
         self.assertEqual(bk.failed_jobs(self.cfg, self.bp), [])
 
+    def test_unlock_before_backup(self):
+        self.write_key(self.usb)
+        sys_ = FakeSystem()
+        self.run_job(self.usb, sys_)
+        restic = [c[1] for c in sys_.calls if c[0] == "restic"]
+        self.assertEqual(restic[:2], ["unlock", "backup"])
+        self.assertIn(["restic", "unlock"], sys_.calls)   # nie --remove-all
+
+    def test_unlock_failure_does_not_stop_backup(self):
+        self.write_key(self.usb)
+        ok, msg = self.run_job(self.usb, FakeSystem({
+            "restic unlock": done(1, "", "x"), "restic backup": done(0, self.SUMMARY)}))
+        self.assertTrue(ok, msg)
+
+    def test_progress_messages_are_limited(self):
+        fps = float(bk.restic_env(self.cloud, self.bp)["RESTIC_PROGRESS_FPS"])
+        self.assertTrue(0 < fps <= 0.1)   # sonst läuft bei langen Uploads der Speicher voll
+
     def test_sunday_prune_and_monthly_check(self):
         self.write_key(self.usb)
         sys_ = FakeSystem()

@@ -132,11 +132,18 @@ def repository(job: BackupJob) -> str:
     return job.location
 
 
+PROGRESS_FPS = "0.0167"  # eine Fortschrittsmeldung je Minute
+
+
 def restic_env(job: BackupJob, bp: BackupPaths) -> dict:
     return {
         "RESTIC_REPOSITORY": repository(job),
         "RESTIC_PASSWORD_FILE": bp.key_file(job.name),
         "RCLONE_CONFIG": bp.rclone_conf,
+        # Mit --json meldet restic sonst rund 60-mal je Sekunde den Fortschritt.
+        # Die Ausgabe liegt bis zum Ende im Speicher: Ein erster Cloud-Upload
+        # über mehrere Tage hat so 8 GB gefüllt und wurde vom Kernel beendet.
+        "RESTIC_PROGRESS_FPS": PROGRESS_FPS,
     }
 
 
@@ -169,6 +176,11 @@ def backup_cmd(job: BackupJob, sources: list) -> list:
     if job.kind == "usb":
         cmd += ["--exclude", job.location]  # Repository nie in sich selbst sichern
     return cmd + _limit(job) + list(sources)
+
+
+def unlock_cmd() -> list:
+    """Entfernt nur verwaiste Sperren (z. B. nach Absturz), nie die laufender Sicherungen."""
+    return ["restic", "unlock"]
 
 
 def forget_cmd(job: BackupJob, prune: bool) -> list:
@@ -817,6 +829,9 @@ def run_job(cfg: Config, job: BackupJob, bp: BackupPaths, system, now=None,
 
     env = restic_env(job, bp)
     log(_("Sichere {n_sources} Ordner nach {repository} ...").format(n_sources=len(sources), repository=repository(job)))
+    # Die Sperre eines abgebrochenen Laufs würde sonst Aufräumen und Prüfung verhindern.
+    # Schlägt das fehl, meldet die Sicherung selbst den Grund.
+    system.run(unlock_cmd(), env=env)
     proc = system.run(backup_cmd(job, sources), env=env)
     status["summary"] = parse_summary(proc.stdout or "")
     if proc.returncode not in (RC_OK, RC_PARTIAL):

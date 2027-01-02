@@ -29,7 +29,7 @@ Ein Update ist derselbe Befehl. Optionen:
 | Aufruf | Wirkung |
 |---|---|
 | `... \| sudo sh -s -- --yes` | ohne Rückfragen, fehlende Pakete werden installiert |
-| `... \| sudo HORTL_REF=v2.4.0 sh` | bestimmte Version (Tag oder Branch) |
+| `... \| sudo HORTL_REF=v2.4.2 sh` | bestimmte Version (Tag oder Branch) |
 | `HORTL_REPO=name/hortl` | anderes GitHub-Repository (Fork) |
 | `HORTL_URL=https://.../hortl.tar.gz` | Archiv von einer eigenen Adresse |
 
